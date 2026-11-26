@@ -1,4 +1,5 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+#FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS base
 WORKDIR /app
 EXPOSE 80
 EXPOSE 443
@@ -35,6 +36,7 @@ RUN apt-get update && \
   ca-certificates \
   gnupg \
   wget \
+  rsync \
   curl \
   unzip \
   git \
@@ -43,6 +45,8 @@ RUN apt-get update && \
   zstd \
   markdown \
   mc \
+  ghostscript \
+  imagemagick \
   python3-pip \
   golang-go \
   dotnet-sdk-10.0 \
