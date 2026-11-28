@@ -391,6 +391,8 @@ namespace OllamaOpenApi.Service.Services
 
             var allowLocalTools = _configuration.GetValue<bool>("allow-local-tools", true);
 
+            _logger.LogDebug("GetAvailableToolsAsync.allowLocalTools = [{QueryId}]", allowLocalTools);
+
             if (allowLocalTools)
             {
                 var localTools = Assembly.GetExecutingAssembly().GetTypes()
@@ -435,6 +437,8 @@ namespace OllamaOpenApi.Service.Services
                                 }
                             });
                         }
+
+                        _logger.LogDebug("GetAvailableToolsAsync: tools of {server} = [{mcpTools.Count}] loaded", server.Name, mcpTools.Count());
                     }
                 }
                 catch (Exception ex)
@@ -443,6 +447,7 @@ namespace OllamaOpenApi.Service.Services
                 }
             }
 
+            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", ret.Select(t => t.Name)));
             return ret;
         }
 
