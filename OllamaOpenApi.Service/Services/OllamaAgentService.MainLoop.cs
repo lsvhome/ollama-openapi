@@ -387,25 +387,41 @@ namespace OllamaOpenApi.Service.Services
 
         internal async Task<List<OllamaSharp.Models.Chat.Tool>> GetAvailableToolsAsync(Guid? sessionId = null)
         {
-            List<OllamaSharp.Models.Chat.Tool> ret = new List<OllamaSharp.Models.Chat.Tool>();
+            var localTools = await GetLocalToolsAsync();
+            var mcpTools = await GetMcpToolsAsync(sessionId);
+            
+            var allTools = new List<OllamaSharp.Models.Chat.Tool>();
+            allTools.AddRange(localTools);
+            allTools.AddRange(mcpTools);
 
+            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", allTools.Select(t => t.Function.Name)));
+            return allTools;
+        }
+
+        public async Task<List<OllamaSharp.Models.Chat.Tool>> GetLocalToolsAsync()
+        {
             var allowLocalTools = _configuration.GetValue<bool>("allow-local-tools", true);
+            _logger.LogDebug("GetLocalToolsAsync.allowLocalTools = [{allowLocalTools}]", allowLocalTools);
 
-            _logger.LogDebug("GetAvailableToolsAsync.allowLocalTools = [{QueryId}]", allowLocalTools);
-
-            if (allowLocalTools)
+            if (!allowLocalTools)
             {
-                var localTools = Assembly.GetExecutingAssembly().GetTypes()
-                    .Where(t => typeof(OllamaSharp.Models.Chat.Tool).IsAssignableFrom(t) && !t.IsInterface && !t.IsAbstract)
-                    .Select(t => (OllamaSharp.Models.Chat.Tool?)Activator.CreateInstance(t))
-                    .Where(t => t != null)
-                    .Cast<OllamaSharp.Models.Chat.Tool>()
-                    .Distinct()
-                    .ToList();
-
-                ret.AddRange(localTools);
+                return new List<OllamaSharp.Models.Chat.Tool>();
             }
 
+            var localTools = Assembly.GetExecutingAssembly().GetTypes()
+                .Where(t => typeof(OllamaSharp.Models.Chat.Tool).IsAssignableFrom(t) && !t.IsInterface && !t.IsAbstract)
+                .Select(t => (OllamaSharp.Models.Chat.Tool?)Activator.CreateInstance(t))
+                .Where(t => t != null)
+                .Cast<OllamaSharp.Models.Chat.Tool>()
+                .Distinct()
+                .ToList();
+
+            return localTools;
+        }
+
+        public async Task<List<OllamaSharp.Models.Chat.Tool>> GetMcpToolsAsync(Guid? sessionId = null)
+        {
+            List<OllamaSharp.Models.Chat.Tool> ret = new List<OllamaSharp.Models.Chat.Tool>();
             var servers = await this.GetServersAsync(sessionId);
             foreach (var server in servers)
             {
@@ -438,7 +454,7 @@ namespace OllamaOpenApi.Service.Services
                             });
                         }
 
-                        _logger.LogDebug("GetAvailableToolsAsync: tools of {server} = [{mcpTools.Count}] loaded", server.Name, mcpTools.Count());
+                        _logger.LogDebug("GetMcpToolsAsync: tools of {server} = [{mcpTools.Count}] loaded", server.Name, mcpTools.Count());
                     }
                 }
                 catch (Exception ex)
@@ -447,7 +463,6 @@ namespace OllamaOpenApi.Service.Services
                 }
             }
 
-            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", ret.Select(t => t.Function.Name)));
             return ret;
         }
 

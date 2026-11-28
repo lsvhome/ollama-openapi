@@ -61,5 +61,12 @@ namespace OllamaOpenApi.Service.Controllers
             var servers = await _configService.GetServersAsync(sessionId);
             return Ok(servers);
         }
+
+        [HttpGet("tools")]
+        public async Task<IActionResult> ListMcpTools([FromQuery] Guid? sessionId = null)
+        {
+            var tools = await _configService.GetMcpToolsAsync(sessionId);
+            return Ok(tools);
+        }
     }
 }

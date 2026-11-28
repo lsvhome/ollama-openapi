@@ -62,5 +62,7 @@ namespace OllamaOpenApi.Service.Services
         // MCP servers
         Task<IEnumerable<McpServerConfig>> GetServersAsync(Guid? sessionId = null);
         Task<McpServerConfig?> GetServerAsync(string name, Guid? sessionId = null);
+        Task<List<OllamaSharp.Models.Chat.Tool>> GetLocalToolsAsync();
+        Task<List<OllamaSharp.Models.Chat.Tool>> GetMcpToolsAsync(Guid? sessionId = null);
     }
 }
