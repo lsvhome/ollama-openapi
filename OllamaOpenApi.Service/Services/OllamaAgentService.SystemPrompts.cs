@@ -54,6 +54,7 @@ namespace OllamaOpenApi.Service.Services
 - Consider folder /workspace/ollama-openapi/ as work folder and repo root.
 - When source changes are requested, they should be split to small, meaningful pieces.
 - Each source change should be committed with a relevant message.
+- When git repo has submodules, changes in the submodules should be committed first, then changes in the main repo.
 - Build & Quality: The solution must be buildable, and all warnings must be fixed. If a warning cannot be fixed, it must be documented in the 'Issues' paragraph of technical-design.md with an explanation of why it cannot be fixed.
 - Testing: All tests must be passing (green).
 - Documentation: The technical-design.md or DESIGN.md file must be updated to reflect the new state of the system (if file exists).
