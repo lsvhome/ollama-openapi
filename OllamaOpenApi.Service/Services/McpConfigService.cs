@@ -81,20 +81,23 @@ namespace OllamaOpenApi.Service.Services
 
                 return null;
             }
-
-            try
+            else
             {
-                var json = await File.ReadAllTextAsync(GlobalMCPConfigPath);
-                return JsonSerializer.Deserialize<McpGlobalConfig>(json, new JsonSerializerOptions
+                try
                 {
-                    PropertyNameCaseInsensitive = true
-                });
+                    var json = await File.ReadAllTextAsync(GlobalMCPConfigPath);
+                    return JsonSerializer.Deserialize<McpGlobalConfig>(json, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error loading global MCP configuration from {Path}", GlobalMCPConfigPath);
+                }
             }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error loading global MCP configuration from {Path}", GlobalMCPConfigPath);
-                return null;
-            }
+
+            return null;
         }
     }
 }

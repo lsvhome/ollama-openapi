@@ -447,7 +447,7 @@ namespace OllamaOpenApi.Service.Services
                 }
             }
 
-            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", ret.Select(t => t.Name)));
+            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", ret.Select(t => t.Function.Name)));
             return ret;
         }
 
