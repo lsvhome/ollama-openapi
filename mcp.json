@@ -1,0 +1,15 @@
+{
+    "McpServers": {
+        "ExampleMcpServerame": {
+            "Name": "ExampleMcpServerame",
+            "Url": "http://mcp-server:3001",
+            "Env": {
+                "ENVVARIABLENAME": "envVearableValue"
+            }
+        },
+        "sweethome3d": {
+            "Name": "sweethome3d",
+            "Url": "http://127.0.0.1:9877/mcp"
+        }
+    }
+}
