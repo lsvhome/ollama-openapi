@@ -9,6 +9,7 @@ namespace OllamaOpenApi.Dto
     {
         public Guid Id { get; set; } = Guid.NewGuid();
         public string UserPromptText { get; set; } = string.Empty;
+        public string UserPromptCompletedSummary { get; set; } = string.Empty;
         public List<Message> Messages { get; set; } = new List<Message>();
         public List<Message> Thoughts { get; set; } = new List<Message>();
         public List<UserPromptAttachment> Attachments { get; set; } = new List<UserPromptAttachment>();
