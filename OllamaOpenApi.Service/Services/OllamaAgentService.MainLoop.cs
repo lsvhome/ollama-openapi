@@ -117,13 +117,17 @@ namespace OllamaOpenApi.Service.Services
                 if (prompt != null) systemPromptText = prompt.Text;
             }
 
-            var activeModel = await GetDefaultModelAsync();
-            if (activeModel == null)
+            if (_configuration.GetValue<bool>("OLLAMA_API_MODEL_LOAD", true))
             {
-                _logger.LogError("No default model configured for session {SessionId}", session.Id);
-                throw new Exception("No default model configured.");
+                var activeModel = await GetDefaultModelAsync();
+                if (activeModel == null)
+                {
+                    _logger.LogError("No default model configured for session {SessionId}", session.Id);
+                    throw new Exception("No default model configured.");
+                }
+
+                _logger.LogInformation("Using model {ModelName} for session {SessionId}", activeModel.Name, session.Id);
             }
-            _logger.LogInformation("Using model {ModelName} for session {SessionId}", activeModel.Name, session.Id);
 
             var thinkValue = MapThinkLevel(session.ThinkLevel);
             var chat = new Chat(_ollamaClient!, systemPromptText) { Think = thinkValue };
