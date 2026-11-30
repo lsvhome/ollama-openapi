@@ -372,7 +372,7 @@ namespace OllamaOpenApi.Service.Services
                         doubleCheckAnswer = string.Concat(responseEnumerable1);
                     }
 
-                    _logger.LogInformation("Doublechecked query {QueryId} for session {SessionId}", q.Id, session.Id);
+                    _logger.LogInformation("Doublechecked query {QueryId} for session {SessionId}: [ {doubleCheckAnswer} ]", q.Id, session.Id, doubleCheckAnswer);
 
                     //// Summary
                     chat.Messages.Clear();
@@ -394,6 +394,8 @@ namespace OllamaOpenApi.Service.Services
                         cancellationToken: stoppingToken);
 
                     q.UserPromptCompletedSummary = string.Concat(responseEnumerable2);
+
+                    _logger.LogInformation("Got summary for query {QueryId} of session {UserPromptCompletedSummary}: [ {summaru} ]", q.Id, session.Id, q.UserPromptCompletedSummary);
 
                     q.Status = UserPromptStatus.Completed;
                     q.CompletedTimestamp = DateTime.UtcNow;
