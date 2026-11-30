@@ -262,13 +262,19 @@ namespace OllamaOpenApi.Service.Services
 
                 if (q.Messages.Any())
                 {
-                    chat.Messages.AddRange(q.Messages.OrderBy(m => m.Created));
-
-                    foreach (var each in q.Messages)
+                    foreach (var each in q.Messages.OrderBy(m => m.Created))
                     {
                         if (!chat.Messages.Any(m => m.Id == each.Id))
                         {
-                            chat.Messages.Add(each);
+                            if (each.Role == ChatRole.Tool)
+                            {
+                                // dont pass toll response - it can be huge
+                                chat.Messages.Add(new Message(each.Role, "Tool response cleaned up to save context") { Id = each.Id, Created = each.Created, Thinking = each.Thinking, ToolName = each.ToolName });
+                            }
+                            else
+                            {
+                                chat.Messages.Add(each);
+                            }
                         }
                     }
                 }
