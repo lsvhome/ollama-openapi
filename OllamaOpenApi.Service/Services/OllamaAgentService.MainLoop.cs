@@ -33,14 +33,17 @@ namespace OllamaOpenApi.Service.Services
             _ollamaClient = new OllamaSharp.OllamaApiClient(
                 new HttpClient() { BaseAddress = new Uri(host), Timeout = Timeout.InfiniteTimeSpan });
 
-            try
+            if (_configuration.GetValue<bool>("OLLAMA_API_MODEL_LOAD", true))
             {
-                await LoadDefaultModelAsync();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Failed to connect to Ollama instance at {Host}", host);
-                return;
+                try
+                {
+                    await LoadDefaultModelAsync();
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Failed to connect to Ollama instance at {Host}", host);
+                    return;
+                }
             }
 
             // AutoStartProcessing
