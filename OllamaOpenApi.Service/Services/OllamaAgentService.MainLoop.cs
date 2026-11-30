@@ -530,6 +530,7 @@ namespace OllamaOpenApi.Service.Services
 
         private OllamaSharp.Models.Chat.Parameters? MapMcpInputSchemaToParameters(System.Text.Json.JsonElement schema)
         {
+            _logger.LogDebug("Parameters schema {@schema}", schema);
             if (schema.ValueKind != System.Text.Json.JsonValueKind.Object) return null;
 
             var parameters = new OllamaSharp.Models.Chat.Parameters();
@@ -537,6 +538,11 @@ namespace OllamaOpenApi.Service.Services
             if (schema.TryGetProperty("type", out var typeProp))
             {
                 parameters.Type = typeProp.GetString();
+                _logger.LogDebug("parameters.Type {parametersType}", parameters.Type);
+            }
+            else
+            {
+                _logger.LogDebug("parameters.Type has not been parsed");
             }
 
             if (schema.TryGetProperty("properties", out var propertiesProp) && propertiesProp.ValueKind == System.Text.Json.JsonValueKind.Object)
@@ -544,6 +550,7 @@ namespace OllamaOpenApi.Service.Services
                 parameters.Properties = new Dictionary<string, OllamaSharp.Models.Chat.Property>();
                 foreach (var prop in propertiesProp.EnumerateObject())
                 {
+                    _logger.LogDebug("parameter property {@parameterproperty} [{prop.Name}]", prop, prop.Name);
                     var propValue = prop.Value;
                     var property = new OllamaSharp.Models.Chat.Property();
                     if (propValue.TryGetProperty("type", out var pType))
@@ -561,10 +568,18 @@ namespace OllamaOpenApi.Service.Services
                     parameters.Properties.Add(prop.Name, property);
                 }
             }
+            else
+            {
+                _logger.LogDebug("parameters.properties has not been parsed");
+            }
 
             if (schema.TryGetProperty("required", out var requiredProp) && requiredProp.ValueKind == System.Text.Json.JsonValueKind.Array)
             {
                 parameters.Required = requiredProp.EnumerateArray().Select(r => r.GetString() ?? "").ToList();
+            }
+            else
+            {
+                _logger.LogDebug("parameters.required has not been parsed");
             }
 
             return parameters;
