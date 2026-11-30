@@ -389,7 +389,7 @@ namespace OllamaOpenApi.Service.Services
         {
             var localTools = await GetLocalToolsAsync();
             var mcpTools = await GetMcpToolsAsync(sessionId);
-            
+
             var allTools = new List<OllamaSharp.Models.Chat.Tool>();
             allTools.AddRange(localTools);
             allTools.AddRange(mcpTools);

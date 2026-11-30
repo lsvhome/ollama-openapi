@@ -179,12 +179,22 @@ namespace OllamaOpenApi.Service.Tests
 
         public Task<IEnumerable<McpServerConfig>> GetServersAsync(Guid? sessionId = null)
         {
-            throw new NotImplementedException();
+            return Task.FromResult(Enumerable.Empty<McpServerConfig>());
         }
 
         public Task<McpServerConfig?> GetServerAsync(string name, Guid? sessionId = null)
         {
-            throw new NotImplementedException();
+            return Task.FromResult<McpServerConfig?>(null);
+        }
+
+        public Task<List<OllamaSharp.Models.Chat.Tool>> GetLocalToolsAsync()
+        {
+            return Task.FromResult(new List<OllamaSharp.Models.Chat.Tool>());
+        }
+
+        public Task<List<OllamaSharp.Models.Chat.Tool>> GetMcpToolsAsync(Guid? sessionId = null)
+        {
+            return Task.FromResult(new List<OllamaSharp.Models.Chat.Tool>());
         }
 
         private class SessionEnvelope
