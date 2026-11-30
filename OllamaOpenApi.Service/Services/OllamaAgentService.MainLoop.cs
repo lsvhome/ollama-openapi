@@ -505,7 +505,8 @@ namespace OllamaOpenApi.Service.Services
                             using var doc = System.Text.Json.JsonDocument.Parse(json);
                             var root = doc.RootElement;
 
-                            ret.Add(new OllamaSharp.Models.Chat.Tool
+                            _logger.LogDebug("GetMcpToolsAsync: mcp tool of {server} = [{mcpToolName}]", server.Name, mcpTool.Name);
+                            var tool = new OllamaSharp.Models.Chat.Tool
                             {
                                 Function = new OllamaSharp.Models.Chat.Function
                                 {
@@ -513,7 +514,11 @@ namespace OllamaOpenApi.Service.Services
                                     Description = root.TryGetProperty("description", out var d) ? d.GetString() : root.TryGetProperty("Description", out var d2) ? d2.GetString() : null,
                                     Parameters = MapMcpInputSchemaToParameters(root.TryGetProperty("inputSchema", out var s) ? s : root.TryGetProperty("InputSchema", out var s2) ? s2 : default)
                                 }
-                            });
+                            };
+
+                            _logger.LogDebug("GetMcpToolsAsync: mcp tool {mcpToolName} of {server} converted into ollama tool [{@ollamaTool}]", mcpTool.Name, server.Name, tool);
+
+                            ret.Add(tool);
                         }
 
                         _logger.LogDebug("GetMcpToolsAsync: tools of {server} = [{mcpTools.Count}] loaded", server.Name, mcpTools.Count());
