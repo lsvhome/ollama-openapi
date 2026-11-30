@@ -505,7 +505,7 @@ namespace OllamaOpenApi.Service.Services
                             using var doc = System.Text.Json.JsonDocument.Parse(json);
                             var root = doc.RootElement;
 
-                            _logger.LogDebug("GetMcpToolsAsync: mcp tool of {server} = [{mcpToolName}]", server.Name, mcpTool.Name);
+                            _logger.LogDebug("GetMcpToolsAsync: mcp tool of {server} = [{mcpToolName}] [{@mcpTool}] [{json}]", server.Name, mcpTool.Name, mcpTool, root.ToString());
                             var tool = new OllamaSharp.Models.Chat.Tool
                             {
                                 Function = new OllamaSharp.Models.Chat.Function
