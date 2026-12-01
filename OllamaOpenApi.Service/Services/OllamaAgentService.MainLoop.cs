@@ -499,24 +499,39 @@ namespace OllamaOpenApi.Service.Services
                     await using (var mcpClient = await McpClient.CreateAsync(clientTransport!))
                     {
                         var mcpTools = await mcpClient.ListToolsAsync();
+                        _logger.LogDebug("GetMcpToolsAsync: mcp tools of {server} ", server.Name);
                         foreach (var mcpTool in mcpTools)
                         {
                             var json = System.Text.Json.JsonSerializer.Serialize(mcpTool);
                             using var doc = System.Text.Json.JsonDocument.Parse(json);
                             var root = doc.RootElement;
 
-                            _logger.LogDebug("GetMcpToolsAsync: mcp tool of {server} = [{mcpToolName}] [{@mcpTool}] [{json}]", server.Name, mcpTool.Name, mcpTool);
+                            _logger.LogDebug("GetMcpToolsAsync: mcp tool of {server} = [{mcpToolName}] [{json}]", server.Name, mcpTool.Name, json);
+
+                            var xName = root.TryGetProperty("name", out var n) ? n.GetString() :
+                                root.TryGetProperty("Name", out var n2) ? n2.GetString() : null;
+                            var xDescription = root.TryGetProperty("description", out var d) ? d.GetString() :
+                                root.TryGetProperty("Description", out var d2) ? d2.GetString() : null;
+
+                            Parameters xParameters = default;
+                            if (root.TryGetProperty("ProtocolTool", out var protocolToolNode))
+                            {
+                                xParameters = MapMcpInputSchemaToParameters(
+                                    protocolToolNode.TryGetProperty("inputSchema", out var s) ? s :
+                                    protocolToolNode.TryGetProperty("InputSchema", out var s2) ? s2 : default);
+                            }
+
                             var tool = new OllamaSharp.Models.Chat.Tool
                             {
                                 Function = new OllamaSharp.Models.Chat.Function
                                 {
-                                    Name = root.TryGetProperty("name", out var n) ? n.GetString() : root.TryGetProperty("Name", out var n2) ? n2.GetString() : null,
-                                    Description = root.TryGetProperty("description", out var d) ? d.GetString() : root.TryGetProperty("Description", out var d2) ? d2.GetString() : null,
-                                    Parameters = MapMcpInputSchemaToParameters(root.TryGetProperty("inputSchema", out var s) ? s : root.TryGetProperty("InputSchema", out var s2) ? s2 : default)
+                                    Name = xName,
+                                    Description = xDescription,
+                                    Parameters = xParameters
                                 }
                             };
 
-                            _logger.LogDebug("GetMcpToolsAsync: mcp tool {mcpToolName} of {server} converted into ollama tool [{@ollamaTool}]", mcpTool.Name, server.Name, tool);
+                            _logger.LogDebug("GetMcpToolsAsync: mcp tool {mcpToolName} of {server} converted into ollama tool ", mcpTool.Name, server.Name);
 
                             ret.Add(tool);
                         }
