@@ -29,9 +29,11 @@ namespace OllamaOpenApi.Service.Services
                 return;
             }
 
-
             _ollamaClient = new OllamaSharp.OllamaApiClient(
                 new HttpClient() { BaseAddress = new Uri(host), Timeout = Timeout.InfiniteTimeSpan });
+
+            // Default Model
+            string defaultModelName = _configuration["OLLAMA_MODEL"] ?? throw new ApplicationException("Environment variable OLLAMA_MODEL not configured");
 
             if (_configuration.GetValue<bool>("OLLAMA_API_MODEL_LOAD", true))
             {
@@ -44,6 +46,10 @@ namespace OllamaOpenApi.Service.Services
                     _logger.LogError(ex, "Failed to connect to Ollama instance at {Host}", host);
                     return;
                 }
+            }
+            else
+            {
+                _ollamaClient!.SelectedModel = defaultModelName;
             }
 
             // AutoStartProcessing
