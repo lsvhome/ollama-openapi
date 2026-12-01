@@ -505,7 +505,7 @@ namespace OllamaOpenApi.Service.Services
                             using var doc = System.Text.Json.JsonDocument.Parse(json);
                             var root = doc.RootElement;
 
-                            _logger.LogDebug("GetMcpToolsAsync: mcp tool of {server} = [{mcpToolName}] [{@mcpTool}] [{json}]", server.Name, mcpTool.Name, mcpTool, root.ToString());
+                            _logger.LogDebug("GetMcpToolsAsync: mcp tool of {server} = [{mcpToolName}] [{@mcpTool}] [{json}]", server.Name, mcpTool.Name, mcpTool);
                             var tool = new OllamaSharp.Models.Chat.Tool
                             {
                                 Function = new OllamaSharp.Models.Chat.Function
@@ -535,7 +535,7 @@ namespace OllamaOpenApi.Service.Services
 
         private OllamaSharp.Models.Chat.Parameters? MapMcpInputSchemaToParameters(System.Text.Json.JsonElement schema)
         {
-            _logger.LogDebug("Parameters schema {@schema}", schema);
+            _logger.LogDebug("MapMcpInputSchemaToParameters Parameters schema {@schema}", schema.ToString());
             if (schema.ValueKind != System.Text.Json.JsonValueKind.Object) return null;
 
             var parameters = new OllamaSharp.Models.Chat.Parameters();
