@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
@@ -136,7 +137,10 @@ namespace OllamaOpenApi.Service.Services
             }
 
             var thinkValue = MapThinkLevel(session.ThinkLevel);
-            var chat = new Chat(_ollamaClient!, systemPromptText) { Think = thinkValue };
+            
+            //IChat chat = new Chat(_ollamaClient!, systemPromptText) { Think = thinkValue };
+            
+            IChat chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(_ollamaClient!, new JsonSerializerOptions()) { Think = thinkValue };
 
             var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed).SelectMany(s => s.Messages).OrderBy(m => m.Created);
             foreach (var each in completedMessages)

@@ -29,7 +29,7 @@ namespace OllamaOpenApi.Service.Services
         private readonly IConfiguration _configuration;
         private readonly ILogger<OllamaAgentService> _logger;
         private readonly IHttpClientFactory _httpClientFactory;
-        private OllamaSharp.IOllamaApiClient? _ollamaClient;
+        private OllamaSharp.OllamaApiClient? _ollamaClient;
 
         private readonly List<ModelInfo> _models = new();
         private readonly IExternalSource _externalSource;
