@@ -101,7 +101,7 @@ namespace OllamaOpenApi.Service.Services
 
                 try
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(120), stoppingToken);
+                    await Task.Delay(TimeSpan.FromSeconds(_configuration.GetValue<int>("loopDelay", 120)), stoppingToken);
                 }
                 catch (TaskCanceledException)
                 {
