@@ -15,7 +15,7 @@ Log.Logger = new LoggerConfiguration()
 
 builder.Logging.AddSerilog();
 
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("http://localhost:11435") });
+builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("http://localhost:5198") });
 builder.Services.AddScoped<IOllamaApiService, OllamaApiService>();
 
 await builder.Build().RunAsync();
