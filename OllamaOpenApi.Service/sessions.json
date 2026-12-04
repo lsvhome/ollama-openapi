@@ -16,7 +16,7 @@
       "UserPrompts": [
         {
           "Id": "5bacaaa5-75a9-4573-a032-ea984250303f",
-          "UserPromptText": "get list of available tools",
+          "UserPromptText": "show me contents of file /home/ubuntu/git/ollama-intel-arc/workspace/ollama-openapi-manual/OllamaOpenApi.Service/test.txt",
           "UserPromptCompletedSummary": "",
           "Messages": [],
           "Thoughts": [],

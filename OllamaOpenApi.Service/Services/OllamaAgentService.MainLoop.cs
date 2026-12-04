@@ -1,4 +1,5 @@
 using System;
+using System.ClientModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -6,6 +7,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
@@ -14,6 +16,12 @@ using OllamaOpenApi.Service.Tools;
 using OllamaSharp;
 using OllamaSharp.Models.Chat;
 using OllamaSharp.Tools;
+using ChatRole = OllamaSharp.Models.Chat.ChatRole;
+
+
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+using OpenAI;
 
 namespace OllamaOpenApi.Service.Services
 {
@@ -140,8 +148,31 @@ namespace OllamaOpenApi.Service.Services
             
             //IChat chat = new Chat(_ollamaClient!, systemPromptText) { Think = thinkValue };
             
-            IChat chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(_ollamaClient!, new JsonSerializerOptions()) { Think = thinkValue };
+            //IChat chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(_ollamaClient!, new JsonSerializerOptions()) { Think = thinkValue };
+            
+            //var openAiClient = new OpenAIClient(Environment.GetEnvironmentVariable("OPENAI_API_KEY")!);
+            
 
+            var options = new OpenAIClientOptions
+            {
+                // Point to your local server or third-party proxy
+                Endpoint = new Uri("http://localhost:11434/v1")
+            };            
+            
+            var credential = new ApiKeyCredential("ollama");
+
+            var openAiClient = new OpenAIClient("ollama");
+
+            IChatClient chatClient = new OpenAIClient(credential, options)
+                .GetChatClient("gemma4-dev:latest")
+                .AsIChatClient()
+                .AsBuilder()
+                .UseFunctionInvocation() // Automatically executes requested tools and feeds results back
+                //.UseLogging()
+                .Build();
+
+            IChat chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(chatClient!, new JsonSerializerOptions()) { Think = thinkValue };
+            
             var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed).SelectMany(s => s.Messages).OrderBy(m => m.Created);
             foreach (var each in completedMessages)
             {
@@ -253,7 +284,31 @@ namespace OllamaOpenApi.Service.Services
                 }
             };
 
-            var tools = await GetAvailableToolsAsync(session.Id);
+            //var tools = await GetAvailableToolsAsync(session.Id);
+            
+            AITool[] tools = [
+                AIFunctionFactory.Create(Tools.ToolConsole.GetCurrentDirectory),
+                AIFunctionFactory.Create(Tools.ToolConsole.SetCurrentDirectory),
+                AIFunctionFactory.Create(Tools.ToolConsole.CommandLineToolExecute),
+                AIFunctionFactory.Create(Tools.ToolConsole.MultilineScriptExecute),
+                AIFunctionFactory.Create(Tools.ToolConsole.CurrentDirectoryTree),
+                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryContents),
+                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryCreate),
+                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryDelete),
+                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryExists),
+                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryMove),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileDelete),
+                AIFunctionFactory.Create(Tools.ToolConsole.EnsureDirectoryExists),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileExists),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileMove),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileRead),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileWrite),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileReadBase64),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileWriteBase64),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileReplaceRegex),
+                AIFunctionFactory.Create(Tools.ToolConsole.FileReplaceText),
+            ];
+
 
             var queriesToProcess = session.UserPrompts
                 .Where(q => q.Status == UserPromptStatus.Ready || q.Status == UserPromptStatus.InProgress)
