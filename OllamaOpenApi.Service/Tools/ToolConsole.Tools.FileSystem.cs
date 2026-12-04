@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Text;
@@ -80,6 +81,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the file to read.</param>
     /// <returns>The contents of the file.</returns>
     [OllamaTool]
+    [Description("Read file text contents from a given path.")]
     public static string FileRead(string path) => System.IO.File.ReadAllText(path);
 
     /// <summary>
