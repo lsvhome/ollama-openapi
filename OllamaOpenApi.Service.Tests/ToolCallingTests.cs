@@ -9,6 +9,7 @@ using OllamaOpenApi.Service.Services;
 using OllamaSharp.Models.Chat;
 using Xunit;
 using Moq;
+using OllamaSharp.MicrosoftAi;
 
 namespace OllamaOpenApi.Service.Tests;
 
@@ -28,6 +29,7 @@ public class ToolCallingTests
             .Build();
 
         var logger = new NullLogger<OllamaAgentService>();
+        var chatlogger = new NullLogger<MicrosoftAiChat>();
         IExternalSource s = new ExternalSourceEmail(new NullLogger<ExternalSourceEmail>());
 
         var serviceCollection = new ServiceCollection();
@@ -35,7 +37,7 @@ public class ToolCallingTests
         var serviceProvider = serviceCollection.BuildServiceProvider();
         var httpClientFactory = serviceProvider.GetRequiredService<IHttpClientFactory>();
 
-        var service = new OllamaAgentService(configuration, s, logger, httpClientFactory);
+        var service = new OllamaAgentService(configuration, s, logger, chatlogger, httpClientFactory);
 
         // Act
         var tools = await service.GetAvailableToolsAsync();

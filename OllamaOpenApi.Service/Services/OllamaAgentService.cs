@@ -13,6 +13,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using OllamaOpenApi.Dto;
 using OllamaSharp;
+using OllamaSharp.MicrosoftAi;
 using OllamaSharp.Models.Chat;
 
 namespace OllamaOpenApi.Service.Services
@@ -28,6 +29,7 @@ namespace OllamaOpenApi.Service.Services
 
         private readonly IConfiguration _configuration;
         private readonly ILogger<OllamaAgentService> _logger;
+        private readonly ILogger<MicrosoftAiChat> _chatlogger;
         private readonly IHttpClientFactory _httpClientFactory;
         private OllamaSharp.OllamaApiClient? _ollamaClient;
 
@@ -36,11 +38,12 @@ namespace OllamaOpenApi.Service.Services
         private ExecutionList _executionList = new()!;
         private CancellationTokenSource _activeSessionCts = new();
 
-        public OllamaAgentService(IConfiguration configuration, IExternalSource externalSource, ILogger<OllamaAgentService> logger, IHttpClientFactory httpClientFactory)
+        public OllamaAgentService(IConfiguration configuration, IExternalSource externalSource, ILogger<OllamaAgentService> logger, ILogger<MicrosoftAiChat> chatlogger, IHttpClientFactory httpClientFactory)
         {
             _configuration = configuration;
             _externalSource = externalSource;
             _logger = logger;
+            _chatlogger = chatlogger;
             _httpClientFactory = httpClientFactory;
         }
 
