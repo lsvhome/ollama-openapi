@@ -162,7 +162,7 @@ namespace OllamaOpenApi.Service.Services
                 .Build();
 
             IChat chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(chatClient!, new JsonSerializerOptions()) { Think = thinkValue };
-            
+
             var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed).SelectMany(s => s.Messages).OrderBy(m => m.Created);
             foreach (var each in completedMessages)
             {
@@ -274,7 +274,7 @@ namespace OllamaOpenApi.Service.Services
                 }
             };
 
-            var tools = await GetAvailableToolsAsync2(session.Id);
+            var tools = await GetAvailableToolsAsync(session.Id);
 
             var queriesToProcess = session.UserPrompts
                 .Where(q => q.Status == UserPromptStatus.Ready || q.Status == UserPromptStatus.InProgress)
@@ -431,55 +431,35 @@ namespace OllamaOpenApi.Service.Services
 
         // public static List<OllamaSharp.Models.Chat.Tool> Tools1 { get; } = [new FileWriteTool()];
 
-        internal Task<List<AITool>> GetAvailableToolsAsync2(Guid? sessionId = null)
+        public async Task<List<AITool>> GetAvailableToolsAsync(Guid? sessionId = null)
+        {
+            var localTools = await GetLocalToolsAsync();
+            var mcpTools = await GetMcpToolsAsync(sessionId);
+
+            var allTools = new List<AITool>();
+            allTools.AddRange(localTools);
+            allTools.AddRange(mcpTools);
+
+            _logger.LogDebug("GetAvailableToolsAsync2: [ {list} ]", string.Join(", ", allTools.Select(t => t.Name)));
+            return allTools;
+        }
+
+        public Task<List<AIFunction>> GetLocalToolsAsync(Guid? sessionId = null)
         {
             var allTools = typeof(OllamaOpenApi.Service.Tools.ToolConsole)
                 .GetMethods(BindingFlags.Public | BindingFlags.Static)
                 .Where(m => m.GetCustomAttribute<OllamaToolAttribute>() != null)
-                .Select(m => (AITool)AIFunctionFactory.Create(m, target: null, options: null))
+                .Select(m => AIFunctionFactory.Create(m, target: null, options: null))
                 .ToList();
             _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", allTools.Select(t => t.Name)));
 
             return Task.FromResult(allTools);
         }
 
-        internal async Task<List<OllamaSharp.Models.Chat.Tool>> GetAvailableToolsAsync(Guid? sessionId = null)
+        public async Task<List<McpClientTool>> GetMcpToolsAsync(Guid? sessionId = null)
         {
-            var localTools = await GetLocalToolsAsync();
-            var mcpTools = await GetMcpToolsAsync(sessionId);
 
-            var allTools = new List<OllamaSharp.Models.Chat.Tool>();
-            allTools.AddRange(localTools);
-            allTools.AddRange(mcpTools);
-
-            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", allTools.Select(t => t.Function.Name)));
-            return allTools;
-        }
-
-        public async Task<List<OllamaSharp.Models.Chat.Tool>> GetLocalToolsAsync()
-        {
-            var allowLocalTools = _configuration.GetValue<bool>("allow-local-tools", true);
-            _logger.LogDebug("GetLocalToolsAsync.allowLocalTools = [{allowLocalTools}]", allowLocalTools);
-
-            if (!allowLocalTools)
-            {
-                return new List<OllamaSharp.Models.Chat.Tool>();
-            }
-
-            var localTools = Assembly.GetExecutingAssembly().GetTypes()
-                .Where(t => typeof(OllamaSharp.Models.Chat.Tool).IsAssignableFrom(t) && !t.IsInterface && !t.IsAbstract)
-                .Select(t => (OllamaSharp.Models.Chat.Tool?)Activator.CreateInstance(t))
-                .Where(t => t != null)
-                .Cast<OllamaSharp.Models.Chat.Tool>()
-                .Distinct()
-                .ToList();
-
-            return localTools;
-        }
-
-        public async Task<List<OllamaSharp.Models.Chat.Tool>> GetMcpToolsAsync(Guid? sessionId = null)
-        {
-            List<OllamaSharp.Models.Chat.Tool> ret = new List<OllamaSharp.Models.Chat.Tool>();
+            var ret = new List<McpClientTool>();
             var servers = await this.GetServersAsync(sessionId);
             foreach (var server in servers)
             {
@@ -492,25 +472,13 @@ namespace OllamaOpenApi.Service.Services
                         Endpoint = new Uri(server.Url)
                     });
 
+                    // 2. Connect to the MCP server and discover its tools
+                    // Keep mcpClient alive while the chat client uses its tools
                     await using (var mcpClient = await McpClient.CreateAsync(clientTransport!))
                     {
-                        var mcpTools = await mcpClient.ListToolsAsync();
-                        foreach (var mcpTool in mcpTools)
-                        {
-                            var json = System.Text.Json.JsonSerializer.Serialize(mcpTool);
-                            using var doc = System.Text.Json.JsonDocument.Parse(json);
-                            var root = doc.RootElement;
+                        IList<McpClientTool> mcpTools = await mcpClient.ListToolsAsync();
 
-                            ret.Add(new OllamaSharp.Models.Chat.Tool
-                            {
-                                Function = new OllamaSharp.Models.Chat.Function
-                                {
-                                    Name = root.TryGetProperty("name", out var n) ? n.GetString() : root.TryGetProperty("Name", out var n2) ? n2.GetString() : null,
-                                    Description = root.TryGetProperty("description", out var d) ? d.GetString() : root.TryGetProperty("Description", out var d2) ? d2.GetString() : null,
-                                    Parameters = MapMcpInputSchemaToParameters(root.TryGetProperty("inputSchema", out var s) ? s : root.TryGetProperty("InputSchema", out var s2) ? s2 : default)
-                                }
-                            });
-                        }
+                        ret.AddRange(mcpTools);
 
                         _logger.LogDebug("GetMcpToolsAsync: tools of {server} = [{mcpTools.Count}] loaded", server.Name, mcpTools.Count());
                     }

@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Microsoft.Extensions.AI;
+using ModelContextProtocol.Client;
 using OllamaOpenApi.Dto;
 using OllamaOpenApi.Service.Services;
 
@@ -187,14 +189,14 @@ namespace OllamaOpenApi.Service.Tests
             return Task.FromResult<McpServerConfig?>(null);
         }
 
-        public Task<List<OllamaSharp.Models.Chat.Tool>> GetLocalToolsAsync()
+        public Task<List<AIFunction>> GetLocalToolsAsync(Guid? sessionId = null)
         {
-            return Task.FromResult(new List<OllamaSharp.Models.Chat.Tool>());
+            return Task.FromResult(new List<AIFunction>());
         }
 
-        public Task<List<OllamaSharp.Models.Chat.Tool>> GetMcpToolsAsync(Guid? sessionId = null)
+        public Task<List<McpClientTool>> GetMcpToolsAsync(Guid? sessionId = null)
         {
-            return Task.FromResult(new List<OllamaSharp.Models.Chat.Tool>());
+            return Task.FromResult(new List<McpClientTool>());
         }
 
         private class SessionEnvelope

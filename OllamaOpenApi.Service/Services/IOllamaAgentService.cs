@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Microsoft.Extensions.AI;
+using ModelContextProtocol.Client;
 using OllamaOpenApi.Dto;
 
 namespace OllamaOpenApi.Service.Services
@@ -62,7 +64,7 @@ namespace OllamaOpenApi.Service.Services
         // MCP servers
         Task<IEnumerable<McpServerConfig>> GetServersAsync(Guid? sessionId = null);
         Task<McpServerConfig?> GetServerAsync(string name, Guid? sessionId = null);
-        Task<List<OllamaSharp.Models.Chat.Tool>> GetLocalToolsAsync();
-        Task<List<OllamaSharp.Models.Chat.Tool>> GetMcpToolsAsync(Guid? sessionId = null);
+        Task<List<AIFunction>> GetLocalToolsAsync(Guid? sessionId = null);
+        Task<List<McpClientTool>> GetMcpToolsAsync(Guid? sessionId = null);
     }
 }
