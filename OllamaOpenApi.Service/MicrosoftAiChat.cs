@@ -83,10 +83,12 @@ public class MicrosoftAiChat
 
 		await foreach (var update in responseStream.ConfigureAwait(false))
 		{
-			if (update.Contents == null || update.Contents.Count == 0)
+			if (update?.Contents == null || update.Contents.Count == 0)
 				continue;
 
 			_logger.LogDebug("Update:{ln}[ {@update} ]", System.Environment.NewLine, update);
+			messageBuilder.Role = update.Role;
+			thoughtBuilder.Role = update.Role;
 
 			foreach (var content in update.Contents)
 			{
