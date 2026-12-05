@@ -13,7 +13,7 @@ namespace OllamaSharp.MicrosoftAi;
 /// <summary>
 /// An implementation of <see cref="IChat"/> using <see cref="IChatClient"/> from Microsoft.Extensions.AI.
 /// </summary>
-public class MicrosoftAiChat : IChat
+public class MicrosoftAiChat
 {
 	private readonly ILogger<MicrosoftAiChat> _logger;
 	private readonly IChatClient _client;
