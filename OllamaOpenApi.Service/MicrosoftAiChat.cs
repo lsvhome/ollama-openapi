@@ -72,6 +72,7 @@ public class MicrosoftAiChat
 		var chatMessages = Messages.Select(AbstractionMapper.ToChatMessage).ToList();
 		var options = new ChatOptions
 		{
+			Reasoning = new ReasoningOptions{ Effort = (ReasoningEffort)this.Think, Output = ReasoningOutput.Full },
 			Tools = tools.Select(t => (AITool)t).ToArray()
 		};
 
