@@ -19,6 +19,7 @@ public partial class ToolConsole
     /// <param name="path">[Required] The path of the file to write to.</param>
     /// <param name="contents">The contents to write to the file.</param>
     [OllamaTool]
+    [Description("Write contents to a file at a given path.")]
     public static string FileWrite([Required] string path, string contents)
     {
         if (string.IsNullOrWhiteSpace(path))
@@ -42,6 +43,7 @@ public partial class ToolConsole
     /// <param name="path">[Required] The path of the file to write to.</param>
     /// <param name="contents">The base64 content to write to the file.</param>
     [OllamaTool]
+    [Description("Write base64 contents as binary data to a file at a given path.")]
     public static string FileWriteBase64([Required] string path, string base64Contents)
     {
         if (string.IsNullOrWhiteSpace(path))
@@ -64,6 +66,7 @@ public partial class ToolConsole
     /// </summary>
     /// <param name="path">The path of the file to delete.</param>
     [OllamaTool]
+    [Description("Delete a file at a given path.")]
     public static string FileDelete(string path)
     {
         if (string.IsNullOrWhiteSpace(path))
@@ -90,6 +93,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the file to read.</param>
     /// <returns>The contents of the file in base64 format.</returns>
     [OllamaTool]
+    [Description("Read binary or image file contents as base64 from a given path.")]
     public static string FileReadBase64(string path) => Convert.ToBase64String(System.IO.File.ReadAllBytes(path));
 
     /// <summary>
@@ -98,6 +102,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the file to check.</param>
     /// <returns>A boolean indicating whether the file exists.</returns>
     [OllamaTool]
+    [Description("Check if a file exists at a given path.")]
     public static string FileExists(string path) => System.IO.File.Exists(path).ToString();
 
     /// <summary>
@@ -107,6 +112,7 @@ public partial class ToolConsole
     /// <param name="newPath">The new path for the file.</param>
     /// <returns>A message indicating the result of the operation.</returns>
     [OllamaTool]
+    [Description("Move (rename) a file from one path to another.")]
     public static string FileMove(string oldPath, string newPath)
     {
         if (string.IsNullOrWhiteSpace(oldPath))
@@ -134,6 +140,7 @@ public partial class ToolConsole
     /// </summary>
     /// <returns>The current working directory.</returns>
     [OllamaTool]
+    [Description("Gets the current working directory.")]
     public static string GetCurrentDirectory() => System.IO.Directory.GetCurrentDirectory();
 
     /// <summary>
@@ -142,6 +149,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the directory to set as the current working directory.</param>
     /// <returns>The current working directory.</returns>
     [OllamaTool]
+    [Description("Sets (changes) the current working directory.")]
     public static string SetCurrentDirectory(string path)
     {
         if (string.IsNullOrWhiteSpace(path))
@@ -159,6 +167,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the directory to check.</param>
     /// <returns>A boolean indicating whether the directory exists.</returns>
     [OllamaTool]
+    [Description("Check if a directory exists at a given path.")]
     public static string DirectoryExists(string path) => System.IO.Directory.Exists(path).ToString();
 
     /// <summary>
@@ -167,6 +176,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the directory to ensure.</param>
     /// <returns>A boolean indicating whether the directory exists.</returns>
     [OllamaTool]
+    [Description("Ensure a directory exists at a given path. When directory does not exist, it will be created. If any of parent directories do not exist, they will also be created.")]
     public static string EnsureDirectoryExists(string path)
     {
         if (string.IsNullOrWhiteSpace(path))
@@ -194,6 +204,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the directory to create.</param>
     /// <returns>The directory info of the created directory.</returns>
     [OllamaTool]
+    [Description("Create a directory at a given path.")]
     public static string DirectoryCreate(string path) { EnsureDirectoryExists(path); return $"Created directory: {path}"; }
 
     /// <summary>
@@ -202,6 +213,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the directory to delete.</param>
     /// <returns>A boolean indicating whether the directory was deleted.</returns>
     [OllamaTool]
+    [Description("Delete a directory at a given path.")]
     public static string DirectoryDelete(string path)
     {
         if (string.IsNullOrWhiteSpace(path))
@@ -220,6 +232,7 @@ public partial class ToolConsole
     /// <param name="newPath">The new path for the directory.</param>
     /// <returns>A message indicating the result of the operation.</returns>
     [OllamaTool]
+    [Description("Move (rename) a directory from one path to another.")]
     public static string DirectoryMove(string oldPath, string newPath)
     {
         if (string.IsNullOrWhiteSpace(oldPath))
@@ -248,6 +261,7 @@ public partial class ToolConsole
     /// <param name="path">The path of the directory to read.</param>
     /// <returns>A list of files and subdirectories in the specified directory.</returns>
     [OllamaTool]
+    [Description("Get the contents of a directory at a given path.")]
     public static string DirectoryContents(string path) { return $"Contents of directory {path}: {string.Join(System.Environment.NewLine, System.IO.Directory.GetFileSystemEntries(path))}"; }
 
     /// <summary>
@@ -255,6 +269,7 @@ public partial class ToolConsole
     /// </summary>
     /// <returns>A list of files and subdirectories in the current directory recursively.</returns>
     [OllamaTool]
+    [Description("Get the folders and files tree of a current directory.")]
     public static string CurrentDirectoryTree()
     {
         return CommandLineToolExecute($"tree -a -n --gitignore --dirsfirst --noreport");
@@ -268,6 +283,7 @@ public partial class ToolConsole
     /// <param name="newText">The text to replace with.</param>
     /// <returns>A message indicating the result of the operation.</returns>
     [OllamaTool]
+    [Description("Replaces all occurrences of a case-sensitive text in a file.")]
     public static string FileReplaceText(string path, string oldText, string newText)
     {
         if (!System.IO.File.Exists(path))
@@ -294,6 +310,7 @@ public partial class ToolConsole
     /// <param name="replacement">The text to replace the match with.</param>
     /// <returns>A message indicating the result of the operation.</returns>
     [OllamaTool]
+    [Description("Replaces all occurrences of a regex pattern in a file.")]
     public static string FileReplaceRegex(string path, string regexPattern, string replacement)
     {
         if (!System.IO.File.Exists(path))
@@ -322,6 +339,7 @@ public partial class ToolConsole
     /// <param name="commandLine">The complete command or program with parameters for execution.</param>
     /// <returns>The result of the command-line tool execution.</returns>
     [OllamaTool]
+    [Description("Executes a local application/tool with arguments(parameters) and without chaining commands. Just execution of single program.")]
     public static string CommandLineToolExecute(string commandLine)
     {
         Console.WriteLine("DEBUG: Executing single-line command-line tool: " + commandLine);
@@ -390,6 +408,7 @@ public partial class ToolConsole
     /// <param name="script">The list of commands to execute. Each line is a separate command to execute. Provided script would be placed into shell script file and executed with /bin/bash.</param>
     /// <returns>The result of the command-line tool execution.</returns>
     [OllamaTool]
+    [Description("Executes a list of commands sequentially.")]
     public static string MultilineScriptExecute(string script)
     {
         StringBuilder sb0 = new StringBuilder();
