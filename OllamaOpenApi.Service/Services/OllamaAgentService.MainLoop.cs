@@ -145,23 +145,13 @@ namespace OllamaOpenApi.Service.Services
             }
 
             var thinkValue = MapThinkLevel(session.ThinkLevel);
-            
-            //IChat chat = new Chat(_ollamaClient!, systemPromptText) { Think = thinkValue };
-            
-            //IChat chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(_ollamaClient!, new JsonSerializerOptions()) { Think = thinkValue };
-            
-            //var openAiClient = new OpenAIClient(Environment.GetEnvironmentVariable("OPENAI_API_KEY")!);
-            
 
             var options = new OpenAIClientOptions
             {
-                // Point to your local server or third-party proxy
-                Endpoint = new Uri("http://localhost:11434/v1")
-            };            
-            
-            var credential = new ApiKeyCredential("ollama");
+                Endpoint = new Uri(_configuration.GetValue<string>("openai_host") ?? throw new ApplicationException("openai_host variable not configured"))
+            };
 
-            var openAiClient = new OpenAIClient("ollama");
+            var credential = new ApiKeyCredential(_configuration.GetValue<string>("openai_key") ?? throw new ApplicationException("openai_key variable not configured"));
 
             IChatClient chatClient = new OpenAIClient(credential, options)
                 .GetChatClient("gemma4-dev:latest")
@@ -284,31 +274,7 @@ namespace OllamaOpenApi.Service.Services
                 }
             };
 
-            //var tools = await GetAvailableToolsAsync(session.Id);
-            
-            AITool[] tools = [
-                AIFunctionFactory.Create(Tools.ToolConsole.GetCurrentDirectory),
-                AIFunctionFactory.Create(Tools.ToolConsole.SetCurrentDirectory),
-                AIFunctionFactory.Create(Tools.ToolConsole.CommandLineToolExecute),
-                AIFunctionFactory.Create(Tools.ToolConsole.MultilineScriptExecute),
-                AIFunctionFactory.Create(Tools.ToolConsole.CurrentDirectoryTree),
-                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryContents),
-                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryCreate),
-                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryDelete),
-                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryExists),
-                AIFunctionFactory.Create(Tools.ToolConsole.DirectoryMove),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileDelete),
-                AIFunctionFactory.Create(Tools.ToolConsole.EnsureDirectoryExists),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileExists),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileMove),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileRead),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileWrite),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileReadBase64),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileWriteBase64),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileReplaceRegex),
-                AIFunctionFactory.Create(Tools.ToolConsole.FileReplaceText),
-            ];
-
+            var tools = await GetAvailableToolsAsync2(session.Id);
 
             var queriesToProcess = session.UserPrompts
                 .Where(q => q.Status == UserPromptStatus.Ready || q.Status == UserPromptStatus.InProgress)
@@ -464,6 +430,18 @@ namespace OllamaOpenApi.Service.Services
         }
 
         // public static List<OllamaSharp.Models.Chat.Tool> Tools1 { get; } = [new FileWriteTool()];
+
+        internal Task<List<AITool>> GetAvailableToolsAsync2(Guid? sessionId = null)
+        {
+            var allTools = typeof(OllamaOpenApi.Service.Tools.ToolConsole)
+                .GetMethods(BindingFlags.Public | BindingFlags.Static)
+                .Where(m => m.GetCustomAttribute<OllamaToolAttribute>() != null)
+                .Select(m => (AITool)AIFunctionFactory.Create(m, target: null, options: null))
+                .ToList();
+            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", allTools.Select(t => t.Name)));
+
+            return Task.FromResult(allTools);
+        }
 
         internal async Task<List<OllamaSharp.Models.Chat.Tool>> GetAvailableToolsAsync(Guid? sessionId = null)
         {
