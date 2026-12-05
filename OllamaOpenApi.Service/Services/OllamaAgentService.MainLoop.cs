@@ -415,56 +415,9 @@ namespace OllamaOpenApi.Service.Services
                     }
 
                     q.Response = string.Concat(responseList);
-
+                    q.UserPromptCompletedSummary = q.Response;
 
                     _logger.LogInformation("Completed query {QueryId} for session {SessionId}", q.Id, session.Id);
-
-
-                    //// Doublechek
-                    string doubleCheckAnswer = string.Empty;
-                    string completedPhrase = "Completed";
-                    int count = 1;
-
-                    while (doubleCheckAnswer != completedPhrase && count-- > 0)
-                    {
-                        chat.Messages.RemoveAll(m => m.Role != ChatRole.System && m.Role != ChatRole.User);
-
-                        var responseEnumerable1 = chat.SendAsync($@"Doublecheck user request is fullfilled:
-    {q.UserPromptText}
-    If user request fullfilled completely, answer '{completedPhrase}'",
-                        tools: tools,
-                        imagesAsBase64: null,
-                        format: null,
-                        state: q,
-                        cancellationToken: stoppingToken);
-
-                        doubleCheckAnswer = string.Concat(responseEnumerable1);
-                    }
-
-                    _logger.LogInformation("Doublechecked query {QueryId} for session {SessionId}: [ {doubleCheckAnswer} ]", q.Id, session.Id, doubleCheckAnswer);
-
-                    //// Summary
-                    chat.Messages.Clear();
-                    chat.Messages.AddRange(q.Messages.OrderBy(m => m.Created));
-
-                    foreach (var each in q.Messages)
-                    {
-                        if (!chat.Messages.Any(m => m.Id == each.Id))
-                        {
-                            chat.Messages.Add(each);
-                        }
-                    }
-
-                    var responseEnumerable2 = chat.SendAsync("Provide short explanation what were done.",
-                        tools: tools,
-                        imagesAsBase64: null,
-                        format: null,
-                        state: q,
-                        cancellationToken: stoppingToken);
-
-                    q.UserPromptCompletedSummary = string.Concat(responseEnumerable2);
-
-                    _logger.LogInformation("Got summary for query {QueryId} of session {UserPromptCompletedSummary}: [ {summaru} ]", q.Id, session.Id, q.UserPromptCompletedSummary);
 
                     q.Status = UserPromptStatus.Completed;
                     q.CompletedTimestamp = DateTime.UtcNow;
