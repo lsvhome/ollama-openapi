@@ -1,6 +1,8 @@
+using System;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Logging;
 using OllamaSharp.Models;
 using OllamaSharp.Models.Chat;
 using OllamaSharp.Tools;
@@ -13,11 +15,13 @@ namespace OllamaSharp.MicrosoftAi;
 /// </summary>
 public class MicrosoftAiChat : IChat
 {
+	private readonly ILogger<MicrosoftAiChat> _logger;
 	private readonly IChatClient _client;
 	private readonly JsonSerializerOptions _serializerOptions;
 
-	public MicrosoftAiChat(IChatClient client, JsonSerializerOptions? serializerOptions = null)
+	public MicrosoftAiChat(ILogger<MicrosoftAiChat> logger, IChatClient client, JsonSerializerOptions? serializerOptions = null)
 	{
+		_logger = logger;
 		_client = client ?? throw new ArgumentNullException(nameof(client));
 		_serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
 	}
@@ -80,6 +84,8 @@ public class MicrosoftAiChat : IChat
 		{
 			if (update.Contents == null || update.Contents.Count == 0)
 				continue;
+
+			_logger.LogDebug("Update:{ln}[ {@update} ]", System.Environment.NewLine, update);
 
 			foreach (var content in update.Contents)
 			{
