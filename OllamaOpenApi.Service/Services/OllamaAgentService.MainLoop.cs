@@ -148,7 +148,8 @@ namespace OllamaOpenApi.Service.Services
 
             var options = new OpenAIClientOptions
             {
-                Endpoint = new Uri(_configuration.GetValue<string>("openai_host") ?? throw new ApplicationException("openai_host variable not configured"))
+                Endpoint = new Uri(_configuration.GetValue<string>("openai_host") ?? throw new ApplicationException("openai_host variable not configured")),
+                NetworkTimeout = TimeSpan.FromHours(24)
             };
 
             var credential = new ApiKeyCredential(_configuration.GetValue<string>("openai_key") ?? throw new ApplicationException("openai_key variable not configured"));
