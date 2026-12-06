@@ -85,7 +85,7 @@ public class MicrosoftAiChat
         {
             Instructions = _session.SystemPrompt,
             Reasoning = new ReasoningOptions { Effort = (ReasoningEffort)this.Think, Output = ReasoningOutput.Full },
-            Tools = tools.Select(t => (AITool)t).ToArray()
+            Tools = tools?.Select(t => (AITool)t).ToArray()
         };
 
         var responseStream = _client.GetStreamingResponseAsync(chatMessages, options, cancellationToken);
