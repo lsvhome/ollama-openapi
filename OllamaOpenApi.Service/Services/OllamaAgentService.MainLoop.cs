@@ -168,7 +168,6 @@ namespace OllamaOpenApi.Service.Services
                 .UseLogging(loggerFactory) // Logs incoming requests and final responses
                 .UseFunctionInvocation() // Automatically executes requested tools and feeds results back
                 .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
-                .UseChatReducer()
                 .Build();
 
             var chat = new MicrosoftAiChat(_chatlogger, chatClient!, session, new JsonSerializerOptions()) { Think = thinkValue };
