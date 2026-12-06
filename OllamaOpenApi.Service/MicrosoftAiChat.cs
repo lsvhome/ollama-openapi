@@ -42,6 +42,7 @@ public class MicrosoftAiChat
     public event EventHandler<ToolCallEventArgs>? OnToolCall;
     public event EventHandler<ToolResultEventArgs>? OnToolResult;
     public event EventHandler<MessageEventArgs>? OnMessage;
+    public event EventHandler<ChatMessageEventArgs>? OnChatMessage;
 
     public List<Message> Messages { get; set; } = [];
     public List<ChatMessage> ChatMessages { get; set; } = [];
@@ -190,6 +191,11 @@ public class MicrosoftAiChat
             {
                 OnThink?.Invoke(this, new ChatEventArgs { Text = thoughtLine, State = state });
                 OnThought?.Invoke(this, new ChatEventArgs { Text = thoughtLine, State = state });
+            }
+
+            foreach (var responseMessage in response.Messages)
+            {
+                OnChatMessage?.Invoke(this, new ChatMessageEventArgs { ChatMessage = responseMessage, State = state });
             }
 
             var texts = response.Messages

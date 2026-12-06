@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Extensions.AI;
 using OllamaSharp.Models.Chat;
 
 namespace OllamaOpenApi.Dto
@@ -11,6 +12,7 @@ namespace OllamaOpenApi.Dto
         public string UserPromptText { get; set; } = string.Empty;
         public string UserPromptCompletedSummary { get; set; } = string.Empty;
         public List<Message> Messages { get; set; } = new List<Message>();
+        public List<ChatMessage> ChatMessages { get; set; } = new List<ChatMessage>();
         public List<Message> Thoughts { get; set; } = new List<Message>();
         public List<UserPromptAttachment> Attachments { get; set; } = new List<UserPromptAttachment>();
         public string Response { get; set; } = string.Empty;

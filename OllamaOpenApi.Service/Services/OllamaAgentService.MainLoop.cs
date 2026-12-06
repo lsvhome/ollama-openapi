@@ -283,6 +283,24 @@ namespace OllamaOpenApi.Service.Services
                 }
             };
 
+            chat.OnChatMessage += (sender, msgArgs) =>
+            {
+                try
+                {
+                    if (msgArgs == null || msgArgs.ChatMessage == null) return;
+                    _logger.LogDebug("Append messages for session {SessionId} : [{Text}]", session.Id,
+                        msgArgs.ChatMessage.Text);
+                    if (msgArgs.State is UserPrompt up)
+                    {
+                        up.ChatMessages.Add(msgArgs.ChatMessage);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error in OnChatMessage");
+                }
+            };
+
             chat.OnBeforeSend += (sender, msgArgs) =>
             {
                 try
