@@ -1,0 +1,134 @@
+I would like to interrupt progressing request, reboot harnes computer, reboot client computer and resume it . So, I need mechanizm to export-import whole conversation with all messages (including tool calls) and continue it from interruption point.
+16:42
+To interrupt an active request, survive full reboots of both the harness and client computers, and resume cleanly from the exact interruption point, serialize your List<ChatMessage> using AIJsonUtilities.DefaultOptions after sanitizing any half-executed tool calls.
+
+Why AIJsonUtilities.DefaultOptions is Required
+
+Standard System.Text.Json options cannot deserialize polymorphic AIContent subtypes inside ChatMessage.Contents (such as TextContent, FunctionCallContent, FunctionResultContent, and TextReasoningContent). Microsoft.Extensions.AI provides AIJsonUtilities.DefaultOptions pre-configured with all polymorphic type discriminators so every tool call ID, argument payload, and result survives disk persistence intact.
+
+Complete Export, Sanitize & Resume Implementation
+
+csharp
+using System.Text.Json;
+using Microsoft.Extensions.AI;
+
+public static class PersistentChatSession
+{
+    private const string SavePath = "chat_session.json";
+
+    // 1. Run with cancellation support; save state even if interrupted or rebooting
+    public static async Task RunTurnAsync(
+        IChatClient chatClient,
+        List<ChatMessage> history,
+        ChatOptions options,
+        CancellationToken ct)
+    {
+        List<ChatResponseUpdate> updates = [];
+
+        try
+        {
+            await foreach (var update in chatClient.GetStreamingResponseAsync(history, options, ct))
+            {
+                Console.Write(update.Text);
+                updates.Add(update);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            Console.WriteLine("\n[Interrupted - saving checkpoint before reboot]");
+        }
+        finally
+        {
+            // Commit whatever arrived before interruption (text, tool calls, or tool results)
+            if (updates.Count > 0)
+            {
+                history.AddMessages(updates);
+            }
+
+            // Clean up any dangling tool calls that never finished executing
+            SanitizeIncompleteToolCalls(history);
+
+            // Persist full conversation to disk
+            await ExportHistoryAsync(history, SavePath);
+        }
+    }
+
+    // 2. Export full conversation (including all tool calls & results) to JSON
+    public static async Task ExportHistoryAsync(List<ChatMessage> history, string filePath)
+    {
+        string json = JsonSerializer.Serialize(history, AIJsonUtilities.DefaultOptions);
+        await File.WriteAllTextAsync(filePath, json);
+    }
+
+    // 3. Import conversation after reboot
+    public static async Task<List<ChatMessage>> ImportHistoryAsync(string filePath)
+    {
+        if (!File.Exists(filePath))
+        {
+            return [new(ChatRole.System, "You are a helpful assistant.")];
+        }
+
+        string json = await File.ReadAllTextAsync(filePath);
+        return JsonSerializer.Deserialize<List<ChatMessage>>(json, AIJsonUtilities.DefaultOptions) ?? [];
+    }
+
+    // 4. Repair interrupted tool loops so the LLM API does not reject the history on resume
+    public static void SanitizeIncompleteToolCalls(List<ChatMessage> history)
+    {
+        // Collect all tool call IDs that already have a matching FunctionResultContent
+        var completedCallIds = history
+            .SelectMany(m => m.Contents)
+            .OfType<FunctionResultContent>()
+            .Select(r => r.CallId)
+            .ToHashSet();
+
+        // Find any FunctionCallContent without a result (e.g., interrupted mid-tool execution)
+        var pendingCalls = history
+            .SelectMany(m => m.Contents)
+            .OfType<FunctionCallContent>()
+            .Where(c => !completedCallIds.Contains(c.CallId))
+            .ToList();
+
+        if (pendingCalls.Count > 0)
+        {
+            // Option A: Inject an interrupted result so the model knows to re-run the tool upon resume
+            var syntheticResults = pendingCalls
+                .Select(call => (AIContent)new FunctionResultContent(
+                    call.CallId,
+                    "Tool execution was interrupted due to a system reboot. Please retry this tool call."))
+                .ToList();
+
+            history.Add(new ChatMessage(ChatRole.Tool, syntheticResults));
+        }
+    }
+}
+Будьте обачні, використовуючи код.
+
+Usage Across Reboots
+
+csharp
+// --- BEFORE REBOOT (Client / Harness) ---
+List<ChatMessage> history = await PersistentChatSession.ImportHistoryAsync("chat_session.json");
+history.Add(new ChatMessage(ChatRole.User, "Analyze all log files and summarize errors."));
+
+using var cts = new CancellationTokenSource();
+// Trigger cts.Cancel() when your shutdown/interrupt signal arrives
+await PersistentChatSession.RunTurnAsync(chatClient, history, chatOptions, cts.Token);
+
+// --- AFTER REBOOTING BOTH MACHINES ---
+// 1. Re-initialize your IChatClient and register the exact same ChatOptions.Tools
+// 2. Load the saved JSON history
+List<ChatMessage> restoredHistory = await PersistentChatSession.ImportHistoryAsync("chat_session.json");
+
+// 3. Resume from the exact interruption point
+restoredHistory.Add(new ChatMessage(ChatRole.User, "System reboot complete. Continue from where you left off."));
+await PersistentChatSession.RunTurnAsync(chatClient, restoredHistory, chatOptions, CancellationToken.None);
+Будьте обачні, використовуючи код.
+
+Critical Edge Cases for Cross-Reboot Resume
+
+• Dangling Tool Call IDs (SanitizeIncompleteToolCalls). If the process stops after the LLM emits a FunctionCallContent (call_123) but before FunctionInvokingChatClient finishes running the C# method and appends FunctionResultContent, OpenAI and Ollama will return an HTTP 400 error on resume. Injecting a synthetic FunctionResultContent (as shown above) keeps the message sequence valid and prompts the model to re-invoke the tool cleanly.
+• Re-registering ChatOptions.Tools. ChatOptions.Tools holds executable C# delegates, which are not serialized into List<ChatMessage>. After rebooting, always pass the rebuilt ChatOptions containing your AIFunction instances when calling GetStreamingResponseAsync or GetResponseAsync.
+• Atomic File Writes. If the harness machine reboots abruptly, write the JSON to a temporary file (chat_session.json.tmp) and call File.Move(tmpPath, SavePath, overwrite: true) so a power cut during serialization never corrupts your saved history.
+• Checkpointing Inside Long Tools. If FunctionInvokingChatClient executes multiple sequential tool calls in one turn, you can also wrap DelegatingChatClient or save inside your tool methods so progress is persisted after every individual tool completion rather than waiting for the outer stream loop to exit.
+Would you like to see how to checkpoint after every individual tool execution (so a hard power loss mid-turn doesn't lose completed tool calls), or how to store this serialized history in SQLite / PostgreSQL instead of a JSON file?
