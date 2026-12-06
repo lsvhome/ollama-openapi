@@ -25,7 +25,8 @@ public class MicrosoftAiChat
     private readonly JsonSerializerOptions _serializerOptions;
     private readonly IConfiguration _configuration;
 
-    public MicrosoftAiChat(ILogger<MicrosoftAiChat> logger, IConfiguration configuration, IChatClient client, Session session,
+    public MicrosoftAiChat(ILogger<MicrosoftAiChat> logger, IConfiguration configuration, IChatClient client,
+        Session session,
         JsonSerializerOptions? serializerOptions = null)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
@@ -50,33 +51,50 @@ public class MicrosoftAiChat
     public ThinkValue? Think { get; set; }
     public bool AllowRecursiveToolCalls { get; set; } = true;
 
-    public IAsyncEnumerable<string> SendAsync(string message, object? state = null, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<string> SendAsync(string message, object? state = null,
+        CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, state: state, cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<IEnumerable<byte>>? imagesAsBytes, object? state = null, CancellationToken cancellationToken = default)
-        => SendAsAsync(ChatRole.User, message, imagesAsBytes: imagesAsBytes, state: state, cancellationToken: cancellationToken);
+    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<IEnumerable<byte>>? imagesAsBytes,
+        object? state = null, CancellationToken cancellationToken = default)
+        => SendAsAsync(ChatRole.User, message, imagesAsBytes: imagesAsBytes, state: state,
+            cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<string>? imagesAsBase64, object? state = null, CancellationToken cancellationToken = default)
-        => SendAsAsync(ChatRole.User, message, imagesAsBase64: imagesAsBase64, state: state, cancellationToken: cancellationToken);
+    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<string>? imagesAsBase64, object? state = null,
+        CancellationToken cancellationToken = default)
+        => SendAsAsync(ChatRole.User, message, imagesAsBase64: imagesAsBase64, state: state,
+            cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<object>? tools, IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null, CancellationToken cancellationToken = default)
-        => SendAsAsync(ChatRole.User, message, tools: tools, imagesAsBase64: imagesAsBase64, format: format, state: state, cancellationToken: cancellationToken);
+    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<object>? tools,
+        IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
+        CancellationToken cancellationToken = default)
+        => SendAsAsync(ChatRole.User, message, tools: tools, imagesAsBase64: imagesAsBase64, format: format,
+            state: state, cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, object? state = null, CancellationToken cancellationToken = default)
-        => SendAsAsync(role, message, tools: null, imagesAsBase64: null, state: state, cancellationToken: cancellationToken);
+    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, object? state = null,
+        CancellationToken cancellationToken = default)
+        => SendAsAsync(role, message, tools: null, imagesAsBase64: null, state: state,
+            cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<IEnumerable<byte>>? imagesAsBytes, object? state = null, CancellationToken cancellationToken = default)
-        => SendAsAsync(role, message, imagesAsBase64: imagesAsBytes?.Select(b => Convert.ToBase64String(b.ToArray())), state: state, cancellationToken: cancellationToken);
+    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message,
+        IEnumerable<IEnumerable<byte>>? imagesAsBytes, object? state = null,
+        CancellationToken cancellationToken = default)
+        => SendAsAsync(role, message, imagesAsBase64: imagesAsBytes?.Select(b => Convert.ToBase64String(b.ToArray())),
+            state: state, cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<string>? imagesAsBase64, object? state = null, CancellationToken cancellationToken = default)
-        => SendAsAsync(role, message, tools: null, imagesAsBase64: imagesAsBase64, state: state, cancellationToken: cancellationToken);
+    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<string>? imagesAsBase64,
+        object? state = null, CancellationToken cancellationToken = default)
+        => SendAsAsync(role, message, tools: null, imagesAsBase64: imagesAsBase64, state: state,
+            cancellationToken: cancellationToken);
 
     private readonly JsonSerializerOptions optionsIgnoreNull = new JsonSerializerOptions(AIJsonUtilities.DefaultOptions)
     {
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
     };
 
-    public async IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<object>? tools, IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    public async IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<object>? tools,
+        IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var inputMessage = new Message(role, message, imagesAsBase64?.ToArray());
         OnBeforeSend?.Invoke(this, new MessageEventArgs { Message = inputMessage, State = state });

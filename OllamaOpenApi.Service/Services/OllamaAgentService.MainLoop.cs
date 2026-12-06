@@ -43,7 +43,9 @@ namespace OllamaOpenApi.Service.Services
                 new HttpClient() { BaseAddress = new Uri(host), Timeout = Timeout.InfiniteTimeSpan });
 
             // Default Model
-            string defaultModelName = _configuration["OLLAMA_MODEL"] ?? throw new ApplicationException("Environment variable OLLAMA_MODEL not configured");
+            string defaultModelName = _configuration["OLLAMA_MODEL"] ??
+                                      throw new ApplicationException(
+                                          "Environment variable OLLAMA_MODEL not configured");
 
             if (_configuration.GetValue<bool>("OLLAMA_API_MODEL_LOAD", true))
             {
@@ -63,7 +65,8 @@ namespace OllamaOpenApi.Service.Services
             }
 
             // AutoStartProcessing
-            if (string.Equals(_configuration["AutoStartProcessing"], "true", StringComparison.InvariantCultureIgnoreCase))
+            if (string.Equals(_configuration["AutoStartProcessing"], "true",
+                    StringComparison.InvariantCultureIgnoreCase))
             {
                 _executionList.Status = ExecutionListStatus.InProgress;
             }
@@ -79,7 +82,8 @@ namespace OllamaOpenApi.Service.Services
                         _executionList.ActiveSessionId = sessionToProcess.Id;
                         _logger.LogInformation("Starting process for session {SessionId}", sessionToProcess.Id);
 
-                        using var stoppingTokenCombined = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken, _activeSessionCts.Token);
+                        using var stoppingTokenCombined =
+                            CancellationTokenSource.CreateLinkedTokenSource(stoppingToken, _activeSessionCts.Token);
                         {
                             try
                             {
@@ -87,7 +91,8 @@ namespace OllamaOpenApi.Service.Services
                             }
                             catch (OperationCanceledException) // + catch (TaskCanceledException)
                             {
-                                _logger.LogWarning("Processing for session {SessionId} was cancelled", sessionToProcess.Id);
+                                _logger.LogWarning("Processing for session {SessionId} was cancelled",
+                                    sessionToProcess.Id);
                             }
                             catch (Exception ex)
                             {
@@ -111,7 +116,8 @@ namespace OllamaOpenApi.Service.Services
 
                 try
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(_configuration.GetValue<int>("loopDelay", 120)), stoppingToken);
+                    await Task.Delay(TimeSpan.FromSeconds(_configuration.GetValue<int>("loopDelay", 120)),
+                        stoppingToken);
                 }
                 catch (TaskCanceledException)
                 {
@@ -124,7 +130,9 @@ namespace OllamaOpenApi.Service.Services
 
         private async Task ProcessSessionAsync(Session session, CancellationToken stoppingToken)
         {
-            _logger.LogInformation("Processing session {SessionId} with {QueryCount} queries.", session.Id, session.UserPrompts.Count(q => q.Status == UserPromptStatus.Ready || q.Status == UserPromptStatus.InProgress));
+            _logger.LogInformation("Processing session {SessionId} with {QueryCount} queries.", session.Id,
+                session.UserPrompts.Count(q =>
+                    q.Status == UserPromptStatus.Ready || q.Status == UserPromptStatus.InProgress));
 
             string systemPromptText = session.SystemPrompt;
             if (string.IsNullOrEmpty(systemPromptText) && session.SystemPromptId.HasValue)
@@ -149,17 +157,27 @@ namespace OllamaOpenApi.Service.Services
 
             var loggerFactory = _serviceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>();
 
-            var customHttpClient = new HttpClient{ Timeout = TimeSpan.FromHours(24) };
+            var customHttpClient = new HttpClient { Timeout = TimeSpan.FromHours(24) };
 
             var options = new OpenAIClientOptions
             {
-                Endpoint = new Uri(_configuration.GetValue<string>("openai_host") ?? throw new ApplicationException("openai_host variable not configured")),
-                ClientLoggingOptions = new ClientLoggingOptions{ EnableLogging = true, EnableMessageLogging = true, EnableMessageContentLogging = true, LoggerFactory = loggerFactory },
-                Transport = new HttpClientPipelineTransport(customHttpClient),  // Optional: align SDK network timeout with your HttpClient timeout
+                Endpoint = new Uri(_configuration.GetValue<string>("openai_host") ??
+                                   throw new ApplicationException("openai_host variable not configured")),
+                ClientLoggingOptions = new ClientLoggingOptions
+                {
+                    EnableLogging = true,
+                    EnableMessageLogging = true,
+                    EnableMessageContentLogging = true,
+                    LoggerFactory = loggerFactory
+                },
+                Transport =
+                    new HttpClientPipelineTransport(
+                        customHttpClient), // Optional: align SDK network timeout with your HttpClient timeout
                 NetworkTimeout = customHttpClient.Timeout
             };
 
-            var credential = new ApiKeyCredential(_configuration.GetValue<string>("openai_key") ?? throw new ApplicationException("openai_key variable not configured"));
+            var credential = new ApiKeyCredential(_configuration.GetValue<string>("openai_key") ??
+                                                  throw new ApplicationException("openai_key variable not configured"));
 
             IChatClient chatClient = new OpenAIClient(credential, options)
                 .GetChatClient("gemma4-dev:latest")
@@ -170,9 +188,11 @@ namespace OllamaOpenApi.Service.Services
                 .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
                 .Build();
 
-            var chat = new MicrosoftAiChat(_chatlogger, chatClient!, session, new JsonSerializerOptions()) { Think = thinkValue };
+            var chat = new MicrosoftAiChat(_chatlogger, chatClient!, session, new JsonSerializerOptions())
+            { Think = thinkValue };
 
-            var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed).SelectMany(s => s.Messages).OrderBy(m => m.Created);
+            var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed)
+                .SelectMany(s => s.Messages).OrderBy(m => m.Created);
             foreach (var each in completedMessages)
             {
                 if (!chat.Messages.Any(m => m.Id == each.Id))
@@ -187,7 +207,8 @@ namespace OllamaOpenApi.Service.Services
                 {
                     if (!string.IsNullOrWhiteSpace(thoughts.Text))
                     {
-                        _logger.LogDebug("Append thoughts for session {SessionId} : [{Text}]", session.Id, thoughts.Text);
+                        _logger.LogDebug("Append thoughts for session {SessionId} : [{Text}]", session.Id,
+                            thoughts.Text);
                     }
                 }
                 catch (Exception ex)
@@ -205,7 +226,8 @@ namespace OllamaOpenApi.Service.Services
                         _logger.LogDebug("Full thought for session {SessionId} : [{Text}]", session.Id, thoughts.Text);
                         if (thoughts.State is UserPrompt up)
                         {
-                            up.Thoughts.Add(new Message(ChatRole.Assistant, thoughts.Text ?? "") { Thinking = thoughts.Text });
+                            up.Thoughts.Add(new Message(ChatRole.Assistant, thoughts.Text ?? "")
+                            { Thinking = thoughts.Text });
                         }
                     }
                 }
@@ -220,7 +242,8 @@ namespace OllamaOpenApi.Service.Services
                 try
                 {
                     if (call == null) return;
-                    _logger.LogDebug("Append toolcall for session {SessionId} : [{Text}]", session.Id, call.ToolCall?.Function?.Name);
+                    _logger.LogDebug("Append toolcall for session {SessionId} : [{Text}]", session.Id,
+                        call.ToolCall?.Function?.Name);
                 }
                 catch (Exception ex)
                 {
@@ -233,7 +256,8 @@ namespace OllamaOpenApi.Service.Services
                 try
                 {
                     if (result == null) return;
-                    _logger.LogDebug("Append toolresult for session {SessionId} : [{Text}]", session.Id, result.ToolResult?.Result?.ToString());
+                    _logger.LogDebug("Append toolresult for session {SessionId} : [{Text}]", session.Id,
+                        result.ToolResult?.Result?.ToString());
                 }
                 catch (Exception ex)
                 {
@@ -246,7 +270,8 @@ namespace OllamaOpenApi.Service.Services
                 try
                 {
                     if (msgArgs == null || msgArgs.Message == null) return;
-                    _logger.LogDebug("Append messages for session {SessionId} : [{Text}]", session.Id, msgArgs.Message.Content);
+                    _logger.LogDebug("Append messages for session {SessionId} : [{Text}]", session.Id,
+                        msgArgs.Message.Content);
                     if (msgArgs.State is UserPrompt up)
                     {
                         up.Messages.Add(msgArgs.Message);
@@ -263,13 +288,17 @@ namespace OllamaOpenApi.Service.Services
                 try
                 {
                     if (msgArgs == null || string.IsNullOrWhiteSpace(msgArgs.Message?.Content)) return;
-                    _logger.LogDebug("Going to send chat message for session {SessionId} : [{Text}]", session.Id, msgArgs.Message?.Content);
+                    _logger.LogDebug("Going to send chat message for session {SessionId} : [{Text}]", session.Id,
+                        msgArgs.Message?.Content);
 
                     if (_executionList.Status != ExecutionListStatus.InProgress)
                     {
-                        _logger.LogInformation("Execution list paused. Stopping processing of session {SessionId}.", session.Id);
+                        _logger.LogInformation("Execution list paused. Stopping processing of session {SessionId}.",
+                            session.Id);
 
-                        _logger.LogDebug("Add not sent message into the message list before stop for session {SessionId} : [{Text}]", session.Id, msgArgs.Message?.Content);
+                        _logger.LogDebug(
+                            "Add not sent message into the message list before stop for session {SessionId} : [{Text}]",
+                            session.Id, msgArgs.Message?.Content);
 
                         if (msgArgs.State is UserPrompt up && msgArgs.Message != null)
                         {
@@ -306,7 +335,8 @@ namespace OllamaOpenApi.Service.Services
             {
                 if (_executionList.Status != ExecutionListStatus.InProgress)
                 {
-                    _logger.LogInformation("Execution list paused. Stopping processing of session {SessionId}.", session.Id);
+                    _logger.LogInformation("Execution list paused. Stopping processing of session {SessionId}.",
+                        session.Id);
                     break;
                 }
 
@@ -319,7 +349,13 @@ namespace OllamaOpenApi.Service.Services
                             if (each.Role == ChatRole.Tool)
                             {
                                 // dont pass toll response - it can be huge
-                                chat.Messages.Add(new Message(each.Role, "Tool response cleaned up to save context") { Id = each.Id, Created = each.Created, Thinking = each.Thinking, ToolName = each.ToolName });
+                                chat.Messages.Add(new Message(each.Role, "Tool response cleaned up to save context")
+                                {
+                                    Id = each.Id,
+                                    Created = each.Created,
+                                    Thinking = each.Thinking,
+                                    ToolName = each.ToolName
+                                });
                             }
                             else
                             {
@@ -331,7 +367,8 @@ namespace OllamaOpenApi.Service.Services
 
                 try
                 {
-                    _logger.LogInformation("Processing query {QueryId} for session {SessionId}: {UserPromptText}", q.Id, session.Id, q.UserPromptText);
+                    _logger.LogInformation("Processing query {QueryId} for session {SessionId}: {UserPromptText}", q.Id,
+                        session.Id, q.UserPromptText);
 
                     ChatRole senderRole = ChatRole.User;
                     string senderText = q.UserPromptText;
@@ -351,21 +388,25 @@ namespace OllamaOpenApi.Service.Services
                                 }
                                 else
                                 {
-                                    attachmentsContent.AppendLine($"--- File: {attachment.FileName} (File not found) ---\n");
+                                    attachmentsContent.AppendLine(
+                                        $"--- File: {attachment.FileName} (File not found) ---\n");
                                 }
                             }
                             catch (Exception ex)
                             {
-                                attachmentsContent.AppendLine($"--- File: {attachment.FileName} (Error reading file: {ex.Message}) ---\n");
+                                attachmentsContent.AppendLine(
+                                    $"--- File: {attachment.FileName} (Error reading file: {ex.Message}) ---\n");
                             }
                         }
+
                         senderText = $"{senderText}\n\n{attachmentsContent}";
                     }
 
                     if (q.Status == UserPromptStatus.InProgress)
                     {
                         // message already sent, let's find latest message in queue which we consider as not sent in order to continue dialog
-                        var msg = q.Messages.Where(m => m.Role.HasValue && m.Role.Value != ChatRole.Assistant).LastOrDefault();
+                        var msg = q.Messages.Where(m => m.Role.HasValue && m.Role.Value != ChatRole.Assistant)
+                            .LastOrDefault();
                         if (msg != null && !string.IsNullOrWhiteSpace(msg.Content))
                         {
                             senderRole = msg.Role!.Value;
@@ -376,7 +417,8 @@ namespace OllamaOpenApi.Service.Services
                             // message already sent, but messages queue is empty - wrong state, precessit it as Ready
                             q.Status = UserPromptStatus.InProgress;
                             q.SentTimestamp = DateTime.UtcNow;
-                            _logger.LogError("Processing query {QueryId} for session {SessionId}: wrong state.", q.Id, session.Id);
+                            _logger.LogError("Processing query {QueryId} for session {SessionId}: wrong state.", q.Id,
+                                session.Id);
                         }
                     }
                     else if (q.Status == UserPromptStatus.Ready)
@@ -386,7 +428,8 @@ namespace OllamaOpenApi.Service.Services
                     }
                     else throw new NotImplementedException();
 
-                    var responseEnumerable = chat.SendAsAsync(senderRole, senderText, tools: tools, imagesAsBase64: null, format: null, state: q, cancellationToken: stoppingToken);
+                    var responseEnumerable = chat.SendAsAsync(senderRole, senderText, tools: tools,
+                        imagesAsBase64: null, format: null, state: q, cancellationToken: stoppingToken);
 
                     var responseList = new List<string>();
                     await foreach (var part in responseEnumerable)
@@ -394,7 +437,8 @@ namespace OllamaOpenApi.Service.Services
                         if (!string.IsNullOrWhiteSpace(part))
                         {
                             responseList.Add(part);
-                            _logger.LogDebug("Append response {QueryId} for session {SessionId} : [{Text}]", q.Id, session.Id, part);
+                            _logger.LogDebug("Append response {QueryId} for session {SessionId} : [{Text}]", q.Id,
+                                session.Id, part);
                         }
                     }
 
@@ -415,7 +459,8 @@ namespace OllamaOpenApi.Service.Services
                 {
                     // Current operation cancelled (by shutdown or interrupted by user) and future prompt processing should be paused
                     _executionList.Status = ExecutionListStatus.Paused;
-                    _logger.LogError(ex, "Cancelled processing query {QueryId} for session {SessionId}", q.Id, session.Id);
+                    _logger.LogError(ex, "Cancelled processing query {QueryId} for session {SessionId}", q.Id,
+                        session.Id);
 
                     // increase priority for session in order to reprocess it first by default.
                     session.Priority++;
@@ -423,7 +468,9 @@ namespace OllamaOpenApi.Service.Services
                     // UserPrompt should say in InProgress state in order to be reprocessed next time.
                     if (q.Status != UserPromptStatus.InProgress)
                     {
-                        _logger.LogError(ex, "Query {QueryId} for session {SessionId} in wrong state '{ActualState}' while expected to be in 'InProgress' state.", q.Id, session.Id, q.Status);
+                        _logger.LogError(ex,
+                            "Query {QueryId} for session {SessionId} in wrong state '{ActualState}' while expected to be in 'InProgress' state.",
+                            q.Id, session.Id, q.Status);
                     }
 
                     await this.SaveSessionsToDiskAsync();
@@ -498,7 +545,8 @@ namespace OllamaOpenApi.Service.Services
 
                         ret.AddRange(mcpTools);
 
-                        _logger.LogDebug("GetMcpToolsAsync: tools of {server} = [{mcpTools.Count}] loaded", server.Name, mcpTools.Count());
+                        _logger.LogDebug("GetMcpToolsAsync: tools of {server} = [{mcpTools.Count}] loaded", server.Name,
+                            mcpTools.Count());
                     }
                 }
                 catch (Exception ex)
@@ -521,7 +569,8 @@ namespace OllamaOpenApi.Service.Services
                 parameters.Type = typeProp.GetString();
             }
 
-            if (schema.TryGetProperty("properties", out var propertiesProp) && propertiesProp.ValueKind == System.Text.Json.JsonValueKind.Object)
+            if (schema.TryGetProperty("properties", out var propertiesProp) &&
+                propertiesProp.ValueKind == System.Text.Json.JsonValueKind.Object)
             {
                 parameters.Properties = new Dictionary<string, OllamaSharp.Models.Chat.Property>();
                 foreach (var prop in propertiesProp.EnumerateObject())
@@ -532,19 +581,24 @@ namespace OllamaOpenApi.Service.Services
                     {
                         property.Type = pType.GetString();
                     }
+
                     if (propValue.TryGetProperty("description", out var pDesc))
                     {
                         property.Description = pDesc.GetString();
                     }
-                    if (propValue.TryGetProperty("enum", out var pEnum) && pEnum.ValueKind == System.Text.Json.JsonValueKind.Array)
+
+                    if (propValue.TryGetProperty("enum", out var pEnum) &&
+                        pEnum.ValueKind == System.Text.Json.JsonValueKind.Array)
                     {
                         property.Enum = pEnum.EnumerateArray().Select(e => e.GetString() ?? "").ToList();
                     }
+
                     parameters.Properties.Add(prop.Name, property);
                 }
             }
 
-            if (schema.TryGetProperty("required", out var requiredProp) && requiredProp.ValueKind == System.Text.Json.JsonValueKind.Array)
+            if (schema.TryGetProperty("required", out var requiredProp) &&
+                requiredProp.ValueKind == System.Text.Json.JsonValueKind.Array)
             {
                 parameters.Required = requiredProp.EnumerateArray().Select(r => r.GetString() ?? "").ToList();
             }
