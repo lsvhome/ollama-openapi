@@ -149,11 +149,14 @@ namespace OllamaOpenApi.Service.Services
 
             var loggerFactory = _serviceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>();
 
+            var customHttpClient = new HttpClient{ Timeout = TimeSpan.FromHours(24) };
+
             var options = new OpenAIClientOptions
             {
                 Endpoint = new Uri(_configuration.GetValue<string>("openai_host") ?? throw new ApplicationException("openai_host variable not configured")),
                 ClientLoggingOptions = new ClientLoggingOptions{ EnableLogging = true, EnableMessageLogging = true, EnableMessageContentLogging = true, LoggerFactory = loggerFactory },
-                NetworkTimeout = TimeSpan.FromHours(24)
+                Transport = new HttpClientPipelineTransport(customHttpClient),  // Optional: align SDK network timeout with your HttpClient timeout
+                NetworkTimeout = customHttpClient.Timeout
             };
 
             var credential = new ApiKeyCredential(_configuration.GetValue<string>("openai_key") ?? throw new ApplicationException("openai_key variable not configured"));
