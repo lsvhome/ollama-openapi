@@ -88,63 +88,96 @@ public class MicrosoftAiChat
             Tools = tools?.Select(t => (AITool)t).ToArray()
         };
 
-        var responseStream = _client.GetStreamingResponseAsync(chatMessages, options, cancellationToken);
-
-        var messageBuilder = new MessageBuilder();
-        var thoughtBuilder = new MessageBuilder();
-
-        await foreach (var update in responseStream.ConfigureAwait(false))
+        if (_configuration.GetValue<bool>("streaming"))
         {
-            if (update?.Contents == null || update.Contents.Count == 0)
+            List<ChatResponseUpdate> chatResponseUpdates = new List<ChatResponseUpdate>();
+            var responseStream = _client.GetStreamingResponseAsync(chatMessages, options, cancellationToken);
+
+            var messageBuilder = new MessageBuilder();
+            var thoughtBuilder = new MessageBuilder();
+
+            await foreach (var update in responseStream.ConfigureAwait(false))
             {
-                continue;
-            }
-
-            _logger.LogDebug("Update:{ln}[ {@update} ]", System.Environment.NewLine, JsonSerializer.Serialize(update, optionsIgnoreNull));
-            _logger.LogTrace("Update:{ln}[ {@update} ]", System.Environment.NewLine, update);
-
-            messageBuilder.Role = update.Role;
-            thoughtBuilder.Role = update.Role;
-
-            foreach (var content in update.Contents)
-            {
-                if (content is TextReasoningContent reasoning)
+                if (update?.Contents == null || update.Contents.Count == 0)
                 {
-                    if ((bool?)Think == true)
+                    continue;
+                }
+
+                chatResponseUpdates.Add(update);
+
+                _logger.LogDebug("Update:{ln}[ {@update} ]", System.Environment.NewLine,
+                    JsonSerializer.Serialize(update, optionsIgnoreNull));
+
+                messageBuilder.Role = update.Role;
+                thoughtBuilder.Role = update.Role;
+
+                foreach (var content in update.Contents)
+                {
+                    if (content is TextReasoningContent reasoning)
                     {
-                        OnThink?.Invoke(this, new ChatEventArgs { Text = reasoning.Text, State = state });
-                        thoughtBuilder.AppendThinking(reasoning.Text);
+                        if ((bool?)Think == true)
+                        {
+                            OnThink?.Invoke(this, new ChatEventArgs { Text = reasoning.Text, State = state });
+                            thoughtBuilder.AppendThinking(reasoning.Text);
+                        }
+                    }
+                    else if (content is TextContent text)
+                    {
+                        yield return text.Text;
+                        messageBuilder.AppendText(text.Text);
+                    }
+                    else if (content is FunctionCallContent functionCall)
+                    {
+                        messageBuilder.AppendToolCall(new Message.ToolCall
+                        {
+                            Function = new Message.Function
+                            {
+                                Name = functionCall.Name,
+                                Arguments = functionCall.Arguments
+                            }
+                        });
                     }
                 }
-                else if (content is TextContent text)
-                {
-                    yield return text.Text;
-                    messageBuilder.AppendText(text.Text);
-                }
-                else if (content is FunctionCallContent functionCall)
-                {
-                    messageBuilder.AppendToolCall(new Message.ToolCall
-                    {
-                        Function = new Message.Function
-                        {
-                            Name = functionCall.Name,
-                            Arguments = functionCall.Arguments
-                        }
-                    });
-                }
+            }
+
+            if (thoughtBuilder.HasValue)
+            {
+                OnThought?.Invoke(this, new ChatEventArgs { Text = thoughtBuilder.ToMessage().Content, State = state });
+            }
+
+            if (messageBuilder.HasValue)
+            {
+                var answerMessage = messageBuilder.ToMessage();
+                Messages.Add(answerMessage);
+                OnMessage?.Invoke(this, new MessageEventArgs { Message = answerMessage, State = state });
             }
         }
-
-        if (thoughtBuilder.HasValue)
+        else
         {
-            OnThought?.Invoke(this, new ChatEventArgs { Text = thoughtBuilder.ToMessage().Content, State = state });
-        }
+            var response = await _client.GetResponseAsync(chatMessages, options, cancellationToken);
+            ChatMessages.AddRange(response.Messages);
 
-        if (messageBuilder.HasValue)
-        {
-            var answerMessage = messageBuilder.ToMessage();
-            Messages.Add(answerMessage);
-            OnMessage?.Invoke(this, new MessageEventArgs { Message = answerMessage, State = state });
+            var thoughts = response.Messages
+                .SelectMany(m => m.Contents)
+                .OfType<TextReasoningContent>()
+                .Select(r => r.Text);
+
+            var thoughtLine = string.Join(Environment.NewLine, thoughts);
+
+            if (!string.IsNullOrWhiteSpace(thoughtLine))
+            {
+                OnThink?.Invoke(this, new ChatEventArgs { Text = thoughtLine, State = state });
+                OnThought?.Invoke(this, new ChatEventArgs { Text = thoughtLine, State = state });
+            }
+
+            var texts = response.Messages
+                .SelectMany(m => m.Contents)
+                .OfType<TextReasoningContent>()
+                .Select(r => r.Text);
+
+            var textLine = string.Join(Environment.NewLine, texts);
+
+            yield return textLine;
         }
     }
 }
