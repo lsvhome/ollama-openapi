@@ -154,12 +154,14 @@ namespace OllamaOpenApi.Service.Services
 
             var credential = new ApiKeyCredential(_configuration.GetValue<string>("openai_key") ?? throw new ApplicationException("openai_key variable not configured"));
 
+            var loggerFactory = _serviceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>();
+
             IChatClient chatClient = new OpenAIClient(credential, options)
                 .GetChatClient("gemma4-dev:latest")
                 .AsIChatClient()
                 .AsBuilder()
                 .UseFunctionInvocation() // Automatically executes requested tools and feeds results back
-                //.UseLogging()
+                .UseLogging(loggerFactory)
                 .Build();
 
             var chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(_chatlogger, chatClient!, session, new JsonSerializerOptions()) { Think = thinkValue };

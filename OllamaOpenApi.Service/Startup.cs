@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -45,6 +46,14 @@ namespace OllamaOpenApi.Service
                 });
             });
 
+            services.AddLogging(loggingBuilder =>
+            {
+                loggingBuilder.ClearProviders();
+                loggingBuilder.AddConsole();
+                loggingBuilder.AddDebug();
+                loggingBuilder.SetMinimumLevel(LogLevel.Debug);
+            });
+
             services.AddControllers();
             services.AddHttpClient();
             services.AddOpenApi();
@@ -61,6 +70,11 @@ namespace OllamaOpenApi.Service
 
         public void Configure(WebApplication app, IWebHostEnvironment environment)
         {
+            // Resolve ILoggerFactory directly from WebApplication.Services
+            var loggerFactory = app.Services.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>();
+            var logger = loggerFactory.CreateLogger<Startup>();
+            logger.LogInformation("Application is configuring middleware.");
+
             if (environment.IsDevelopment())
             {
                 app.MapOpenApi();

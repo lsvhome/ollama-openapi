@@ -37,7 +37,7 @@ public class ToolCallingTests
         var serviceProvider = serviceCollection.BuildServiceProvider();
         var httpClientFactory = serviceProvider.GetRequiredService<IHttpClientFactory>();
 
-        var service = new OllamaAgentService(configuration, s, logger, chatlogger, httpClientFactory);
+        var service = new OllamaAgentService(configuration, s, logger, chatlogger, httpClientFactory, serviceCollection.BuildServiceProvider());
 
         // Act
         var tools = await service.GetAvailableToolsAsync();

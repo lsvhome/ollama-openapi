@@ -31,6 +31,7 @@ namespace OllamaOpenApi.Service.Services
         private readonly ILogger<OllamaAgentService> _logger;
         private readonly ILogger<MicrosoftAiChat> _chatlogger;
         private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IServiceProvider _serviceProvider;
         private OllamaSharp.OllamaApiClient? _ollamaClient;
 
         private readonly List<ModelInfo> _models = new();
@@ -38,13 +39,14 @@ namespace OllamaOpenApi.Service.Services
         private ExecutionList _executionList = new()!;
         private CancellationTokenSource _activeSessionCts = new();
 
-        public OllamaAgentService(IConfiguration configuration, IExternalSource externalSource, ILogger<OllamaAgentService> logger, ILogger<MicrosoftAiChat> chatlogger, IHttpClientFactory httpClientFactory)
+        public OllamaAgentService(IConfiguration configuration, IExternalSource externalSource, ILogger<OllamaAgentService> logger, ILogger<MicrosoftAiChat> chatlogger, IHttpClientFactory httpClientFactory, IServiceProvider  serviceProvider)
         {
             _configuration = configuration;
             _externalSource = externalSource;
             _logger = logger;
             _chatlogger = chatlogger;
             _httpClientFactory = httpClientFactory;
+            _serviceProvider = serviceProvider;
         }
 
         private string SessionFilePath => _configuration["SessionFilePath"] ?? "sessions.json";
