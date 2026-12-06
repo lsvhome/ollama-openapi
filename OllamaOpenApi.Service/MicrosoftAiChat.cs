@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
 using OllamaOpenApi.Dto;
@@ -66,6 +67,11 @@ public class MicrosoftAiChat
     public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<string>? imagesAsBase64, object? state = null, CancellationToken cancellationToken = default)
         => SendAsAsync(role, message, tools: null, imagesAsBase64: imagesAsBase64, state: state, cancellationToken: cancellationToken);
 
+    private readonly JsonSerializerOptions optionsIgnoreNull = new JsonSerializerOptions
+    {
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
+
     public async IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<object>? tools, IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var inputMessage = new Message(role, message, imagesAsBase64?.ToArray());
@@ -90,9 +96,13 @@ public class MicrosoftAiChat
         await foreach (var update in responseStream.ConfigureAwait(false))
         {
             if (update?.Contents == null || update.Contents.Count == 0)
+            {
                 continue;
+            }
 
-            _logger.LogDebug("Update:{ln}[ {@update} ]", System.Environment.NewLine, update);
+            _logger.LogDebug("Update:{ln}[ {@update} ]", System.Environment.NewLine, JsonSerializer.Serialize(update, optionsIgnoreNull));
+            _logger.LogTrace("Update:{ln}[ {@update} ]", System.Environment.NewLine, update);
+
             messageBuilder.Role = update.Role;
             thoughtBuilder.Role = update.Role;
 
