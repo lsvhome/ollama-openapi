@@ -9,6 +9,7 @@ using OllamaOpenApi.Service.Data;
 using OllamaOpenApi.Service.Services;
 using OllamaOpenApi.Service.Middleware;
 using Scalar.AspNetCore;
+using Serilog;
 
 namespace OllamaOpenApi.Service
 {
@@ -51,6 +52,7 @@ namespace OllamaOpenApi.Service
                 loggingBuilder.ClearProviders();
                 loggingBuilder.AddConsole();
                 loggingBuilder.AddDebug();
+                loggingBuilder.AddSerilog();
                 loggingBuilder.SetMinimumLevel(LogLevel.Trace); // Required to print full prompts, options, and responses
             });
 
