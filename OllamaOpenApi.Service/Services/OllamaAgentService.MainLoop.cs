@@ -179,7 +179,10 @@ namespace OllamaOpenApi.Service.Services
             {
                 try
                 {
-                    _logger.LogDebug("Append thoughts for session {SessionId} : [{Text}]", session.Id, thoughts.Text);
+                    if (!string.IsNullOrWhiteSpace(thoughts.Text))
+                    {
+                        _logger.LogDebug("Append thoughts for session {SessionId} : [{Text}]", session.Id, thoughts.Text);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -191,10 +194,13 @@ namespace OllamaOpenApi.Service.Services
             {
                 try
                 {
-                    _logger.LogDebug("Full thought for session {SessionId} : [{Text}]", session.Id, thoughts.Text);
-                    if (thoughts.State is UserPrompt up)
+                    if (!string.IsNullOrWhiteSpace(thoughts.Text))
                     {
-                        up.Thoughts.Add(new Message(ChatRole.Assistant, thoughts.Text ?? "") { Thinking = thoughts.Text });
+                        _logger.LogDebug("Full thought for session {SessionId} : [{Text}]", session.Id, thoughts.Text);
+                        if (thoughts.State is UserPrompt up)
+                        {
+                            up.Thoughts.Add(new Message(ChatRole.Assistant, thoughts.Text ?? "") { Thinking = thoughts.Text });
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -379,8 +385,11 @@ namespace OllamaOpenApi.Service.Services
                     var responseList = new List<string>();
                     await foreach (var part in responseEnumerable)
                     {
-                        responseList.Add(part);
-                        _logger.LogDebug("Append response {QueryId} for session {SessionId} : [{Text}]", q.Id, session.Id, part);
+                        if (!string.IsNullOrWhiteSpace(part))
+                        {
+                            responseList.Add(part);
+                            _logger.LogDebug("Append response {QueryId} for session {SessionId} : [{Text}]", q.Id, session.Id, part);
+                        }
                     }
 
                     q.Response = string.Concat(responseList);
