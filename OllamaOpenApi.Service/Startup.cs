@@ -51,7 +51,7 @@ namespace OllamaOpenApi.Service
                 loggingBuilder.ClearProviders();
                 loggingBuilder.AddConsole();
                 loggingBuilder.AddDebug();
-                loggingBuilder.SetMinimumLevel(LogLevel.Debug);
+                loggingBuilder.SetMinimumLevel(LogLevel.Trace); // Required to print full prompts, options, and responses
             });
 
             services.AddControllers();

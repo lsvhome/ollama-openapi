@@ -152,7 +152,7 @@ namespace OllamaOpenApi.Service.Services
             var options = new OpenAIClientOptions
             {
                 Endpoint = new Uri(_configuration.GetValue<string>("openai_host") ?? throw new ApplicationException("openai_host variable not configured")),
-                ClientLoggingOptions = new ClientLoggingOptions{ EnableLogging = true, EnableMessageLogging = true, EnableMessageContentLogging = true, LoggerFactory = loggerFactory }, 
+                ClientLoggingOptions = new ClientLoggingOptions{ EnableLogging = true, EnableMessageLogging = true, EnableMessageContentLogging = true, LoggerFactory = loggerFactory },
                 NetworkTimeout = TimeSpan.FromHours(24)
             };
 
@@ -162,8 +162,9 @@ namespace OllamaOpenApi.Service.Services
                 .GetChatClient("gemma4-dev:latest")
                 .AsIChatClient()
                 .AsBuilder()
+                .UseLogging(loggerFactory) // Logs incoming requests and final responses
                 .UseFunctionInvocation() // Automatically executes requested tools and feeds results back
-                .UseLogging(loggerFactory)
+                .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
                 .Build();
 
             var chat = new MicrosoftAiChat(_chatlogger, chatClient!, session, new JsonSerializerOptions()) { Think = thinkValue };
