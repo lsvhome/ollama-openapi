@@ -1,5 +1,6 @@
 using System;
 using System.ClientModel;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -146,15 +147,16 @@ namespace OllamaOpenApi.Service.Services
 
             var thinkValue = MapThinkLevel(session.ThinkLevel);
 
+            var loggerFactory = _serviceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>();
+
             var options = new OpenAIClientOptions
             {
                 Endpoint = new Uri(_configuration.GetValue<string>("openai_host") ?? throw new ApplicationException("openai_host variable not configured")),
+                ClientLoggingOptions = new ClientLoggingOptions{ EnableLogging = true, EnableMessageLogging = true, EnableMessageContentLogging = true, LoggerFactory = loggerFactory }, 
                 NetworkTimeout = TimeSpan.FromHours(24)
             };
 
             var credential = new ApiKeyCredential(_configuration.GetValue<string>("openai_key") ?? throw new ApplicationException("openai_key variable not configured"));
-
-            var loggerFactory = _serviceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>();
 
             IChatClient chatClient = new OpenAIClient(credential, options)
                 .GetChatClient("gemma4-dev:latest")
