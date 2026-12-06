@@ -4,12 +4,14 @@ using System.Text.Json;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
 using OllamaOpenApi.Dto;
+using OllamaSharp;
+using OllamaSharp.MicrosoftAi;
 using OllamaSharp.Models;
 using OllamaSharp.Models.Chat;
 using OllamaSharp.Tools;
 using ChatRole = OllamaSharp.Models.Chat.ChatRole;
 
-namespace OllamaSharp.MicrosoftAi;
+namespace OllamaOpenApi.Service.Services;
 
 /// <summary>
 /// An implementation of <see cref="IChat"/> using <see cref="IChatClient"/> from Microsoft.Extensions.AI.
