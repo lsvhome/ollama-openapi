@@ -23,10 +23,13 @@ public class MicrosoftAiChat
     private readonly IChatClient _client;
     private readonly Session _session;
     private readonly JsonSerializerOptions _serializerOptions;
+    private readonly IConfiguration _configuration;
 
-    public MicrosoftAiChat(ILogger<MicrosoftAiChat> logger, IChatClient client, Session session, JsonSerializerOptions? serializerOptions = null)
+    public MicrosoftAiChat(ILogger<MicrosoftAiChat> logger, IConfiguration configuration, IChatClient client, Session session,
+        JsonSerializerOptions? serializerOptions = null)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
         _client = client ?? throw new ArgumentNullException(nameof(client));
         _session = session ?? throw new ArgumentNullException(nameof(session));
         _serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
@@ -40,6 +43,7 @@ public class MicrosoftAiChat
     public event EventHandler<MessageEventArgs>? OnMessage;
 
     public List<Message> Messages { get; set; } = [];
+    public List<ChatMessage> ChatMessages { get; set; } = [];
     public string Model { get; set; } = string.Empty;
     public RequestOptions? Options { get; set; }
     public IToolInvoker ToolInvoker { get; set; } = new DefaultToolInvoker();
