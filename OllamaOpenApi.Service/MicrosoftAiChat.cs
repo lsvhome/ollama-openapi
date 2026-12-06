@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using OllamaOpenApi.Dto;
 using OllamaSharp.Models;
 using OllamaSharp.Models.Chat;
 using OllamaSharp.Tools;
@@ -17,12 +18,14 @@ public class MicrosoftAiChat
 {
 	private readonly ILogger<MicrosoftAiChat> _logger;
 	private readonly IChatClient _client;
+	private readonly Session _session;
 	private readonly JsonSerializerOptions _serializerOptions;
 
-	public MicrosoftAiChat(ILogger<MicrosoftAiChat> logger, IChatClient client, JsonSerializerOptions? serializerOptions = null)
+	public MicrosoftAiChat(ILogger<MicrosoftAiChat> logger, IChatClient client, Session session, JsonSerializerOptions? serializerOptions = null)
 	{
-		_logger = logger;
+		_logger = logger ?? throw new ArgumentNullException(nameof(logger));
 		_client = client ?? throw new ArgumentNullException(nameof(client));
+		_session = session ?? throw new ArgumentNullException(nameof(session));
 		_serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
 	}
 
@@ -72,6 +75,7 @@ public class MicrosoftAiChat
 		var chatMessages = Messages.Select(AbstractionMapper.ToChatMessage).ToList();
 		var options = new ChatOptions
 		{
+			Instructions = _session.SystemPrompt,
 			Reasoning = new ReasoningOptions{ Effort = (ReasoningEffort)this.Think, Output = ReasoningOutput.Full },
 			Tools = tools.Select(t => (AITool)t).ToArray()
 		};

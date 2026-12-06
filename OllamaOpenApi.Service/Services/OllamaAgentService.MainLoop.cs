@@ -162,7 +162,7 @@ namespace OllamaOpenApi.Service.Services
                 //.UseLogging()
                 .Build();
 
-            var chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(_chatlogger, chatClient!, new JsonSerializerOptions()) { Think = thinkValue };
+            var chat = new OllamaSharp.MicrosoftAi.MicrosoftAiChat(_chatlogger, chatClient!, session, new JsonSerializerOptions()) { Think = thinkValue };
 
             var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed).SelectMany(s => s.Messages).OrderBy(m => m.Created);
             foreach (var each in completedMessages)
