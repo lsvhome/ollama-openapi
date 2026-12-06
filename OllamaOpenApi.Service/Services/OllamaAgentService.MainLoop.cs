@@ -188,7 +188,7 @@ namespace OllamaOpenApi.Service.Services
                 .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
                 .Build();
 
-            var chat = new MicrosoftAiChat(_chatlogger, chatClient!, session, new JsonSerializerOptions())
+            var chat = new MicrosoftAiChat(_chatlogger, _configuration, chatClient!,  session, new JsonSerializerOptions())
             { Think = thinkValue };
 
             var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed)
