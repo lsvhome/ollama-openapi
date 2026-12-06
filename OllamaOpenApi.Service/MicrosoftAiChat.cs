@@ -67,7 +67,7 @@ public class MicrosoftAiChat
     public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<string>? imagesAsBase64, object? state = null, CancellationToken cancellationToken = default)
         => SendAsAsync(role, message, tools: null, imagesAsBase64: imagesAsBase64, state: state, cancellationToken: cancellationToken);
 
-    private readonly JsonSerializerOptions optionsIgnoreNull = new JsonSerializerOptions
+    private readonly JsonSerializerOptions optionsIgnoreNull = new JsonSerializerOptions(AIJsonUtilities.DefaultOptions)
     {
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
     };
