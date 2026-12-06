@@ -39,7 +39,7 @@ namespace OllamaOpenApi.Service.Services
         private ExecutionList _executionList = new()!;
         private CancellationTokenSource _activeSessionCts = new();
 
-        public OllamaAgentService(IConfiguration configuration, IExternalSource externalSource, ILogger<OllamaAgentService> logger, ILogger<MicrosoftAiChat> chatlogger, IHttpClientFactory httpClientFactory, IServiceProvider  serviceProvider)
+        public OllamaAgentService(IConfiguration configuration, IExternalSource externalSource, ILogger<OllamaAgentService> logger, ILogger<MicrosoftAiChat> chatlogger, IHttpClientFactory httpClientFactory, IServiceProvider serviceProvider)
         {
             _configuration = configuration;
             _externalSource = externalSource;
