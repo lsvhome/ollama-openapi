@@ -117,7 +117,6 @@ public class MicrosoftAiChat
             var responseStream = _client.GetStreamingResponseAsync(chatMessages, options, cancellationToken);
 
             var messageBuilder = new MessageBuilder();
-            var thoughtBuilder = new MessageBuilder();
 
             await foreach (var update in responseStream.ConfigureAwait(false))
             {
@@ -132,7 +131,6 @@ public class MicrosoftAiChat
                     JsonSerializer.Serialize(update, optionsIgnoreNull));
 
                 messageBuilder.Role = update.Role;
-                thoughtBuilder.Role = update.Role;
 
                 foreach (var content in update.Contents)
                 {
@@ -141,7 +139,7 @@ public class MicrosoftAiChat
                         if ((bool?)Think == true)
                         {
                             OnThink?.Invoke(this, new ChatEventArgs { Text = reasoning.Text, State = state });
-                            thoughtBuilder.AppendThinking(reasoning.Text);
+                            messageBuilder.AppendThinking(reasoning.Text);
                         }
                     }
                     else if (content is TextContent text)
@@ -161,11 +159,6 @@ public class MicrosoftAiChat
                         });
                     }
                 }
-            }
-
-            if (thoughtBuilder.HasValue)
-            {
-                OnThought?.Invoke(this, new ChatEventArgs { Text = thoughtBuilder.ToMessage().Content, State = state });
             }
 
             if (messageBuilder.HasValue)
