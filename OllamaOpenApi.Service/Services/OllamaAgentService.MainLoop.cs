@@ -157,7 +157,7 @@ namespace OllamaOpenApi.Service.Services
 
             var loggerFactory = _serviceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>();
 
-            var customHttpClient = new HttpClient { Timeout = TimeSpan.FromHours(24) };
+            var customHttpClient = new HttpClient(new OllamaReasoningFixHandler(_logger)) { Timeout = TimeSpan.FromHours(24) };
 
             var options = new OpenAIClientOptions
             {
@@ -188,7 +188,7 @@ namespace OllamaOpenApi.Service.Services
                 .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
                 .Build();
 
-            var chat = new MicrosoftAiChat(_chatlogger, _configuration, chatClient!,  session, new JsonSerializerOptions())
+            var chat = new MicrosoftAiChat(_chatlogger, _configuration, chatClient!, session, new JsonSerializerOptions())
             { Think = thinkValue };
 
             var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed)
@@ -423,7 +423,8 @@ namespace OllamaOpenApi.Service.Services
                     if (q.Status == UserPromptStatus.InProgress)
                     {
                         // message already sent, let's find latest message in queue which we consider as not sent in order to continue dialog
-                        var msg = q.Messages.Where(m => m.Role.HasValue && m.Role.Value != ChatRole.Assistant)
+                        var msg = q.Messages
+                            .Where(m => m.Role.HasValue && m.Role.Value != ChatRole.Assistant)
                             .LastOrDefault();
                         if (msg != null && !string.IsNullOrWhiteSpace(msg.Content))
                         {
