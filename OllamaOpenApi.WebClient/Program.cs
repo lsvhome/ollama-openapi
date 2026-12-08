@@ -15,7 +15,10 @@ Log.Logger = new LoggerConfiguration()
 
 builder.Logging.AddSerilog();
 
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("http://localhost:11435") });
+builder.Configuration.AddEnvironmentVariables();
+var ollamaApiServiceeUrl = builder.Configuration.GetValue("OLLAMA_API_URL", "http://test.com:5198");
+
+builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(ollamaApiServiceeUrl) });
 builder.Services.AddScoped<IOllamaApiService, OllamaApiService>();
 
 await builder.Build().RunAsync();
