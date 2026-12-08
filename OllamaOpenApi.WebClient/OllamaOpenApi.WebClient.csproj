@@ -7,6 +7,22 @@
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <OLLAMA_API_URL Condition="'$(OLLAMA_API_URL)' == ''">http://taaa:11435</OLLAMA_API_URL>
+  </PropertyGroup>
+
+  <Target Name="GenerateWasmAppSettings" BeforeTargets="AssignTargetPaths">
+    <PropertyGroup>
+      <AppSettingsJson>{
+        "OLLAMA_API_URL": "$(OLLAMA_API_URL)"
+        }</AppSettingsJson>
+    </PropertyGroup>
+    <WriteLinesToFile File="wwwroot/appsettings.json" Lines="$(AppSettingsJson)" Overwrite="true" />
+    <ItemGroup>
+      <Content Include="wwwroot/appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.10" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.10" PrivateAssets="all" />
