@@ -119,15 +119,20 @@ public class MicrosoftAiChat
 
                 var pendingApprovals = FindUnansweredApprovals(ChatMessages);
 
-                if (pendingApprovals.Any())
+                if (!pendingApprovals.Any())
                 {
-                    continue;
-                }
-                else if (!cancellationToken.IsCancellationRequested)
-                {
-
-
                     return response;
+                }
+                else
+                {
+                    if (!cancellationToken.IsCancellationRequested)
+                    {
+                        continue;
+                    }
+                    else
+                    {
+                        cancellationToken.ThrowIfCancellationRequested();
+                    }
                 }
             }
             catch (OperationCanceledException e)
