@@ -13,7 +13,7 @@ public sealed class OllamaReasoningFixHandler : DelegatingHandler
     public OllamaReasoningFixHandler(ILogger logger) : base(new HttpClientHandler()) { _logger = logger; }
     public OllamaReasoningFixHandler(ILogger logger, HttpMessageHandler innerHandler) : base(innerHandler) { _logger = logger; }
 
-    
+
     protected override async Task<HttpResponseMessage> SendAsync(
         HttpRequestMessage request, CancellationToken cancellationToken)
     {

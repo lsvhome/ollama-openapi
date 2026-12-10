@@ -336,7 +336,9 @@ namespace OllamaOpenApi.Service.Services
                 }
             };
 
-            var tools = await GetAvailableToolsAsync(session.Id);
+            var tools = (await GetAvailableToolsAsync(session.Id))
+                .Select(t => (AITool)new ApprovalRequiredAIFunction(t))
+                .ToList();
 
             var queriesToProcess = session.UserPrompts
                 .Where(q => q.Status == UserPromptStatus.Ready || q.Status == UserPromptStatus.InProgress)
@@ -381,6 +383,13 @@ namespace OllamaOpenApi.Service.Services
                             }
                         }
                     }
+                }
+
+                chat.ChatMessages = q.ChatMessages;
+                var history = chat.ChatMessages;
+                if (!history.Any(m => m.Role == Microsoft.Extensions.AI.ChatRole.User && m.Text == q.UserPromptText))
+                {
+                    history.Add(new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, q.UserPromptText));
                 }
 
                 try
@@ -433,7 +442,7 @@ namespace OllamaOpenApi.Service.Services
                         }
                         else
                         {
-                            // message already sent, but messages queue is empty - wrong state, precessit it as Ready
+                            // message already sent, but messages queue is empty - wrong state, process it as Ready
                             q.Status = UserPromptStatus.InProgress;
                             q.SentTimestamp = DateTime.UtcNow;
                             _logger.LogError("Processing query {QueryId} for session {SessionId}: wrong state.", q.Id,
@@ -447,7 +456,7 @@ namespace OllamaOpenApi.Service.Services
                     }
                     else throw new NotImplementedException();
 
-                    var responseEnumerable = chat.SendAsAsync(senderRole, senderText, tools: tools,
+                    var responseEnumerable = chat.SendStreamingAsync(senderRole, senderText, tools: tools,
                         imagesAsBase64: null, format: null, state: q, cancellationToken: stoppingToken);
 
                     var responseList = new List<string>();

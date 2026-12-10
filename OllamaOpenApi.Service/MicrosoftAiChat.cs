@@ -43,6 +43,7 @@ public class MicrosoftAiChat
     public event EventHandler<ToolResultEventArgs>? OnToolResult;
     public event EventHandler<MessageEventArgs>? OnMessage;
     public event EventHandler<ChatMessageEventArgs>? OnChatMessage;
+    public event EventHandler<ChatResponseEventArgs>? OnChatResponse;
 
     public List<Message> Messages { get; set; } = [];
     public List<ChatMessage> ChatMessages { get; set; } = [];
@@ -52,38 +53,38 @@ public class MicrosoftAiChat
     public ThinkValue? Think { get; set; }
     public bool AllowRecursiveToolCalls { get; set; } = true;
 
-    public IAsyncEnumerable<string> SendAsync(string message, object? state = null,
+    public Task<ChatResponse> SendAsync(string message, object? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, state: state, cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<IEnumerable<byte>>? imagesAsBytes,
+    public Task<ChatResponse> SendAsync(string message, IEnumerable<IEnumerable<byte>>? imagesAsBytes,
         object? state = null, CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, imagesAsBytes: imagesAsBytes, state: state,
             cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<string>? imagesAsBase64, object? state = null,
+    public Task<ChatResponse> SendAsync(string message, IEnumerable<string>? imagesAsBase64, object? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, imagesAsBase64: imagesAsBase64, state: state,
             cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsync(string message, IEnumerable<object>? tools,
+    public Task<ChatResponse> SendAsync(string message, IEnumerable<object>? tools,
         IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, tools: tools, imagesAsBase64: imagesAsBase64, format: format,
             state: state, cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, object? state = null,
+    public Task<ChatResponse> SendAsAsync(ChatRole role, string message, object? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(role, message, tools: null, imagesAsBase64: null, state: state,
             cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message,
+    public Task<ChatResponse> SendAsAsync(ChatRole role, string message,
         IEnumerable<IEnumerable<byte>>? imagesAsBytes, object? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(role, message, imagesAsBase64: imagesAsBytes?.Select(b => Convert.ToBase64String(b.ToArray())),
             state: state, cancellationToken: cancellationToken);
 
-    public IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<string>? imagesAsBase64,
+    public Task<ChatResponse> SendAsAsync(ChatRole role, string message, IEnumerable<string>? imagesAsBase64,
         object? state = null, CancellationToken cancellationToken = default)
         => SendAsAsync(role, message, tools: null, imagesAsBase64: imagesAsBase64, state: state,
             cancellationToken: cancellationToken);
@@ -93,17 +94,18 @@ public class MicrosoftAiChat
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
     };
 
-    public async IAsyncEnumerable<string> SendAsAsync(ChatRole role, string message, IEnumerable<object>? tools,
+    public async Task<ChatResponse> SendAsAsync(ChatRole role, string message, IEnumerable<object>? tools,
         IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var inputMessage = new Message(role, message, imagesAsBase64?.ToArray());
-        OnBeforeSend?.Invoke(this, new MessageEventArgs { Message = inputMessage, State = state });
+        // var inputMessage = new Message(role, message, imagesAsBase64?.ToArray());
+        // OnBeforeSend?.Invoke(this, new MessageEventArgs { Message = inputMessage, State = state });
+        //
+        // Messages.Add(inputMessage);
+        // OnMessage?.Invoke(this, new MessageEventArgs { Message = inputMessage, State = state });
 
-        Messages.Add(inputMessage);
-        OnMessage?.Invoke(this, new MessageEventArgs { Message = inputMessage, State = state });
-
-        var chatMessages = Messages.Select(AbstractionMapper.ToChatMessage).ToList();
+        //var chatMessages = Messages.Select(AbstractionMapper.ToChatMessage).ToList();
+        //var chatMessages = this.ChatMessages;
         var options = new ChatOptions
         {
             Instructions = _session.SystemPrompt,
@@ -111,94 +113,77 @@ public class MicrosoftAiChat
             Tools = tools?.Select(t => (AITool)t).ToArray()
         };
 
-        if (_configuration.GetValue<bool>("streaming"))
+
+        while (true)
         {
-            List<ChatResponseUpdate> chatResponseUpdates = new List<ChatResponseUpdate>();
-            var responseStream = _client.GetStreamingResponseAsync(chatMessages, options, cancellationToken);
-
-            var messageBuilder = new MessageBuilder();
-
-            await foreach (var update in responseStream.ConfigureAwait(false))
+            ApproveUnansweredApprovals(this.ChatMessages);
+            try
             {
-                if (update?.Contents == null || update.Contents.Count == 0)
+                var response = await _client.GetResponseAsync(this.ChatMessages, options, cancellationToken);
+
+                ChatMessages.AddMessages(response);
+                OnChatResponse?.Invoke(this, new ChatResponseEventArgs { ChatResponse = response });
+
+                var pendingApprovals = FindUnansweredApprovals(ChatMessages);
+
+                if (pendingApprovals.Any())
                 {
                     continue;
                 }
-
-                chatResponseUpdates.Add(update);
-
-                _logger.LogDebug("Update:{ln}[ {@update} ]", System.Environment.NewLine,
-                    JsonSerializer.Serialize(update, optionsIgnoreNull));
-
-                messageBuilder.Role = update.Role;
-
-                foreach (var content in update.Contents)
+                else if (!cancellationToken.IsCancellationRequested)
                 {
-                    if (content is TextReasoningContent reasoning)
-                    {
-                        if ((bool?)Think == true)
-                        {
-                            OnThink?.Invoke(this, new ChatEventArgs { Text = reasoning.Text, State = state });
-                            messageBuilder.AppendThinking(reasoning.Text);
-                        }
-                    }
-                    else if (content is TextContent text)
-                    {
-                        yield return text.Text;
-                        messageBuilder.AppendText(text.Text);
-                    }
-                    else if (content is FunctionCallContent functionCall)
-                    {
-                        messageBuilder.AppendToolCall(new Message.ToolCall
-                        {
-                            Function = new Message.Function
-                            {
-                                Name = functionCall.Name,
-                                Arguments = functionCall.Arguments
-                            }
-                        });
-                    }
+
+
+                    return response;
                 }
             }
-
-            if (messageBuilder.HasValue)
+            catch (OperationCanceledException e)
             {
-                var answerMessage = messageBuilder.ToMessage();
-                Messages.Add(answerMessage);
-                OnMessage?.Invoke(this, new MessageEventArgs { Message = answerMessage, State = state });
+                Console.WriteLine(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
             }
         }
-        else
+    }
+
+
+    public async IAsyncEnumerable<string> SendStreamingAsync(ChatRole role, string message, IEnumerable<object>? tools,
+        IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        var options = new ChatOptions
         {
-            var response = await _client.GetResponseAsync(chatMessages, options, cancellationToken);
-            ChatMessages.AddRange(response.Messages);
+            Instructions = _session.SystemPrompt,
+            Reasoning = new ReasoningOptions { Effort = (ReasoningEffort)this.Think, Output = ReasoningOutput.Full },
+            Tools = tools?.Select(t => (AITool)t).ToArray()
+        };
 
-            var thoughts = response.Messages
-                .SelectMany(m => m.Contents)
-                .OfType<TextReasoningContent>()
-                .Select(r => r.Text);
+        var streamingResponse = _client.GetStreamingResponseAsync(this.ChatMessages, options, cancellationToken);
 
-            var thoughtLine = string.Join(Environment.NewLine, thoughts);
-
-            if (!string.IsNullOrWhiteSpace(thoughtLine))
-            {
-                OnThink?.Invoke(this, new ChatEventArgs { Text = thoughtLine, State = state });
-                OnThought?.Invoke(this, new ChatEventArgs { Text = thoughtLine, State = state });
-            }
-
-            foreach (var responseMessage in response.Messages)
-            {
-                OnChatMessage?.Invoke(this, new ChatMessageEventArgs { ChatMessage = responseMessage, State = state });
-            }
-
-            var texts = response.Messages
-                .SelectMany(m => m.Contents)
-                .OfType<TextReasoningContent>()
-                .Select(r => r.Text);
-
-            var textLine = string.Join(Environment.NewLine, texts);
-
-            yield return textLine;
+        await foreach (var response in streamingResponse)
+        {
+            yield return response.Text;
         }
+    }
+
+    private static List<ToolApprovalRequestContent> FindUnansweredApprovals(List<ChatMessage> history)
+    {
+        var approvalTrquests = history
+            .SelectMany(m => m.Contents.OfType<ToolApprovalRequestContent>())
+            .Where(r => r.RequiresConfirmation)
+            .ToList();
+        return approvalTrquests;
+    }
+
+    private static void ApproveUnansweredApprovals(List<ChatMessage> history)
+    {
+        var approvals = FindUnansweredApprovals(history)
+            .Select(req => (AIContent)req.CreateResponse(approved: true))
+            .ToList();
+        history.Add(new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, approvals));
     }
 }
