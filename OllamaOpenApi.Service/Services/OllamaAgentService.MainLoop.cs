@@ -337,7 +337,7 @@ namespace OllamaOpenApi.Service.Services
             };
 
             var tools = (await GetAvailableToolsAsync(session.Id))
-                .Select(t => (AITool)new ApprovalRequiredAIFunction(t))
+                .Select(t => (AIFunction)new ApprovalRequiredAIFunction(t))
                 .ToList();
 
             var queriesToProcess = session.UserPrompts
@@ -524,12 +524,12 @@ namespace OllamaOpenApi.Service.Services
 
         // public static List<OllamaSharp.Models.Chat.Tool> Tools1 { get; } = [new FileWriteTool()];
 
-        public async Task<List<AITool>> GetAvailableToolsAsync(Guid? sessionId = null)
+        public async Task<List<AIFunction>> GetAvailableToolsAsync(Guid? sessionId = null)
         {
             var localTools = await GetLocalToolsAsync();
             var mcpTools = await GetMcpToolsAsync(sessionId);
 
-            var allTools = new List<AITool>();
+            var allTools = new List<AIFunction>();
             allTools.AddRange(localTools);
             allTools.AddRange(mcpTools);
 

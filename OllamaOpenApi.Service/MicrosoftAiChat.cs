@@ -170,6 +170,7 @@ public class MicrosoftAiChat
         }
     }
 
+#pragma warning disable MEAI001
     private static List<ToolApprovalRequestContent> FindUnansweredApprovals(List<ChatMessage> history)
     {
         var approvalTrquests = history
@@ -178,6 +179,7 @@ public class MicrosoftAiChat
             .ToList();
         return approvalTrquests;
     }
+#pragma warning restore MEAI001
 
     private static void ApproveUnansweredApprovals(List<ChatMessage> history)
     {
