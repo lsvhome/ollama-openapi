@@ -34,6 +34,7 @@ public class MicrosoftAiChat
         _client = client ?? throw new ArgumentNullException(nameof(client));
         _session = session ?? throw new ArgumentNullException(nameof(session));
         _serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
+        ChatMessages = session.UserPrompts.SelectMany(p => p.ChatMessages).ToList();
     }
 
     public event EventHandler<MessageEventArgs>? OnBeforeSend;
@@ -46,7 +47,7 @@ public class MicrosoftAiChat
     public event EventHandler<ChatResponseEventArgs>? OnChatResponse;
 
     public List<Message> Messages { get; set; } = [];
-    public List<ChatMessage> ChatMessages { get; set; } = [];
+    private List<ChatMessage> ChatMessages { get; set; } = [];
     public string Model { get; set; } = string.Empty;
     public RequestOptions? Options { get; set; }
     public IToolInvoker ToolInvoker { get; set; } = new DefaultToolInvoker();
@@ -98,14 +99,6 @@ public class MicrosoftAiChat
         IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        // var inputMessage = new Message(role, message, imagesAsBase64?.ToArray());
-        // OnBeforeSend?.Invoke(this, new MessageEventArgs { Message = inputMessage, State = state });
-        //
-        // Messages.Add(inputMessage);
-        // OnMessage?.Invoke(this, new MessageEventArgs { Message = inputMessage, State = state });
-
-        //var chatMessages = Messages.Select(AbstractionMapper.ToChatMessage).ToList();
-        //var chatMessages = this.ChatMessages;
         var options = new ChatOptions
         {
             Instructions = _session.SystemPrompt,
