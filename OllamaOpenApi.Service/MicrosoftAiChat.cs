@@ -143,7 +143,7 @@ public class MicrosoftAiChat
         }
     }
 
-
+/*
     public async IAsyncEnumerable<string> SendStreamingAsync(ChatRole role, string message, IEnumerable<object>? tools,
         IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
