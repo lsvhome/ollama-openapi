@@ -385,21 +385,11 @@ namespace OllamaOpenApi.Service.Services
                     }
                 }
 
-                chat.ChatMessages = q.ChatMessages;
-                var history = chat.ChatMessages;
-                if (!history.Any(m => m.Role == Microsoft.Extensions.AI.ChatRole.User && m.Text == q.UserPromptText))
-                {
-                    history.Add(new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, q.UserPromptText));
-                }
-
                 try
                 {
                     _logger.LogInformation("Processing query {QueryId} for session {SessionId}: {UserPromptText}", q.Id,
                         session.Id, q.UserPromptText);
-
-                    ChatRole senderRole = ChatRole.User;
-                    string senderText = q.UserPromptText;
-
+/*
                     if (q.Attachments.Any())
                     {
                         var attachmentsContent = new System.Text.StringBuilder();
@@ -428,50 +418,15 @@ namespace OllamaOpenApi.Service.Services
 
                         senderText = $"{senderText}\n\n{attachmentsContent}";
                     }
+*/
+                    q.Status = UserPromptStatus.InProgress;
+                    q.SentTimestamp = DateTime.UtcNow;
 
-                    if (q.Status == UserPromptStatus.InProgress)
-                    {
-                        // message already sent, let's find latest message in queue which we consider as not sent in order to continue dialog
-                        var msg = q.Messages
-                            .Where(m => m.Role.HasValue && m.Role.Value != ChatRole.Assistant)
-                            .LastOrDefault();
-                        if (msg != null && !string.IsNullOrWhiteSpace(msg.Content))
-                        {
-                            senderRole = msg.Role!.Value;
-                            senderText = msg.Content;
-                        }
-                        else
-                        {
-                            // message already sent, but messages queue is empty - wrong state, process it as Ready
-                            q.Status = UserPromptStatus.InProgress;
-                            q.SentTimestamp = DateTime.UtcNow;
-                            _logger.LogError("Processing query {QueryId} for session {SessionId}: wrong state.", q.Id,
-                                session.Id);
-                        }
-                    }
-                    else if (q.Status == UserPromptStatus.Ready)
-                    {
-                        q.Status = UserPromptStatus.InProgress;
-                        q.SentTimestamp = DateTime.UtcNow;
-                    }
-                    else throw new NotImplementedException();
-
-                    var responseEnumerable = chat.SendStreamingAsync(senderRole, senderText, tools: tools,
+                    var response = await chat.SendAsync(q.UserPromptText, tools: tools,
                         imagesAsBase64: null, format: null, state: q, cancellationToken: stoppingToken);
 
-                    var responseList = new List<string>();
-                    await foreach (var part in responseEnumerable)
-                    {
-                        if (!string.IsNullOrWhiteSpace(part))
-                        {
-                            responseList.Add(part);
-                            _logger.LogDebug("Append response {QueryId} for session {SessionId} : [{Text}]", q.Id,
-                                session.Id, part);
-                        }
-                    }
-
-                    q.Response = string.Concat(responseList);
-                    q.UserPromptCompletedSummary = q.Response;
+                    q.Response = response.Text;
+                    q.FinishReason = response.FinishReason;
 
                     _logger.LogInformation("Completed query {QueryId} for session {SessionId}", q.Id, session.Id);
 
