@@ -34,7 +34,9 @@ public class MicrosoftAiChat
         _client = client ?? throw new ArgumentNullException(nameof(client));
         _session = session ?? throw new ArgumentNullException(nameof(session));
         _serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
-        ChatMessages = session.UserPrompts.SelectMany(p => p.ChatMessages).ToList();
+        ChatMessages.AddRange(session.UserPrompts
+            .Where(p => p.Status == UserPromptStatus.Completed || p.Status == UserPromptStatus.InProgress)
+            .SelectMany(p => p.ChatMessages).OrderBy(p => p.CreatedAt!.Value));
     }
 
     public event EventHandler<MessageEventArgs>? OnBeforeSend;
@@ -46,8 +48,8 @@ public class MicrosoftAiChat
     public event EventHandler<ChatMessageEventArgs>? OnChatMessage;
     public event EventHandler<ChatResponseEventArgs>? OnChatResponse;
 
-    public List<Message> Messages { get; set; } = [];
-    private List<ChatMessage> ChatMessages { get; set; } = [];
+    private List<Message> Messages { get; set; } = new List<Message>();
+    private List<ChatMessage> ChatMessages { get; set; } = new List<ChatMessage>();
     public string Model { get; set; } = string.Empty;
     public RequestOptions? Options { get; set; }
     public IToolInvoker ToolInvoker { get; set; } = new DefaultToolInvoker();
@@ -105,7 +107,6 @@ public class MicrosoftAiChat
             Reasoning = new ReasoningOptions { Effort = (ReasoningEffort)this.Think, Output = ReasoningOutput.Full },
             Tools = tools?.Select(t => (AITool)t).ToArray()
         };
-
 
         while (true)
         {
@@ -167,6 +168,7 @@ public class MicrosoftAiChat
             yield return response.Text;
         }
     }
+*/
 
 #pragma warning disable MEAI001
     private static List<ToolApprovalRequestContent> FindUnansweredApprovals(List<ChatMessage> history)

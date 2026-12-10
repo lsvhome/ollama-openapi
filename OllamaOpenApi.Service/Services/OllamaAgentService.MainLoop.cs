@@ -191,16 +191,6 @@ namespace OllamaOpenApi.Service.Services
             var chat = new MicrosoftAiChat(_chatlogger, _configuration, chatClient!, session, new JsonSerializerOptions())
             { Think = thinkValue };
 
-            var completedMessages = session.UserPrompts.Where(s => s.Status == UserPromptStatus.Completed)
-                .SelectMany(s => s.Messages).OrderBy(m => m.Created);
-            foreach (var each in completedMessages)
-            {
-                if (!chat.Messages.Any(m => m.Id == each.Id))
-                {
-                    chat.Messages.Add(each);
-                }
-            }
-
             chat.OnThink += (sender, thoughts) =>
             {
                 try
@@ -360,31 +350,6 @@ namespace OllamaOpenApi.Service.Services
                     break;
                 }
 
-                if (q.Messages.Any())
-                {
-                    foreach (var each in q.Messages.OrderBy(m => m.Created))
-                    {
-                        if (!chat.Messages.Any(m => m.Id == each.Id))
-                        {
-                            if (each.Role == ChatRole.Tool)
-                            {
-                                // dont pass toll response - it can be huge
-                                chat.Messages.Add(new Message(each.Role, "Tool response cleaned up to save context")
-                                {
-                                    Id = each.Id,
-                                    Created = each.Created,
-                                    Thinking = each.Thinking,
-                                    ToolName = each.ToolName
-                                });
-                            }
-                            else
-                            {
-                                chat.Messages.Add(each);
-                            }
-                        }
-                    }
-                }
-
                 try
                 {
                     _logger.LogInformation("Processing query {QueryId} for session {SessionId}: {UserPromptText}", q.Id,
@@ -419,14 +384,12 @@ namespace OllamaOpenApi.Service.Services
                         senderText = $"{senderText}\n\n{attachmentsContent}";
                     }
 */
-                    q.Status = UserPromptStatus.InProgress;
-                    q.SentTimestamp = DateTime.UtcNow;
-
                     var response = await chat.SendAsync(q.UserPromptText, tools: tools,
                         imagesAsBase64: null, format: null, state: q, cancellationToken: stoppingToken);
 
                     q.Response = response.Text;
                     q.FinishReason = response.FinishReason;
+                    q.ChatMessages.AddRange(response.Messages);
 
                     _logger.LogInformation("Completed query {QueryId} for session {SessionId}", q.Id, session.Id);
 
