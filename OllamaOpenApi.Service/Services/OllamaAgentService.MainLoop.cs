@@ -289,6 +289,8 @@ namespace OllamaOpenApi.Service.Services
                 {
                     _logger.LogError(ex, "Error in OnChatMessage");
                 }
+
+                stoppingToken.ThrowIfCancellationRequested();
             };
 
             chat.OnChatResponse += (sender, msgArgs) =>
@@ -309,6 +311,8 @@ namespace OllamaOpenApi.Service.Services
                         }
 
                     }
+
+                    stoppingToken.ThrowIfCancellationRequested();
                 }
                 catch (Exception ex)
                 {
