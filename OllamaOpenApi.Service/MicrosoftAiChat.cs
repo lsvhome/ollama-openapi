@@ -36,7 +36,7 @@ public class MicrosoftAiChat
         _serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
         ChatMessages.AddRange(session.UserPrompts
             .Where(p => p.Status == UserPromptStatus.Completed || p.Status == UserPromptStatus.InProgress)
-            .SelectMany(p => p.ChatMessages).OrderBy(p => p.CreatedAt!.Value));
+            .SelectMany(p => p.ChatMessages).OrderBy(p => p.CreatedAt));
     }
 
     public event EventHandler<MessageEventArgs>? OnBeforeSend;
@@ -108,15 +108,22 @@ public class MicrosoftAiChat
             Tools = tools?.Select(t => (AITool)t).ToArray()
         };
 
+        if (!ChatMessages.Exists(m => m.Role == Microsoft.Extensions.AI.ChatRole.User && m.Text == message))
+        {
+            var userInitialMessage = new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, message) { CreatedAt = DateTime.Now };
+            this.ChatMessages.Add(userInitialMessage);
+            OnChatMessage?.Invoke(this, new ChatMessageEventArgs { ChatMessage = userInitialMessage, State = state });
+        }
+
         while (true)
         {
-            ApproveUnansweredApprovals(this.ChatMessages);
+            ApproveUnansweredApprovals(this.ChatMessages, state);
             try
             {
                 var response = await _client.GetResponseAsync(this.ChatMessages, options, cancellationToken);
 
                 ChatMessages.AddMessages(response);
-                OnChatResponse?.Invoke(this, new ChatResponseEventArgs { ChatResponse = response });
+                OnChatResponse?.Invoke(this, new ChatResponseEventArgs { ChatResponse = response, State = state });
 
                 var pendingApprovals = FindUnansweredApprovals(ChatMessages);
 
@@ -173,19 +180,31 @@ public class MicrosoftAiChat
 #pragma warning disable MEAI001
     private static List<ToolApprovalRequestContent> FindUnansweredApprovals(List<ChatMessage> history)
     {
-        var approvalTrquests = history
+        var approvalResponses = history
+            .SelectMany(m => m.Contents.OfType<ToolApprovalResponseContent>())
+            .ToList();
+
+        var approvalRquests = history
             .SelectMany(m => m.Contents.OfType<ToolApprovalRequestContent>())
             .Where(r => r.RequiresConfirmation)
+            .Where(r => !approvalResponses.Exists(x => x.ToolCall.CallId == r.ToolCall.CallId))
             .ToList();
-        return approvalTrquests;
+
+        return approvalRquests;
     }
 #pragma warning restore MEAI001
 
-    private static void ApproveUnansweredApprovals(List<ChatMessage> history)
+    private void ApproveUnansweredApprovals(List<ChatMessage> history, object state)
     {
         var approvals = FindUnansweredApprovals(history)
             .Select(req => (AIContent)req.CreateResponse(approved: true))
             .ToList();
-        history.Add(new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, approvals));
+
+        if (approvals.Any())
+        {
+            var approvalMessage = new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, approvals) { CreatedAt = DateTime.Now };
+            history.Add(approvalMessage);
+            OnChatMessage?.Invoke(this, new ChatMessageEventArgs { ChatMessage = approvalMessage, State = state });
+        }
     }
 }

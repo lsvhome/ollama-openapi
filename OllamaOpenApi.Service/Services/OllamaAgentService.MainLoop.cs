@@ -291,6 +291,31 @@ namespace OllamaOpenApi.Service.Services
                 }
             };
 
+            chat.OnChatResponse += (sender, msgArgs) =>
+            {
+                try
+                {
+                    if (msgArgs == null || msgArgs.ChatResponse == null) return;
+                    _logger.LogDebug("Append response messages for session {SessionId} : [{Text}]", session.Id,
+                        msgArgs.ChatResponse.Text);
+                    if (msgArgs.State is UserPrompt up)
+                    {
+                        foreach (var msg in msgArgs.ChatResponse.Messages)
+                        {
+                            if (!up.ChatMessages.Exists(m => m.MessageId == msg.MessageId))
+                            {
+                                up.ChatMessages.Add(msg);
+                            }
+                        }
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error in OnChatMessage");
+                }
+            };
+
             chat.OnBeforeSend += (sender, msgArgs) =>
             {
                 try
@@ -384,6 +409,8 @@ namespace OllamaOpenApi.Service.Services
                         senderText = $"{senderText}\n\n{attachmentsContent}";
                     }
 */
+                    q.Status = UserPromptStatus.InProgress;
+
                     var response = await chat.SendAsync(q.UserPromptText, tools: tools,
                         imagesAsBase64: null, format: null, state: q, cancellationToken: stoppingToken);
 
