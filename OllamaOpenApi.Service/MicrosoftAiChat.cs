@@ -10,7 +10,7 @@ using OllamaSharp.MicrosoftAi;
 using OllamaSharp.Models;
 using OllamaSharp.Models.Chat;
 using OllamaSharp.Tools;
-using ChatRole = OllamaSharp.Models.Chat.ChatRole;
+using ChatRole = Microsoft.Extensions.AI.ChatRole;
 
 namespace OllamaOpenApi.Service.Services;
 
@@ -34,9 +34,22 @@ public class MicrosoftAiChat
         _client = client ?? throw new ArgumentNullException(nameof(client));
         _session = session ?? throw new ArgumentNullException(nameof(session));
         _serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
-        ChatMessages.AddRange(session.UserPrompts
-            .Where(p => p.Status == UserPromptStatus.Completed || p.Status == UserPromptStatus.InProgress)
-            .SelectMany(p => p.ChatMessages).OrderBy(p => p.CreatedAt));
+
+        foreach (var completedPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.Completed))
+        {
+            var userInitialMessage = completedPrompt.ChatMessages.SingleOrDefault(p => p.Role == ChatRole.User && !string.IsNullOrWhiteSpace(p.Text));
+            var assistantResponseMessage = completedPrompt.ChatMessages.SingleOrDefault(p => p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
+            if (userInitialMessage != null && assistantResponseMessage != null)
+            {
+                ChatMessages.Add(userInitialMessage);
+                ChatMessages.Add(assistantResponseMessage);
+            }
+        }
+
+        foreach (var inprogressPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.InProgress))
+        {
+            ChatMessages.AddRange(inprogressPrompt.ChatMessages);
+        }
     }
 
     public event EventHandler<MessageEventArgs>? OnBeforeSend;
