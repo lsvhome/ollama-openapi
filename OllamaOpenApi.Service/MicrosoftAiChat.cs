@@ -44,12 +44,22 @@ public class MicrosoftAiChat
             {
                 ChatMessages.Add(userInitialMessage);
                 ChatMessages.Add(assistantResponseMessage);
+                _logger.LogDebug("Userprompt id {promptId} has been reduced: usermessageId:{usermessageId}, assistantrsponsemessageid:{assistantrsponsemessageid}", completedPrompt.Id, userInitialMessage.MessageId, assistantResponseMessage.MessageId);
             }
         }
 
-        foreach (var inprogressPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.InProgress))
+        var inprogressUserPrompts = session.UserPrompts.Where(p => p.Status == UserPromptStatus.InProgress);
+        if (inprogressUserPrompts.Any())
         {
-            ChatMessages.AddRange(inprogressPrompt.ChatMessages);
+            foreach (var inprogressPrompt in inprogressUserPrompts)
+            {
+                _logger.LogDebug("For inprogress userprompt id {inprogressId} chat messages added: [{messageids}] ", inprogressPrompt.Id, string.Join(",", inprogressPrompt.ChatMessages.Select(p => p.MessageId)));
+                ChatMessages.AddRange(inprogressPrompt.ChatMessages);
+            }
+        }
+        else
+        {
+            _logger.LogDebug("There are no inprogress userprompts.");
         }
     }
 
@@ -61,6 +71,7 @@ public class MicrosoftAiChat
     public event EventHandler<MessageEventArgs>? OnMessage;
     public event EventHandler<ChatMessageEventArgs>? OnChatMessage;
     public event EventHandler<ChatResponseEventArgs>? OnChatResponse;
+    public event EventHandler<ToolApprovalRequestContentEventArgs> OnToolApprovalRequest;
 
     private List<Message> Messages { get; set; } = new List<Message>();
     private List<ChatMessage> ChatMessages { get; set; } = new List<ChatMessage>();
@@ -152,21 +163,24 @@ public class MicrosoftAiChat
                 {
                     if (!cancellationToken.IsCancellationRequested)
                     {
+                        OnToolApprovalRequest?.Invoke(this, new ToolApprovalRequestContentEventArgs { State = state, ToolApprovalRequestContents = pendingApprovals });
                         continue;
                     }
                     else
                     {
+                        _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
                         cancellationToken.ThrowIfCancellationRequested();
                     }
                 }
             }
             catch (OperationCanceledException e)
             {
-                Console.WriteLine(e);
+                _logger.LogError(e, "pass through OperationCanceledException");
                 throw;
             }
             catch (Exception e)
             {
+                _logger.LogError(e, "pass through Exception");
                 Console.WriteLine(e);
                 throw;
             }

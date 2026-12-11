@@ -190,7 +190,9 @@ namespace OllamaOpenApi.Service.Services
                 .UseLogging(loggerFactory) // Logs incoming requests and final responses
                 .UseFunctionInvocation() // Automatically executes requested tools and feeds results back
                 .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
-                .UseChatReducer(new SummarizingChatReducer(baseClient, 20, 20))
+                .UseChatReducer(new CustomChatReducer(session, new SummarizingChatReducer(baseClient, 20, 50)))
+                // .UseChatReducer(new SummarizingChatReducer(baseClient, 30, 50))
+                // .UseChatReducer(new MessageCountingChatReducer(targetCount: 20))
                 .Build();
 #pragma warning restore MEAI001
 
@@ -298,6 +300,7 @@ namespace OllamaOpenApi.Service.Services
                     _logger.LogError(ex, "Error in OnChatMessage");
                 }
 
+                _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
                 stoppingToken.ThrowIfCancellationRequested();
             };
 
@@ -313,11 +316,37 @@ namespace OllamaOpenApi.Service.Services
                         up.ChatMessages.AddRangeUnique(msgArgs.ChatResponse.Messages);
                     }
 
+                    _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
                     stoppingToken.ThrowIfCancellationRequested();
                 }
                 catch (Exception ex)
                 {
                     _logger.LogError(ex, "Error in OnChatMessage");
+                }
+            };
+
+            chat.OnToolApprovalRequest += (sender, msgArgs) =>
+            {
+                try
+                {
+                    if (msgArgs == null || msgArgs.ToolApprovalRequestContents == null || msgArgs.ToolApprovalRequestContents.Count() == 0) return;
+                    _logger.LogDebug("Tool approval request handled");
+                    stoppingToken.ThrowIfCancellationRequested();
+                    if (this._executionList.Status == ExecutionListStatus.Paused)
+                    {
+                        _logger.LogDebug("Going to call _activeSessionCts.Cancel()");
+                        _activeSessionCts.Cancel();
+                    }
+                }
+                catch (OperationCanceledException e)
+                {
+                    _logger.LogError(e, "pass through OperationCanceledException");
+                    // pass through
+                    throw;
+                }
+                catch (Exception e)
+                {
+                    _logger.LogError(e, "Error in OnToolApprovalRequest");
                 }
             };
 

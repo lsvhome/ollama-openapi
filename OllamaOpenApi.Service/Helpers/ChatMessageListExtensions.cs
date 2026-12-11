@@ -28,4 +28,23 @@ public static class ChatMessageListExtensions
             list.AddUnique(item);
         }
     }
+
+    private const string summaryKey = "__summary__"; // Microsoft.Extensions.AI.SummarizingChatReducer.SummaryKey
+    public static bool IsSummaryMessage(this ChatMessage message)
+    {
+        return message.AdditionalProperties?.TryGetValue<string>(summaryKey, out var summaryValue) == true;
+    }
+
+    public static string SummaryMessage(this ChatMessage message)
+    {
+        if (message.IsSummaryMessage())
+        {
+            if (message.AdditionalProperties?.TryGetValue<string>(summaryKey, out string? summaryValue) == true)
+            {
+                return summaryValue ?? string.Empty;
+            }
+        }
+
+        return string.Empty;
+    }
 }
