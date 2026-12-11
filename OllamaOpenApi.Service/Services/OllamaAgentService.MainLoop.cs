@@ -179,14 +179,19 @@ namespace OllamaOpenApi.Service.Services
             var credential = new ApiKeyCredential(_configuration.GetValue<string>("openai_key") ??
                                                   throw new ApplicationException("openai_key variable not configured"));
 
-            IChatClient chatClient = new OpenAIClient(credential, options)
+            IChatClient baseClient = new OpenAIClient(credential, options)
                 .GetChatClient("gemma4-dev:latest")
-                .AsIChatClient()
+                .AsIChatClient();
+
+#pragma warning disable MEAI001
+            IChatClient chatClient = baseClient
                 .AsBuilder()
                 .UseLogging(loggerFactory) // Logs incoming requests and final responses
                 .UseFunctionInvocation() // Automatically executes requested tools and feeds results back
                 .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
+                .UseChatReducer(new SummarizingChatReducer(baseClient, 20, 20))
                 .Build();
+#pragma warning restore MEAI001
 
             var chat = new MicrosoftAiChat(_chatlogger, _configuration, chatClient!, session, new JsonSerializerOptions())
             { Think = thinkValue };
