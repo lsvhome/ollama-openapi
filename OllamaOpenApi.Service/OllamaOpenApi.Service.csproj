@@ -12,9 +12,7 @@
     <PackageReference Include="Microsoft.Extensions.AI" Version="10.8.3" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.8.3" />
     <PackageReference Include="ModelContextProtocol.Core" Version="2.2.0" />
-    <ProjectReference Include="../ollamasharp/src/OllamaSharp/OllamaSharp.csproj" />
     <ProjectReference Include="../OllamaOpenApi.Dto/OllamaOpenApi.Dto.csproj" />
-    <ProjectReference Include="../ollamasharp/src/SourceGenerators/OllamaSharp.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <PackageReference Include="Riok.Mapperly" Version="4.3.1" />
     <PackageReference Include="Scalar.AspNetCore" Version="2.17.10" />
     <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />

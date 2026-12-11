@@ -1,4 +1,4 @@
-using OllamaSharp.Models.Chat;
+using Microsoft.Extensions.AI;
 
 namespace OllamaOpenApi.Service.Tools;
 

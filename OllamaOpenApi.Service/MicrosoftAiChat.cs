@@ -1,16 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Configuration;
 using OllamaOpenApi.Dto;
-using OllamaOpenApi.Service.Helpers;
-using OllamaSharp;
-using OllamaSharp.MicrosoftAi;
-using OllamaSharp.Models;
-using OllamaSharp.Models.Chat;
-using OllamaSharp.Tools;
 using ChatRole = Microsoft.Extensions.AI.ChatRole;
 
 namespace OllamaOpenApi.Service.Services;
@@ -172,27 +169,6 @@ public class MicrosoftAiChat
             }
         }
     }
-
-    /*
-    public async IAsyncEnumerable<string> SendStreamingAsync(ChatRole role, string message, IEnumerable<object>? tools,
-        IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
-        [EnumeratorCancellation] CancellationToken cancellationToken = default)
-    {
-        var options = new ChatOptions
-        {
-            Instructions = _session.SystemPrompt,
-            Reasoning = new ReasoningOptions { Effort = (ReasoningEffort)this.Think, Output = ReasoningOutput.Full },
-            Tools = tools?.Select(t => (AITool)t).ToArray()
-        };
-
-        var streamingResponse = _client.GetStreamingResponseAsync(this.ChatMessages, options, cancellationToken);
-
-        await foreach (var response in streamingResponse)
-        {
-            yield return response.Text;
-        }
-    }
-    */
 
 #pragma warning disable MEAI001
     private static List<ToolApprovalRequestContent> FindUnansweredApprovals(List<ChatMessage> history)

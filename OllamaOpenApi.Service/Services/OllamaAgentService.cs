@@ -12,9 +12,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using OllamaOpenApi.Dto;
-using OllamaSharp;
-using OllamaSharp.MicrosoftAi;
-using OllamaSharp.Models.Chat;
 
 namespace OllamaOpenApi.Service.Services
 {
@@ -32,7 +29,6 @@ namespace OllamaOpenApi.Service.Services
         private readonly ILogger<MicrosoftAiChat> _chatlogger;
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IServiceProvider _serviceProvider;
-        private OllamaSharp.OllamaApiClient? _ollamaClient;
 
         private readonly List<ModelInfo> _models = new();
         private readonly IExternalSource _externalSource;
