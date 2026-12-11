@@ -124,7 +124,7 @@ public class MicrosoftAiChat
 
         if (!ChatMessages.Exists(m => m.Role == Microsoft.Extensions.AI.ChatRole.User && m.Text == message))
         {
-            var userInitialMessage = new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, message) { CreatedAt = DateTime.Now };
+            var userInitialMessage = new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, message) { CreatedAt = DateTime.Now, MessageId = Guid.NewGuid().ToString()};
             if (this.ChatMessages.AddUnique(userInitialMessage))
             {
                 OnChatMessage?.Invoke(this,
