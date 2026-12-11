@@ -22,6 +22,7 @@ using ChatRole = OllamaSharp.Models.Chat.ChatRole;
 
 using System.ComponentModel;
 using Microsoft.Extensions.AI;
+using OllamaOpenApi.Service.Helpers;
 using OpenAI;
 
 namespace OllamaOpenApi.Service.Services
@@ -196,6 +197,7 @@ namespace OllamaOpenApi.Service.Services
             var chat = new MicrosoftAiChat(_chatlogger, _configuration, chatClient!, session, new JsonSerializerOptions())
             { Think = thinkValue };
 
+            /*
             chat.OnThink += (sender, thoughts) =>
             {
                 try
@@ -259,6 +261,7 @@ namespace OllamaOpenApi.Service.Services
                     _logger.LogError(ex, "Error in OnToolResult");
                 }
             };
+            */
 
             chat.OnMessage += (sender, msgArgs) =>
             {
@@ -287,7 +290,7 @@ namespace OllamaOpenApi.Service.Services
                         msgArgs.ChatMessage.Text);
                     if (msgArgs.State is UserPrompt up)
                     {
-                        up.ChatMessages.Add(msgArgs.ChatMessage);
+                        up.ChatMessages.AddUnique(msgArgs.ChatMessage);
                     }
                 }
                 catch (Exception ex)
@@ -307,14 +310,7 @@ namespace OllamaOpenApi.Service.Services
                         msgArgs.ChatResponse.Text);
                     if (msgArgs.State is UserPrompt up)
                     {
-                        foreach (var msg in msgArgs.ChatResponse.Messages)
-                        {
-                            if (!up.ChatMessages.Exists(m => m.MessageId == msg.MessageId))
-                            {
-                                up.ChatMessages.Add(msg);
-                            }
-                        }
-
+                        up.ChatMessages.AddRangeUnique(msgArgs.ChatResponse.Messages);
                     }
 
                     stoppingToken.ThrowIfCancellationRequested();
@@ -325,6 +321,7 @@ namespace OllamaOpenApi.Service.Services
                 }
             };
 
+            /*
             chat.OnBeforeSend += (sender, msgArgs) =>
             {
                 try
@@ -359,6 +356,7 @@ namespace OllamaOpenApi.Service.Services
                     _logger.LogError(ex, "Error in OnMessage");
                 }
             };
+            */
 
             var tools = (await GetAvailableToolsAsync(session.Id))
                 .Select(t => (AIFunction)new ApprovalRequiredAIFunction(t))
@@ -388,7 +386,7 @@ namespace OllamaOpenApi.Service.Services
                 {
                     _logger.LogInformation("Processing query {QueryId} for session {SessionId}: {UserPromptText}", q.Id,
                         session.Id, q.UserPromptText);
-/*
+                    /*
                     if (q.Attachments.Any())
                     {
                         var attachmentsContent = new System.Text.StringBuilder();
@@ -417,7 +415,7 @@ namespace OllamaOpenApi.Service.Services
 
                         senderText = $"{senderText}\n\n{attachmentsContent}";
                     }
-*/
+                    */
                     q.Status = UserPromptStatus.InProgress;
 
                     var response = await chat.SendAsync(q.UserPromptText, tools: tools,

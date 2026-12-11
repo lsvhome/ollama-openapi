@@ -5,6 +5,7 @@ using System.Text.Json.Serialization;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
 using OllamaOpenApi.Dto;
+using OllamaOpenApi.Service.Helpers;
 using OllamaSharp;
 using OllamaSharp.MicrosoftAi;
 using OllamaSharp.Models;
@@ -37,8 +38,8 @@ public class MicrosoftAiChat
 
         foreach (var completedPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.Completed))
         {
-            var userInitialMessage = completedPrompt.ChatMessages.SingleOrDefault(p => p.Role == ChatRole.User && !string.IsNullOrWhiteSpace(p.Text));
-            var assistantResponseMessage = completedPrompt.ChatMessages.SingleOrDefault(p => p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
+            var userInitialMessage = completedPrompt.ChatMessages.FirstOrDefault(p => p.Role == ChatRole.User && !string.IsNullOrWhiteSpace(p.Text));
+            var assistantResponseMessage = completedPrompt.ChatMessages.FirstOrDefault(p => p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
             if (userInitialMessage != null && assistantResponseMessage != null)
             {
                 ChatMessages.Add(userInitialMessage);
@@ -124,8 +125,11 @@ public class MicrosoftAiChat
         if (!ChatMessages.Exists(m => m.Role == Microsoft.Extensions.AI.ChatRole.User && m.Text == message))
         {
             var userInitialMessage = new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, message) { CreatedAt = DateTime.Now };
-            this.ChatMessages.Add(userInitialMessage);
-            OnChatMessage?.Invoke(this, new ChatMessageEventArgs { ChatMessage = userInitialMessage, State = state });
+            if (this.ChatMessages.AddUnique(userInitialMessage))
+            {
+                OnChatMessage?.Invoke(this,
+                    new ChatMessageEventArgs { ChatMessage = userInitialMessage, State = state });
+            }
         }
 
         while (true)
@@ -135,7 +139,7 @@ public class MicrosoftAiChat
             {
                 var response = await _client.GetResponseAsync(this.ChatMessages, options, cancellationToken);
 
-                ChatMessages.AddMessages(response);
+                ChatMessages.AddRangeUnique(response.Messages);
                 OnChatResponse?.Invoke(this, new ChatResponseEventArgs { ChatResponse = response, State = state });
 
                 var pendingApprovals = FindUnansweredApprovals(ChatMessages);
@@ -169,7 +173,7 @@ public class MicrosoftAiChat
         }
     }
 
-/*
+    /*
     public async IAsyncEnumerable<string> SendStreamingAsync(ChatRole role, string message, IEnumerable<object>? tools,
         IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -188,7 +192,7 @@ public class MicrosoftAiChat
             yield return response.Text;
         }
     }
-*/
+    */
 
 #pragma warning disable MEAI001
     private static List<ToolApprovalRequestContent> FindUnansweredApprovals(List<ChatMessage> history)
