@@ -458,7 +458,7 @@ namespace OllamaOpenApi.Service.Services
 
                     q.Response = response.Text;
                     q.FinishReason = response.FinishReason;
-                    q.ChatMessages.AddRange(response.Messages);
+                    q.ChatMessages.AddRangeUnique(response.Messages);
 
                     _logger.LogInformation("Completed query {QueryId} for session {SessionId}", q.Id, session.Id);
 
