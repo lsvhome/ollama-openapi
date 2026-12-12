@@ -63,6 +63,10 @@ public class CustomChatReducer : IChatReducer
         }
 
         var ret = _session.UserPrompts.SelectMany(p => p.ChatMessages).ToList();
+        foreach (var chatMessage in ret.Where(m=> string.IsNullOrWhiteSpace(m.MessageId)))
+        {
+            chatMessage.MessageId = Guid.NewGuid().ToString();
+        }
         _logger.LogDebug("ReduceAsync end");
         return ret;
     }

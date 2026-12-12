@@ -266,7 +266,7 @@ namespace OllamaOpenApi.Service.Services
                 }
             };
             */
-
+            /*
             chat.OnMessage += (sender, msgArgs) =>
             {
                 try
@@ -284,6 +284,7 @@ namespace OllamaOpenApi.Service.Services
                     _logger.LogError(ex, "Error in OnMessage");
                 }
             };
+            */
 
             chat.OnChatMessage += (sender, msgArgs) =>
             {
