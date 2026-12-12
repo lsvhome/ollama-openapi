@@ -157,19 +157,23 @@ public class MicrosoftAiChat
 
                 if (!pendingApprovals.Any())
                 {
+                    _logger.LogDebug("pendingApprovals didn't found - it is final response");
                     return response;
                 }
                 else
                 {
                     if (!cancellationToken.IsCancellationRequested)
                     {
+                        _logger.LogDebug("pendingApprovals available in assistant response - call OnToolApprovalRequest");
                         OnToolApprovalRequest?.Invoke(this, new ToolApprovalRequestContentEventArgs { State = state, ToolApprovalRequestContents = pendingApprovals });
+                        _logger.LogDebug("OnToolApprovalRequest called - continue.");
                         continue;
                     }
                     else
                     {
                         _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
                         cancellationToken.ThrowIfCancellationRequested();
+                        _logger.LogDebug("cancellationToken.ThrowIfCancellationRequested() didn't cancel process.");
                     }
                 }
             }
@@ -209,11 +213,41 @@ public class MicrosoftAiChat
     */
 
 #pragma warning disable MEAI001
-    private static List<ToolApprovalRequestContent> FindUnansweredApprovals(List<ChatMessage> history)
+    private List<ToolApprovalRequestContent> FindUnansweredApprovals(List<ChatMessage> history)
     {
+        var approvalRquests000 = history
+            .SelectMany(m => m.Contents.OfType<ToolApprovalRequestContent>())
+            .ToList();
+
+        var approvalRquests00 = approvalRquests000
+            .Select(x => x.RequestId)
+            .ToList();
+
+        var approvalResponses00 = history
+            .SelectMany(m => m.Contents.OfType<ToolApprovalResponseContent>())
+            .Select(x => x.RequestId)
+            .ToList();
+
+        _logger.LogDebug("FindUnansweredApprovals: requests/responses: {requestsCount}/{responsesCount}", approvalRquests00.Count, approvalResponses00.Count);
+
+        var unApprovedRequests = approvalRquests00.Except(approvalResponses00).ToList();
+
+        _logger.LogDebug("FindUnansweredApprovals: unapprovedRequestsCount {unapprovedRequestsCount}", unApprovedRequests.Count);
+
+
+        var ret = approvalRquests000
+            .Where(m => unApprovedRequests.Contains(m.RequestId))
+            .ToList();
+
+        _logger.LogDebug("FindUnansweredApprovals: ret {unapprovedRequestsCount}", ret.Count);
+
+        return ret;
+
+        /*
         var approvalResponses = history
             .SelectMany(m => m.Contents.OfType<ToolApprovalResponseContent>())
             .ToList();
+
 
         var approvalRquests = history
             .SelectMany(m => m.Contents.OfType<ToolApprovalRequestContent>())
@@ -222,6 +256,7 @@ public class MicrosoftAiChat
             .ToList();
 
         return approvalRquests;
+        */
     }
 #pragma warning restore MEAI001
 

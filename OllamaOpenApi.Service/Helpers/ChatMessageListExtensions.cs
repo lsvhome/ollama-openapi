@@ -9,7 +9,7 @@ public static class ChatMessageListExtensions
         if (string.IsNullOrWhiteSpace(item.MessageId))
         {
             item.MessageId = Guid.NewGuid().ToString();
-            //TODO: throw new ArgumentException("ChatMessage.MessageId should not be null or empty");
+            // TODO: throw new ArgumentException("ChatMessage.MessageId should not be null or empty");
         }
 
         if (!list.Exists(m => m.MessageId == item.MessageId))

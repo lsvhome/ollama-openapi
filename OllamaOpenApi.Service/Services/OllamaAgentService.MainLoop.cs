@@ -304,6 +304,7 @@ namespace OllamaOpenApi.Service.Services
 
                 _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
                 stoppingToken.ThrowIfCancellationRequested();
+                _logger.LogDebug("cancellationToken.ThrowIfCancellationRequested() didn't cancel process.");
             };
 
             chat.OnChatResponse += (sender, msgArgs) =>
@@ -320,6 +321,7 @@ namespace OllamaOpenApi.Service.Services
 
                     _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
                     stoppingToken.ThrowIfCancellationRequested();
+                    _logger.LogDebug("cancellationToken.ThrowIfCancellationRequested() didn't cancel process.");
                 }
                 catch (Exception ex)
                 {
