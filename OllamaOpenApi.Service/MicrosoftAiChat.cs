@@ -158,27 +158,25 @@ public class MicrosoftAiChat
 
                 var pendingApprovals = FindUnansweredApprovals(ChatMessages);
 
-                if (!pendingApprovals.Any())
+
+                if (response.FinishReason == ChatFinishReason.Stop)
                 {
-                    _logger.LogDebug("pendingApprovals didn't found - it is final response");
+                    _logger.LogDebug("it is final response id {chatresponseid}", response.ResponseId);
                     return response;
                 }
-                else
+                else if (pendingApprovals.Any())
                 {
                     if (!cancellationToken.IsCancellationRequested)
                     {
                         _logger.LogDebug("pendingApprovals available in assistant response - call OnToolApprovalRequest");
                         OnToolApprovalRequest?.Invoke(this, new ToolApprovalRequestContentEventArgs { State = state, ToolApprovalRequestContents = pendingApprovals });
                         _logger.LogDebug("OnToolApprovalRequest called - continue.");
-                        continue;
-                    }
-                    else
-                    {
-                        _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
-                        cancellationToken.ThrowIfCancellationRequested();
-                        _logger.LogDebug("cancellationToken.ThrowIfCancellationRequested() didn't cancel process.");
                     }
                 }
+
+                _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
+                cancellationToken.ThrowIfCancellationRequested();
+                _logger.LogDebug("cancellationToken.ThrowIfCancellationRequested() didn't cancel process.");
             }
             catch (OperationCanceledException e)
             {
