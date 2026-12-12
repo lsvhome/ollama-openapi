@@ -36,19 +36,19 @@ public class MicrosoftAiChat
         _session = session ?? throw new ArgumentNullException(nameof(session));
         _serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
 
-        foreach (var completedPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.Completed))
+        foreach (var completedPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.Completed && p.ChatResponses.Any(r=>r.FinishReason == ChatFinishReason.Stop)))
         {
-            var userInitialMessage = completedPrompt.ChatMessages.FirstOrDefault(p => p.Role == ChatRole.User && !string.IsNullOrWhiteSpace(p.Text));
-            /*
-            var assistantResponseMessage = completedPrompt.ChatResponses.LastOrDefault().Messages.LastOrDefault(p => p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
-            */
-            var assistantResponseMessage = completedPrompt.ChatMessages.FirstOrDefault(p => p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
-            if (userInitialMessage != null && assistantResponseMessage != null)
-            {
-                ChatMessages.Add(userInitialMessage);
-                ChatMessages.Add(assistantResponseMessage);
-                _logger.LogDebug("Userprompt id {promptId} has been reduced: usermessageId:{usermessageId}, assistantrsponsemessageid:{assistantrsponsemessageid}", completedPrompt.Id, userInitialMessage.MessageId, assistantResponseMessage.MessageId);
-            }
+            var userInitialMessage = completedPrompt.GetUserInitialChatMessage();
+            ChatMessages.Add(userInitialMessage);
+
+            var assistantResponseMessage = completedPrompt
+                .ChatResponses
+                .Single(r => r.FinishReason == ChatFinishReason.Stop)?
+                .Messages
+                .Single(m=>m.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(m.Text));
+
+            ChatMessages.Add(assistantResponseMessage!);
+            _logger.LogDebug("Userprompt id {promptId} has been reduced: usermessageId:{usermessageId}, assistantrsponsemessageid:{assistantrsponsemessageid}", completedPrompt.Id, userInitialMessage.MessageId, assistantResponseMessage.MessageId);
         }
 
         var inprogressUserPrompts = session.UserPrompts.Where(p => p.Status == UserPromptStatus.InProgress);
@@ -57,7 +57,7 @@ public class MicrosoftAiChat
             foreach (var inprogressPrompt in inprogressUserPrompts)
             {
                 _logger.LogDebug("For inprogress userprompt id {inprogressId} chat messages added: [{messageids}] ", inprogressPrompt.Id, string.Join(",", inprogressPrompt.ChatMessages.Select(p => p.MessageId)));
-                ChatMessages.AddRange(inprogressPrompt.ChatMessages);
+                ChatMessages.AddRange(inprogressPrompt.ChatResponses.SelectMany(r=> r.Messages));
             }
         }
         else
@@ -84,39 +84,39 @@ public class MicrosoftAiChat
     public ThinkValue? Think { get; set; }
     public bool AllowRecursiveToolCalls { get; set; } = true;
 
-    public Task<ChatResponse> SendAsync(string message, object? state = null,
+    public Task<ChatResponse> SendAsync(string message, UserPrompt? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, state: state, cancellationToken: cancellationToken);
 
     public Task<ChatResponse> SendAsync(string message, IEnumerable<IEnumerable<byte>>? imagesAsBytes,
-        object? state = null, CancellationToken cancellationToken = default)
+        UserPrompt? state = null, CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, imagesAsBytes: imagesAsBytes, state: state,
             cancellationToken: cancellationToken);
 
-    public Task<ChatResponse> SendAsync(string message, IEnumerable<string>? imagesAsBase64, object? state = null,
+    public Task<ChatResponse> SendAsync(string message, IEnumerable<string>? imagesAsBase64, UserPrompt? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, imagesAsBase64: imagesAsBase64, state: state,
             cancellationToken: cancellationToken);
 
     public Task<ChatResponse> SendAsync(string message, IEnumerable<object>? tools,
-        IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
+        IEnumerable<string>? imagesAsBase64 = null, object? format = null, UserPrompt? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(ChatRole.User, message, tools: tools, imagesAsBase64: imagesAsBase64, format: format,
             state: state, cancellationToken: cancellationToken);
 
-    public Task<ChatResponse> SendAsAsync(ChatRole role, string message, object? state = null,
+    public Task<ChatResponse> SendAsAsync(ChatRole role, string message, UserPrompt? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(role, message, tools: null, imagesAsBase64: null, state: state,
             cancellationToken: cancellationToken);
 
     public Task<ChatResponse> SendAsAsync(ChatRole role, string message,
-        IEnumerable<IEnumerable<byte>>? imagesAsBytes, object? state = null,
+        IEnumerable<IEnumerable<byte>>? imagesAsBytes, UserPrompt? state = null,
         CancellationToken cancellationToken = default)
         => SendAsAsync(role, message, imagesAsBase64: imagesAsBytes?.Select(b => Convert.ToBase64String(b.ToArray())),
             state: state, cancellationToken: cancellationToken);
 
     public Task<ChatResponse> SendAsAsync(ChatRole role, string message, IEnumerable<string>? imagesAsBase64,
-        object? state = null, CancellationToken cancellationToken = default)
+        UserPrompt? state = null, CancellationToken cancellationToken = default)
         => SendAsAsync(role, message, tools: null, imagesAsBase64: imagesAsBase64, state: state,
             cancellationToken: cancellationToken);
 
@@ -126,9 +126,15 @@ public class MicrosoftAiChat
     };
 
     public async Task<ChatResponse> SendAsAsync(ChatRole role, string message, IEnumerable<object>? tools,
-        IEnumerable<string>? imagesAsBase64 = null, object? format = null, object? state = null,
+        IEnumerable<string>? imagesAsBase64 = null, object? format = null, UserPrompt state = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
+#if DEBUG
+        if (message != state.UserPromptText && System.Diagnostics.Debugger.IsAttached)
+        {
+            System.Diagnostics.Debugger.Break();
+        }
+#endif
         var options = new ChatOptions
         {
             Instructions = _session.SystemPrompt,
@@ -136,9 +142,9 @@ public class MicrosoftAiChat
             Tools = tools?.Select(t => (AITool)t).ToArray()
         };
 
-        if (!ChatMessages.Exists(m => m.Role == Microsoft.Extensions.AI.ChatRole.User && m.Text == message))
+        if (!ChatMessages.Exists(m => m.Role == Microsoft.Extensions.AI.ChatRole.User && m.MessageId == state.Id.ToString()))
         {
-            var userInitialMessage = new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, message) { CreatedAt = DateTime.Now, MessageId = Guid.NewGuid().ToString() };
+            var userInitialMessage = state.GetUserInitialChatMessage();
             if (this.ChatMessages.AddUnique(userInitialMessage))
             {
                 OnChatMessage?.Invoke(this,

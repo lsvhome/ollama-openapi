@@ -21,5 +21,12 @@ namespace OllamaOpenApi.Dto
         public DateTime? CompletedTimestamp { get; set; }
         public UserPromptStatus Status { get; set; } = UserPromptStatus.Draft;
         public List<ChatResponse> ChatResponses { get; set; } = new List<ChatResponse>();
+
+        private ChatMessage _userInitialChatMessage;
+        public ChatMessage GetUserInitialChatMessage()
+        {
+            _userInitialChatMessage = new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, UserPromptText) { CreatedAt = DateTime.Now, MessageId = Id.ToString() };
+            return _userInitialChatMessage;
+        }
     }
 }

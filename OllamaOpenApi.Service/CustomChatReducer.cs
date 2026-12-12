@@ -18,17 +18,10 @@ public class CustomChatReducer : IChatReducer
 #pragma warning disable MEAI001
 
     private readonly ILogger<CustomChatReducer> _logger;
-    private readonly Session _session;
-    private readonly SummarizingChatReducer _summarizingChatReducer;
 
-    public CustomChatReducer(
-        ILogger<CustomChatReducer> logger,
-        Session session,
-        SummarizingChatReducer summarizingChatReducer)
+    public CustomChatReducer(ILogger<CustomChatReducer> logger)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _session = session ?? throw new ArgumentNullException(nameof(session));
-        _summarizingChatReducer = summarizingChatReducer ?? throw new ArgumentNullException(nameof(summarizingChatReducer));
     }
 
 #pragma warning restore MEAI001
@@ -37,52 +30,39 @@ public class CustomChatReducer : IChatReducer
         CancellationToken cancellationToken)
     {
         _logger.LogDebug("ReduceAsync begin");
+        int targetCount = 30;
+
         try
         {
+            var debug = messages.Where(m =>
+                (m.Role == ChatRole.User)
+            ).ToList();
 
-            foreach (var completedPrompt in _session.UserPrompts.Where(p =>
-                         p.Status == UserPromptStatus.Completed && !p.ChatMessages.Any(m => m.IsSummaryMessage())))
+            var debug1 = messages.Where(m =>
+                (m.Role == ChatRole.System)
+            ).ToList();
+
+            var ret = messages.Where(m =>
+                (m.Role == ChatRole.System && !string.IsNullOrWhiteSpace(m.Text))
+                || (m.Role == ChatRole.User && !string.IsNullOrWhiteSpace(m.Text))
+                || (m.Role == ChatRole.Assistant && (m.IsSummaryMessage() || m.IsReasoningMessage() || !string.IsNullOrWhiteSpace(m.Text)))
+            ).ToList();
+            
+            var canTake = targetCount - ret.Count;
+            var skipCount = messages.Count() - canTake;
+            
+            ret.AddRangeUnique(messages.Except(ret).Skip(skipCount));
+
+            foreach (var m in ret)
             {
-                _logger.LogDebug("ReduceAsync completedPrompt {completedPromptId}", completedPrompt.Id);
-                var userInitialMessage = completedPrompt.ChatMessages.FirstOrDefault(p =>
-                    p.Role == ChatRole.User && !string.IsNullOrWhiteSpace(p.Text));
-                var assistantResponseMessage = completedPrompt.ChatMessages.FirstOrDefault(p =>
-                    p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
-
-                if (userInitialMessage != null && !string.IsNullOrWhiteSpace(assistantResponseMessage?.Text) && completedPrompt.ChatMessages.Count > 2)
-                {
-                    completedPrompt.ChatMessages.Clear();
-                    completedPrompt.ChatMessages.Insert(0, userInitialMessage);
-                    completedPrompt.ChatMessages.Insert(1, assistantResponseMessage);
-                    completedPrompt.ChatMessages = completedPrompt.ChatMessages.DistinctBy(m => m.MessageId).ToList();
-                    _logger.LogDebug(
-                        "Userprompt id {promptId} has been reduced: usermessageId:{usermessageId}, assistantrsponsemessageid:{assistantrsponsemessageid}",
-                        completedPrompt.Id, userInitialMessage.MessageId, assistantResponseMessage.MessageId);
-                }
-                else
-                {
-                    _logger.LogDebug("Userprompt id {promptId} has been skept. messages count is {msgcount}", completedPrompt.Id, completedPrompt.ChatMessages.Count);
-                }
-            }
-
-            foreach (var inprogressPrompt in _session.UserPrompts.Where(p => p.Status == UserPromptStatus.InProgress))
-            {
-                _logger.LogDebug("ReduceAsync inprogressPrompt {inprogressPrompt}", inprogressPrompt.Id);
-                var reducedList =
-                    (await _summarizingChatReducer.ReduceAsync(inprogressPrompt.ChatMessages, cancellationToken))
-                    .DistinctBy(m => m.MessageId).ToList();
-                _logger.LogDebug(
-                    "For inprogress userprompt id {inprogressId} chat messages left ({before}/{after}): [{messageids}] ",
-                    inprogressPrompt.Id, inprogressPrompt.ChatMessages.Count, reducedList.Count,
-                    string.Join(",", reducedList.Select(p => p.MessageId)));
-                inprogressPrompt.ChatMessages = reducedList;
-            }
-
-            var ret = _session.UserPrompts.SelectMany(p => p.ChatMessages).ToList();
-            foreach (var chatMessage in ret.Where(m => string.IsNullOrWhiteSpace(m.MessageId)))
-            {
-                _logger.LogDebug("chatMessage without id found: [ {@msg} ]", chatMessage);
-                chatMessage.MessageId = Guid.NewGuid().ToString();
+                // cleanup
+                m.Contents = m.Contents.Where(c => 
+                    (c is TextReasoningContent trc && !string.IsNullOrWhiteSpace(trc.Text))
+                    ||
+                    (c is TextContent txt && !string.IsNullOrWhiteSpace(txt.Text))
+                    ).ToList();
+                
+                m.MessageId ??= Guid.NewGuid().ToString();
             }
 
             ret = ret.DistinctBy(m => m.MessageId).ToList();

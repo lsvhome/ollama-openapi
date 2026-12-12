@@ -35,6 +35,11 @@ public static class ChatMessageListExtensions
         return message.AdditionalProperties?.TryGetValue<string>(summaryKey, out var summaryValue) == true;
     }
 
+    public static bool IsReasoningMessage(this ChatMessage message)
+    {
+        return message.Contents.OfType<TextReasoningContent>().Any();
+    }
+
     public static string SummaryMessage(this ChatMessage message)
     {
         if (message.IsSummaryMessage())
