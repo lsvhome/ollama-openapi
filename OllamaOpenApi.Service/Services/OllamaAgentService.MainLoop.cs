@@ -565,7 +565,7 @@ namespace OllamaOpenApi.Service.Services
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error fetching tools from MCP server {McpServerName}", server?.Name);
+                    _logger.LogWarning("Error fetching tools from MCP server {McpServerName}", server?.Name);
                 }
             }
 
