@@ -158,7 +158,7 @@ namespace OllamaOpenApi.Service.Services
 
             var loggerFactory = _serviceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>();
 
-            var customHttpClient = new HttpClient(new OllamaReasoningFixHandler(_logger)) { Timeout = TimeSpan.FromHours(24) };
+            var customHttpClient = new HttpClient(new OllamaReasoningFixHandler(loggerFactory.CreateLogger<OllamaReasoningFixHandler>())) { Timeout = TimeSpan.FromHours(24) };
 
             var options = new OpenAIClientOptions
             {
