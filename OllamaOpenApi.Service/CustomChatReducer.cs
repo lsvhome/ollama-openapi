@@ -52,7 +52,7 @@ public class CustomChatReducer : IChatReducer
             }
             else
             {
-                _logger.LogDebug("Userprompt id {promptId} has been skept");
+                _logger.LogDebug("Userprompt id {promptId} has been skept", completedPrompt.Id);
             }
         }
 
