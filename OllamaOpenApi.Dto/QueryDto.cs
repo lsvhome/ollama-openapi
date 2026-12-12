@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using Microsoft.Extensions.AI;
 using OllamaSharp.Models.Chat;
 
 namespace OllamaOpenApi.Dto
@@ -31,6 +32,7 @@ namespace OllamaOpenApi.Dto
         public string UserPromptText { get; set; } = string.Empty;
         public string Response { get; set; } = string.Empty;
         public List<MessageDto> Messages { get; set; } = new();
+        public List<ChatResponse> ChatResponses { get; set; } = new();
         public List<UserPromptAttachmentDto> Attachments { get; set; } = new();
         public DateTime CreatedTimestamp { get; set; }
         public DateTime? SentTimestamp { get; set; }
@@ -43,6 +45,7 @@ namespace OllamaOpenApi.Dto
             UserPromptText = query.UserPromptText,
             Response = query.Response,
             Messages = query.Messages.Select(MessageDto.FromMessage).ToList(),
+            ChatResponses = query.ChatResponses,
             Attachments = query.Attachments.Select(UserPromptAttachmentDto.FromAttachment).ToList(),
             CreatedTimestamp = query.CreatedTimestamp,
             SentTimestamp = query.SentTimestamp,

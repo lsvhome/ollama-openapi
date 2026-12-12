@@ -20,5 +20,6 @@ namespace OllamaOpenApi.Dto
         public DateTime? SentTimestamp { get; set; }
         public DateTime? CompletedTimestamp { get; set; }
         public UserPromptStatus Status { get; set; } = UserPromptStatus.Draft;
+        public List<ChatResponse> ChatResponses { get; set; } = new List<ChatResponse>();
     }
 }

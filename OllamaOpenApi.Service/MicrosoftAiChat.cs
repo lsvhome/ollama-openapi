@@ -39,7 +39,10 @@ public class MicrosoftAiChat
         foreach (var completedPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.Completed))
         {
             var userInitialMessage = completedPrompt.ChatMessages.FirstOrDefault(p => p.Role == ChatRole.User && !string.IsNullOrWhiteSpace(p.Text));
+            /*
             var assistantResponseMessage = completedPrompt.ChatMessages.FirstOrDefault(p => p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
+            */
+            var assistantResponseMessage = completedPrompt.ChatResponses.LastOrDefault().Messages.LastOrDefault(p => p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
             if (userInitialMessage != null && assistantResponseMessage != null)
             {
                 ChatMessages.Add(userInitialMessage);
