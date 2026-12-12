@@ -188,9 +188,9 @@ namespace OllamaOpenApi.Service.Services
             IChatClient chatClient = baseClient
                 .AsBuilder()
                 .UseChatReducer(new CustomChatReducer(loggerFactory.CreateLogger<CustomChatReducer>(), session, new SummarizingChatReducer(baseClient, 15, 30)))
-                .UseLogging(loggerFactory) // Logs incoming requests and final responses
+                //.UseLogging(loggerFactory) // Logs incoming requests and final responses
                 .UseFunctionInvocation() // Automatically executes requested tools and feeds results back
-                .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
+                //.UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
                 /*
                 // .UseChatReducer(new SummarizingChatReducer(baseClient, 30, 50))
                 // .UseChatReducer(new MessageCountingChatReducer(targetCount: 20))

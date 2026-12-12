@@ -92,7 +92,7 @@ namespace OllamaOpenApi.Service
 
             app.UseAuthorization();
             app.UseMiddleware<OllamaOpenApi.Service.Middleware.ExceptionHandlingMiddleware>();
-            app.UseMiddleware<HttpLoggingMiddleware>();
+            // app.UseMiddleware<HttpLoggingMiddleware>();
             app.MapControllers();
         }
     }
