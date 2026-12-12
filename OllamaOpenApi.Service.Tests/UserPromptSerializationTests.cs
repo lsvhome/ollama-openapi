@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using Microsoft.Extensions.AI;
 using Xunit;
 using OllamaOpenApi.Dto;
 using OllamaSharp.Models.Chat;
+using ChatRole = Microsoft.Extensions.AI.ChatRole;
 
 namespace OllamaOpenApi.Service.Tests
 {
@@ -22,6 +24,22 @@ namespace OllamaOpenApi.Service.Tests
                 SentTimestamp = DateTime.UtcNow.AddMinutes(1),
                 CompletedTimestamp = DateTime.UtcNow.AddMinutes(2),
                 Status = UserPromptStatus.Completed,
+                ChatResponses = new List<ChatResponse>
+                {
+                    new ChatResponse(new ChatMessage
+                    {
+                        MessageId = Guid.NewGuid().ToString(),
+                        Role = ChatRole.Assistant,
+                        CreatedAt = DateTime.Now,
+                        Contents = new List<AIContent>
+                        {
+                            new TextContent("test001")
+                        }
+                    })
+                    {
+                        ResponseId = Guid.NewGuid().ToString(),
+                    }
+                },
                 Messages = new List<Message>
                 {
                     new Message(ChatRole.User, "What is the capital of France?"),
@@ -44,6 +62,16 @@ namespace OllamaOpenApi.Service.Tests
             Assert.Equal(originalPrompt.CreatedTimestamp, deserializedPrompt.CreatedTimestamp);
             Assert.Equal(originalPrompt.SentTimestamp, deserializedPrompt.SentTimestamp);
             Assert.Equal(originalPrompt.CompletedTimestamp, deserializedPrompt.CompletedTimestamp);
+
+            Assert.Equal(originalPrompt.ChatResponses.Count, deserializedPrompt.ChatResponses.Count);
+            for (int i = 0; i < originalPrompt.ChatResponses.Count; i++)
+            {
+                Assert.Equal(originalPrompt.ChatResponses[i].Messages.Count, deserializedPrompt.ChatResponses[i].Messages.Count);
+                for (int j = 0; j < originalPrompt.ChatResponses[i].Messages.Count; j++)
+                {
+                    Assert.Equal(originalPrompt.ChatResponses[i].Messages[j].Text, deserializedPrompt.ChatResponses[i].Messages[j].Text);
+                }
+            }
 
             Assert.Equal(originalPrompt.Messages.Count, deserializedPrompt.Messages.Count);
             for (int i = 0; i < originalPrompt.Messages.Count; i++)
