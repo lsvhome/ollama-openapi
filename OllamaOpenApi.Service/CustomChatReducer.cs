@@ -38,6 +38,7 @@ public class CustomChatReducer : IChatReducer
         _logger.LogDebug("ReduceAsync begin");
         foreach (var completedPrompt in _session.UserPrompts.Where(p => p.Status == UserPromptStatus.Completed && !p.ChatMessages.Any(m => m.IsSummaryMessage())))
         {
+            _logger.LogDebug("ReduceAsync completedPrompt {completedPromptId}", completedPrompt.Id);
             var userInitialMessage = completedPrompt.ChatMessages.FirstOrDefault(p => p.Role == ChatRole.User && !string.IsNullOrWhiteSpace(p.Text));
             var assistantResponseMessage = completedPrompt.ChatMessages.FirstOrDefault(p => p.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(p.Text));
             completedPrompt.ChatMessages = (await _summarizingChatReducer.ReduceAsync(completedPrompt.ChatMessages, cancellationToken)).ToList();
@@ -57,6 +58,7 @@ public class CustomChatReducer : IChatReducer
 
         foreach (var inprogressPrompt in _session.UserPrompts.Where(p => p.Status == UserPromptStatus.InProgress))
         {
+            _logger.LogDebug("ReduceAsync inprogressPrompt {inprogressPrompt}", inprogressPrompt.Id);
             var reducedList = (await _summarizingChatReducer.ReduceAsync(inprogressPrompt.ChatMessages, cancellationToken)).ToList();
             _logger.LogDebug("For inprogress userprompt id {inprogressId} chat messages left ({was}/{became}): [{messageids}] ", inprogressPrompt.Id, inprogressPrompt.ChatMessages.Count, reducedList.Count, string.Join(",", reducedList.Select(p => p.MessageId)));
             inprogressPrompt.ChatMessages = reducedList;
@@ -67,6 +69,9 @@ public class CustomChatReducer : IChatReducer
         {
             chatMessage.MessageId = Guid.NewGuid().ToString();
         }
+
+        _logger.LogDebug("ReduceAsync returns {count} messages : [{ids}]", ret.Count, string.Join(",", ret.Select(p => p.MessageId)));
+
         _logger.LogDebug("ReduceAsync end");
         return ret;
     }
