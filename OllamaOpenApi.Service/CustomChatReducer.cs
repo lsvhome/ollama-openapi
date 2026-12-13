@@ -47,21 +47,21 @@ public class CustomChatReducer : IChatReducer
                 || (m.Role == ChatRole.User && !string.IsNullOrWhiteSpace(m.Text))
                 || (m.Role == ChatRole.Assistant && (m.IsSummaryMessage() || m.IsReasoningMessage() || !string.IsNullOrWhiteSpace(m.Text)))
             ).ToList();
-            
+
             var canTake = targetCount - ret.Count;
             var skipCount = messages.Count() - canTake;
-            
+
             ret.AddRangeUnique(messages.Except(ret).Skip(skipCount));
 
             foreach (var m in ret)
             {
                 // cleanup
-                m.Contents = m.Contents.Where(c => 
+                m.Contents = m.Contents.Where(c =>
                     (c is TextReasoningContent trc && !string.IsNullOrWhiteSpace(trc.Text))
                     ||
                     (c is TextContent txt && !string.IsNullOrWhiteSpace(txt.Text))
                     ).ToList();
-                
+
                 m.MessageId ??= Guid.NewGuid().ToString();
             }
 

@@ -36,7 +36,7 @@ public class MicrosoftAiChat
         _session = session ?? throw new ArgumentNullException(nameof(session));
         _serializerOptions = serializerOptions ?? JsonSerializerOptions.Default;
 
-        foreach (var completedPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.Completed && p.ChatResponses.Any(r=>r.FinishReason == ChatFinishReason.Stop)))
+        foreach (var completedPrompt in session.UserPrompts.Where(p => p.Status == UserPromptStatus.Completed && p.ChatResponses.Any(r => r.FinishReason == ChatFinishReason.Stop)))
         {
             var userInitialMessage = completedPrompt.GetUserInitialChatMessage();
             ChatMessages.Add(userInitialMessage);
@@ -45,7 +45,7 @@ public class MicrosoftAiChat
                 .ChatResponses
                 .Single(r => r.FinishReason == ChatFinishReason.Stop)?
                 .Messages
-                .Single(m=>m.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(m.Text));
+                .Single(m => m.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(m.Text));
 
             ChatMessages.Add(assistantResponseMessage!);
             _logger.LogDebug("Userprompt id {promptId} has been reduced: usermessageId:{usermessageId}, assistantrsponsemessageid:{assistantrsponsemessageid}", completedPrompt.Id, userInitialMessage.MessageId, assistantResponseMessage.MessageId);
@@ -57,7 +57,7 @@ public class MicrosoftAiChat
             foreach (var inprogressPrompt in inprogressUserPrompts)
             {
                 _logger.LogDebug("For inprogress userprompt id {inprogressId} chat messages added: [{messageids}] ", inprogressPrompt.Id, string.Join(",", inprogressPrompt.ChatMessages.Select(p => p.MessageId)));
-                ChatMessages.AddRange(inprogressPrompt.ChatResponses.SelectMany(r=> r.Messages));
+                ChatMessages.AddRange(inprogressPrompt.ChatResponses.SelectMany(r => r.Messages));
             }
         }
         else
