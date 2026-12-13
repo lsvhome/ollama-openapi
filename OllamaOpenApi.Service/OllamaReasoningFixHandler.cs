@@ -21,7 +21,7 @@ public sealed class OllamaReasoningFixHandler : DelegatingHandler
         if (request.Content is not null)
         {
             var log = await request.Content.ReadAsStringAsync();
-            _logger.LogDebug(log);
+            _logger.LogTrace("request: {request}", log);
         }
 #endif
         var response = await base.SendAsync(request, cancellationToken);
@@ -32,9 +32,8 @@ public sealed class OllamaReasoningFixHandler : DelegatingHandler
             response.Content = new ReasoningRewriteHttpContent(originalContent);
 #if DEBUG            
             var log = await originalContent.ReadAsStringAsync();
-            _logger.LogDebug(log);
             log = await response.Content.ReadAsStringAsync();
-            _logger.LogDebug(log);
+            _logger.LogTrace("response: {response}", log);
 #endif
         }
 
