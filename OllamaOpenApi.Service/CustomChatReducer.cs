@@ -30,7 +30,7 @@ public class CustomChatReducer : IChatReducer
         CancellationToken cancellationToken)
     {
         _logger.LogDebug("ReduceAsync begin");
-        int targetCount = 30;
+        int targetCount = 50;
 
         try
         {
@@ -51,9 +51,9 @@ public class CustomChatReducer : IChatReducer
             var canTake = targetCount - ret.Count;
             var skipCount = messages.Count() - canTake;
 
-            ret.AddRangeUnique(messages.Except(ret).Skip(skipCount));
+            var messagesToAdd = messages.Except(ret).Skip(skipCount).ToList();
 
-            foreach (var m in ret)
+            foreach (var m in messagesToAdd.SkipLast(10))
             {
                 // cleanup
                 m.Contents = m.Contents.Where(c =>
@@ -65,9 +65,13 @@ public class CustomChatReducer : IChatReducer
                 m.MessageId ??= Guid.NewGuid().ToString();
             }
 
+            ret.AddRangeUnique(messagesToAdd.Where(m=> m.Contents.Any()));
+
             ret = ret.DistinctBy(m => m.MessageId).ToList();
 
-            _logger.LogDebug("ReduceAsync returns {count} messages : [{ids}]", ret.Count,
+            _logger.LogDebug("ReduceAsync returns {count}/{inputcount} messages : [{ids}]",
+                ret.Count,
+                messages.Count(),
                 string.Join(",", ret.Select(p => p.MessageId)));
 
             _logger.LogDebug("ReduceAsync end");
