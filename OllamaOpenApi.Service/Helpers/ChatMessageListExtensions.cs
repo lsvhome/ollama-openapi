@@ -12,6 +12,12 @@ public static class ChatMessageListExtensions
             // TODO: throw new ArgumentException("ChatMessage.MessageId should not be null or empty");
         }
 
+        if (!item.CreatedAt.HasValue)
+        {
+            item.CreatedAt = DateTimeOffset.Now;
+            // TODO: throw new ArgumentException("ChatMessage.CreatedAt should not be null or empty");
+        }
+
         if (!list.Exists(m => m.MessageId == item.MessageId))
         {
             list.Add(item);
@@ -35,6 +41,12 @@ public static class ChatMessageListExtensions
         {
             item.MessageId = Guid.NewGuid().ToString();
             // TODO: throw new ArgumentException("ChatMessage.MessageId should not be null or empty");
+        }
+
+        if (!item.CreatedAt.HasValue)
+        {
+            item.CreatedAt = DateTimeOffset.Now;
+            // TODO: throw new ArgumentException("ChatMessage.CreatedAt should not be null or empty");
         }
 
         if (!list.Exists(m => m.MessageId == item.MessageId))
