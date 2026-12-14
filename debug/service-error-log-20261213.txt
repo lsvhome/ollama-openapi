@@ -1,0 +1,17 @@
+[23:21:16 ERR] [OllamaOpenApi.Service.Services.MicrosoftAiChat] pass through Exception
+System.InvalidOperationException: ToolApprovalRequestContent found with FunctionCall.CallId(s) 'call_vjnh5bc5' that have no matching ToolApprovalResponseContent.
+   at Microsoft.Shared.Diagnostics.Throw.InvalidOperationException(String message)
+   at Microsoft.Extensions.AI.FunctionInvokingChatClient.ExtractAndRemoveApprovalRequestsAndResponses(List`1 messages)
+   at Microsoft.Extensions.AI.FunctionInvokingChatClient.ProcessFunctionApprovalResponses(List`1 originalMessages, Boolean hasConversationId, String toolMessageId, String functionCallContentFallbackMessageId)
+   at Microsoft.Extensions.AI.FunctionInvokingChatClient.GetResponseAsync(IEnumerable`1 messages, ChatOptions options, CancellationToken cancellationToken)
+   at Microsoft.Extensions.AI.ReducingChatClient.GetResponseAsync(IEnumerable`1 messages, ChatOptions options, CancellationToken cancellationToken)
+   at OllamaOpenApi.Service.Services.MicrosoftAiChat.SendAsAsync(ChatRole role, String message, IEnumerable`1 tools, IEnumerable`1 imagesAsBase64, Object format, UserPrompt state, CancellationToken cancellationToken) in /ollama-openapi/OllamaOpenApi.Service/MicrosoftAiChat.cs:line 160
+[23:21:16 ERR] [OllamaOpenApi.Service.Services.OllamaAgentService] Error processing query "de04d1eb-dba9-4f74-883a-28d16a7e0b9b" for session "ffc7cde0-711f-4da6-944c-9a3ec69054f9"
+System.InvalidOperationException: ToolApprovalRequestContent found with FunctionCall.CallId(s) 'call_vjnh5bc5' that have no matching ToolApprovalResponseContent.
+   at Microsoft.Shared.Diagnostics.Throw.InvalidOperationException(String message)
+   at Microsoft.Extensions.AI.FunctionInvokingChatClient.ExtractAndRemoveApprovalRequestsAndResponses(List`1 messages)
+   at Microsoft.Extensions.AI.FunctionInvokingChatClient.ProcessFunctionApprovalResponses(List`1 originalMessages, Boolean hasConversationId, String toolMessageId, String functionCallContentFallbackMessageId)
+   at Microsoft.Extensions.AI.FunctionInvokingChatClient.GetResponseAsync(IEnumerable`1 messages, ChatOptions options, CancellationToken cancellationToken)
+   at Microsoft.Extensions.AI.ReducingChatClient.GetResponseAsync(IEnumerable`1 messages, ChatOptions options, CancellationToken cancellationToken)
+   at OllamaOpenApi.Service.Services.MicrosoftAiChat.SendAsAsync(ChatRole role, String message, IEnumerable`1 tools, IEnumerable`1 imagesAsBase64, Object format, UserPrompt state, CancellationToken cancellationToken) in /ollama-openapi/OllamaOpenApi.Service/MicrosoftAiChat.cs:line 160
+   at OllamaOpenApi.Service.Services.OllamaAgentService.ProcessSessionAsync(Session session, CancellationToken stoppingToken) in /ollama-openapi/OllamaOpenApi.Service/Services/OllamaAgentService.MainLoop.cs:line 458
