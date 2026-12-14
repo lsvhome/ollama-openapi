@@ -34,40 +34,37 @@ public class CustomChatReducer : IChatReducer
 
         try
         {
-            var debug = messages.Where(m =>
-                (m.Role == ChatRole.User)
-            ).ToList();
+            var executedToolCallsQuery =
+                from m1 in messages
+                from c1 in m1.Contents.OfType<ToolApprovalRequestContent>()
+                from m2 in messages
+                from c2 in m2.Contents.OfType<ToolApprovalResponseContent>()
+                from m3 in messages
+                from c3 in m3.Contents.OfType<FunctionResultContent>()
+                where c1.RequestId == c2.RequestId && c1.ToolCall.CallId == c3.CallId
+                select new { req = m1, resp = m2, toolCall = m3 };
 
-            var debug1 = messages.Where(m =>
-                (m.Role == ChatRole.System)
-            ).ToList();
+            var executedToolCalls = executedToolCallsQuery.ToList();
 
-            var ret = messages.Where(m =>
+            // this request-response can be deleted, bacause toll is already called and result is already returned, so we can remove the request and response messages from the chat history
+            var forExclude = executedToolCalls.Select(m => m.req).Union(executedToolCalls.Select(m => m.resp));
+
+            var cleanedMessages = messages.Except(forExclude);
+
+            _logger.LogDebug("forExclude count {forExcludeCount}", forExclude.Count());
+
+            var ret = new List<ChatMessage>();
+
+            ret.AddRangeUnique(cleanedMessages.Where(m =>
                 (m.Role == ChatRole.System && !string.IsNullOrWhiteSpace(m.Text))
                 || (m.Role == ChatRole.User && !string.IsNullOrWhiteSpace(m.Text))
                 || (m.Role == ChatRole.Assistant && (m.IsSummaryMessage() || m.IsReasoningMessage() || !string.IsNullOrWhiteSpace(m.Text)))
-            ).ToList();
+            ));
+            ret.AddRangeUnique(cleanedMessages.TakeLast(10));
+            ret.AddRangeUnique(cleanedMessages.Where(m => m.Contents.OfType<ToolApprovalRequestContent>().Any()));
+            ret.AddRangeUnique(cleanedMessages.Where(m => m.Contents.OfType<ToolApprovalResponseContent>().Any()));
 
-            var canTake = targetCount - ret.Count;
-            var skipCount = messages.Count() - canTake;
-
-            var messagesToAdd = messages.Except(ret).Skip(skipCount).ToList();
-
-            foreach (var m in messagesToAdd.SkipLast(10))
-            {
-                // cleanup
-                m.Contents = m.Contents.Where(c =>
-                    (c is TextReasoningContent trc && !string.IsNullOrWhiteSpace(trc.Text))
-                    ||
-                    (c is TextContent txt && !string.IsNullOrWhiteSpace(txt.Text))
-                    ).ToList();
-
-                m.MessageId ??= Guid.NewGuid().ToString();
-            }
-
-            ret.AddRangeUnique(messagesToAdd.Where(m=> m.Contents.Any()));
-
-            ret = ret.DistinctBy(m => m.MessageId).ToList();
+            ret = ret.DistinctBy(m => m.MessageId).OrderBy(m => m.CreatedAt).ToList();
 
             _logger.LogDebug("ReduceAsync returns {count}/{inputcount} messages : [{ids}]",
                 ret.Count,

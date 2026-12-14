@@ -29,6 +29,32 @@ public static class ChatMessageListExtensions
         }
     }
 
+    public static bool InsertUnique(this List<ChatMessage> list, int index, ChatMessage item)
+    {
+        if (string.IsNullOrWhiteSpace(item.MessageId))
+        {
+            item.MessageId = Guid.NewGuid().ToString();
+            // TODO: throw new ArgumentException("ChatMessage.MessageId should not be null or empty");
+        }
+
+        if (!list.Exists(m => m.MessageId == item.MessageId))
+        {
+            list.Insert(0, item);
+            return true;
+        }
+
+        return false;
+    }
+
+    public static void InsertRangeUnique(this List<ChatMessage> list, int index, IEnumerable<ChatMessage> items)
+    {
+        foreach (var item in items)
+        {
+            list.InsertUnique(index, item);
+            index++;
+        }
+    }
+
     private const string summaryKey = "__summary__"; // Microsoft.Extensions.AI.SummarizingChatReducer.SummaryKey
     public static bool IsSummaryMessage(this ChatMessage message)
     {
