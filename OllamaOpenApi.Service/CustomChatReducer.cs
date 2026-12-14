@@ -47,7 +47,7 @@ public class CustomChatReducer : IChatReducer
             var executedToolCalls = executedToolCallsQuery.ToList();
 
             // this request-response can be deleted, bacause toll is already called and result is already returned, so we can remove the request and response messages from the chat history
-            var forExclude = executedToolCalls.Select(m => m.req).Union(executedToolCalls.Select(m => m.resp));
+            var forExclude = executedToolCalls.SelectMany(m => new ChatMessage[] { m.req, m.resp });
 
             var cleanedMessages = messages.Except(forExclude);
 
