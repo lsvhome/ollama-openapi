@@ -55,6 +55,7 @@ public class CustomChatReducer : IChatReducer
             return messages;
 
             /*
+             cleanup tool calls content which already was passed to llm and llm has thought after that
 
             // this request-response can be deleted, bacause toll is already called and result is already returned, so we can remove the request and response messages from the chat history
             var forExclude = executedToolCalls.SelectMany(m => new ChatMessage[] { m.req, m.resp });
