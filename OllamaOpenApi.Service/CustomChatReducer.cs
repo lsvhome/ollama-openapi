@@ -38,13 +38,23 @@ public class CustomChatReducer : IChatReducer
                 from m1 in messages
                 from c1 in m1.Contents.OfType<ToolApprovalRequestContent>()
                 from m2 in messages
-                from c2 in m2.Contents.OfType<ToolApprovalResponseContent>()
+                from respContent in m2.Contents.OfType<ToolApprovalResponseContent>()
                 from m3 in messages
                 from c3 in m3.Contents.OfType<FunctionResultContent>()
-                where c1.RequestId == c2.RequestId && c1.ToolCall.CallId == c3.CallId
-                select new { req = m1, resp = m2, toolCall = m3 };
+                where c1.RequestId == respContent.RequestId && c1.ToolCall.CallId == c3.CallId
+                select new { req = m1, reqContent = c1, resp = m2, c2 = respContent, toolCall = m3 };
 
             var executedToolCalls = executedToolCallsQuery.ToList();
+
+            foreach (var each in executedToolCalls)
+            {
+                each.req.Contents.Remove(each.reqContent);
+                each.resp.Contents.Remove(each.c2);
+            }
+
+            return messages;
+
+            /*
 
             // this request-response can be deleted, bacause toll is already called and result is already returned, so we can remove the request and response messages from the chat history
             var forExclude = executedToolCalls.SelectMany(m => new ChatMessage[] { m.req, m.resp });
@@ -73,6 +83,7 @@ public class CustomChatReducer : IChatReducer
 
             _logger.LogDebug("ReduceAsync end");
             return ret;
+            */
         }
         catch (Exception e)
         {
