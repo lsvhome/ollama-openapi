@@ -1,0 +1,4 @@
+[22:46:51 WRN] [Microsoft.AspNetCore.Hosting.Diagnostics] Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://*:11435'.
+[22:48:06 WRN] [Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware] Failed to determine the https port for redirect.
+[22:49:12 WRN] [OllamaOpenApi.Service.Services.OllamaAgentService] Error fetching tools from MCP server ExampleMcpServerame
+[22:49:12 WRN] [OllamaOpenApi.Service.Services.OllamaAgentService] Error fetching tools from MCP server sweethome3d

@@ -1,0 +1,1023 @@
+2026-12-14 22:46:51.626 +00:00 [INF] Application is configuring middleware.
+2026-12-14 22:46:51.820 +00:00 [INF] OllamaAgentService.StartAsync begin
+2026-12-14 22:46:51.821 +00:00 [INF] OllamaAgentService.LoadSessionsFromDiskAsync begin
+2026-12-14 22:46:51.931 +00:00 [INF] Successfully loaded sessions from /sessions123.json
+2026-12-14 22:46:51.932 +00:00 [INF] OllamaAgentService.LoadSessionsFromDiskAsync end
+2026-12-14 22:46:51.932 +00:00 [INF] OllamaAgentService.StartAsync end
+2026-12-14 22:46:51.934 +00:00 [INF] OllamaAgentService.ExecuteAsync begin
+2026-12-14 22:46:51.934 +00:00 [WRN] Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://*:11435'.
+2026-12-14 22:46:51.937 +00:00 [DBG] Execution list is paused.
+2026-12-14 22:47:11.939 +00:00 [DBG] Execution list is paused.
+2026-12-14 22:47:31.941 +00:00 [DBG] Execution list is paused.
+2026-12-14 22:47:51.941 +00:00 [DBG] Execution list is paused.
+2026-12-14 22:48:06.669 +00:00 [WRN] Failed to determine the https port for redirect.
+2026-12-14 22:48:11.941 +00:00 [DBG] Execution list is paused.
+2026-12-14 22:48:31.941 +00:00 [DBG] Execution list is paused.
+2026-12-14 22:48:51.941 +00:00 [DBG] Execution list is paused.
+2026-12-14 22:49:11.944 +00:00 [INF] Starting process for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a"
+2026-12-14 22:49:12.166 +00:00 [INF] Processing session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" with 1 queries.
+2026-12-14 22:49:12.264 +00:00 [DBG] There are no inprogress userprompts.
+2026-12-14 22:49:12.303 +00:00 [DBG] GetAvailableToolsAsync: [ FileWrite, FileWriteBase64, FileDelete, FileRead, FileReadBase64, FileExists, FileMove, GetCurrentDirectory, SetCurrentDirectory, DirectoryExists, EnsureDirectoryExists, DirectoryCreate, DirectoryDelete, DirectoryMove, DirectoryContents, CurrentDirectoryTree, FileReplaceText, FileReplaceRegex, CommandLineToolExecute, MultilineScriptExecute ]
+2026-12-14 22:49:12.506 +00:00 [WRN] Error fetching tools from MCP server ExampleMcpServerame
+2026-12-14 22:49:12.508 +00:00 [WRN] Error fetching tools from MCP server sweethome3d
+2026-12-14 22:49:12.509 +00:00 [DBG] GetAvailableToolsAsync2: [ FileWrite, FileWriteBase64, FileDelete, FileRead, FileReadBase64, FileExists, FileMove, GetCurrentDirectory, SetCurrentDirectory, DirectoryExists, EnsureDirectoryExists, DirectoryCreate, DirectoryDelete, DirectoryMove, DirectoryContents, CurrentDirectoryTree, FileReplaceText, FileReplaceRegex, CommandLineToolExecute, MultilineScriptExecute ]
+2026-12-14 22:49:12.509 +00:00 [INF] Processing query "6b162395-0166-4f05-bf2f-0f62699e44d2" for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a": OllamaOpenApi.WebClient on page sessionedit should show session.userprompts.ChatResponses.Messages contents instead of session.userprompts.messages
+2026-12-14 22:49:12.513 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : [OllamaOpenApi.WebClient on page sessionedit should show session.userprompts.ChatResponses.Messages contents instead of session.userprompts.messages]
+2026-12-14 22:49:12.513 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:49:12.513 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:49:12.514 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 0/0
+2026-12-14 22:49:12.514 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 0
+2026-12-14 22:49:12.514 +00:00 [DBG] FindUnansweredApprovals: ret 0
+2026-12-14 22:49:12.516 +00:00 [DBG] ReduceAsync begin
+2026-12-14 22:49:12.519 +00:00 [DBG] forExclude count 0
+2026-12-14 22:49:12.520 +00:00 [DBG] ReduceAsync returns 1/1 messages : [6b162395-0166-4f05-bf2f-0f62699e44d2]
+2026-12-14 22:49:12.520 +00:00 [DBG] ReduceAsync end
+2026-12-14 22:50:27.124 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 1 : []
+2026-12-14 22:50:27.148 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:50:27.148 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:50:27.148 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 1/0
+2026-12-14 22:50:27.148 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:50:27.148 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:50:27.148 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 22:50:27.149 +00:00 [DBG] Tool approval request handled
+2026-12-14 22:50:27.149 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 22:50:27.149 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:50:27.149 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:50:27.149 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 1/0
+2026-12-14 22:50:27.149 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:50:27.149 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:50:27.149 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 22:50:27.149 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:50:27.149 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:50:27.149 +00:00 [DBG] ReduceAsync begin
+2026-12-14 22:50:27.150 +00:00 [DBG] forExclude count 0
+2026-12-14 22:50:27.151 +00:00 [DBG] ReduceAsync returns 3/3 messages : [6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-243,3e02697a-5e6e-401c-bca8-b74be9b4af21]
+2026-12-14 22:50:27.151 +00:00 [DBG] ReduceAsync end
+2026-12-14 22:52:25.147 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 22:52:25.147 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:52:25.147 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:52:25.147 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 2/1
+2026-12-14 22:52:25.147 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:52:25.147 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:52:25.147 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 22:52:25.147 +00:00 [DBG] Tool approval request handled
+2026-12-14 22:52:25.147 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 22:52:25.147 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:52:25.147 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:52:25.147 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 2/1
+2026-12-14 22:52:25.147 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:52:25.147 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:52:25.147 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 22:52:25.147 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:52:25.147 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:52:25.147 +00:00 [DBG] ReduceAsync begin
+2026-12-14 22:52:25.148 +00:00 [DBG] forExclude count 2
+2026-12-14 22:52:25.148 +00:00 [DBG] ReduceAsync returns 4/6 messages : [2a340c20-b403-439d-a76b-65d3ae7577b4,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-11,376a2cfd-64e2-46d1-b704-264ec8e56e44]
+2026-12-14 22:52:25.148 +00:00 [DBG] ReduceAsync end
+2026-12-14 22:56:46.826 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 22:56:46.826 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:56:46.826 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:56:46.826 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 3/2
+2026-12-14 22:56:46.826 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:56:46.826 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:56:46.826 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 22:56:46.826 +00:00 [DBG] Tool approval request handled
+2026-12-14 22:56:46.826 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 22:56:46.826 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:56:46.826 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:56:46.826 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 3/2
+2026-12-14 22:56:46.826 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:56:46.826 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:56:46.826 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 22:56:46.826 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:56:46.826 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:56:46.827 +00:00 [DBG] ReduceAsync begin
+2026-12-14 22:56:46.827 +00:00 [DBG] forExclude count 4
+2026-12-14 22:56:46.827 +00:00 [DBG] ReduceAsync returns 5/9 messages : [2a340c20-b403-439d-a76b-65d3ae7577b4,de52824e-eac8-4f48-8837-6b14d8715c72,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-151,9c376b88-ec67-47af-874a-8a78c7aa539b]
+2026-12-14 22:56:46.827 +00:00 [DBG] ReduceAsync end
+2026-12-14 22:57:31.173 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 22:57:31.173 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:57:31.173 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:57:31.174 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 4/3
+2026-12-14 22:57:31.174 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:57:31.174 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:57:31.174 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 22:57:31.174 +00:00 [DBG] Tool approval request handled
+2026-12-14 22:57:31.174 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 22:57:31.174 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:57:31.174 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:57:31.174 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 4/3
+2026-12-14 22:57:31.174 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:57:31.174 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:57:31.174 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 22:57:31.174 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:57:31.174 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:57:31.174 +00:00 [DBG] ReduceAsync begin
+2026-12-14 22:57:31.174 +00:00 [DBG] forExclude count 6
+2026-12-14 22:57:31.174 +00:00 [DBG] ReduceAsync returns 6/12 messages : [2a340c20-b403-439d-a76b-65d3ae7577b4,de52824e-eac8-4f48-8837-6b14d8715c72,9558becf-368c-4aae-afad-d615359d2298,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-32,3b891fcf-71d2-4ad4-821d-5ce6c2667e2f]
+2026-12-14 22:57:31.174 +00:00 [DBG] ReduceAsync end
+2026-12-14 22:57:33.619 +00:00 [INF] Successfully saved sessions to /sessions123.json
+2026-12-14 22:57:58.160 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 22:57:58.160 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:57:58.160 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:57:58.160 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 5/4
+2026-12-14 22:57:58.160 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:57:58.160 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:57:58.160 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 22:57:58.160 +00:00 [DBG] Tool approval request handled
+2026-12-14 22:57:58.160 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 22:57:58.160 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:57:58.161 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:57:58.161 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 5/4
+2026-12-14 22:57:58.161 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 22:57:58.161 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 22:57:58.161 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 22:57:58.161 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 22:57:58.161 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 22:57:58.161 +00:00 [DBG] ReduceAsync begin
+2026-12-14 22:57:58.161 +00:00 [DBG] forExclude count 8
+2026-12-14 22:57:58.161 +00:00 [DBG] ReduceAsync returns 7/15 messages : [2a340c20-b403-439d-a76b-65d3ae7577b4,de52824e-eac8-4f48-8837-6b14d8715c72,9558becf-368c-4aae-afad-d615359d2298,415956c4-b8db-48ee-8d00-23848034aeb5,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-691,2b168d2c-d7e1-433b-b967-e6217dcd3e42]
+2026-12-14 22:57:58.161 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:00:02.495 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:00:02.495 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:00:02.496 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:00:02.496 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 6/5
+2026-12-14 23:00:02.496 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:00:02.496 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:00:02.496 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:00:02.496 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:00:02.496 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:00:02.496 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:00:02.496 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:00:02.496 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 6/5
+2026-12-14 23:00:02.496 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:00:02.496 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:00:02.496 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:00:02.496 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:00:02.496 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:00:02.497 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:00:02.497 +00:00 [DBG] forExclude count 10
+2026-12-14 23:00:02.497 +00:00 [DBG] ReduceAsync returns 8/18 messages : [2a340c20-b403-439d-a76b-65d3ae7577b4,de52824e-eac8-4f48-8837-6b14d8715c72,9558becf-368c-4aae-afad-d615359d2298,415956c4-b8db-48ee-8d00-23848034aeb5,6d0cd07d-66e2-4e4c-9a0c-306fd0622872,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-927,727153b6-998b-48bb-931f-37daaf42997b]
+2026-12-14 23:00:02.497 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:00:25.702 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:00:25.702 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:00:25.703 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:00:25.703 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 7/6
+2026-12-14 23:00:25.703 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:00:25.703 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:00:25.703 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:00:25.703 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:00:25.703 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:00:25.703 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:00:25.703 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:00:25.703 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 7/6
+2026-12-14 23:00:25.703 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:00:25.703 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:00:25.703 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:00:25.703 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:00:25.703 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:00:25.703 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:00:25.704 +00:00 [DBG] forExclude count 12
+2026-12-14 23:00:25.704 +00:00 [DBG] ReduceAsync returns 9/21 messages : [2a340c20-b403-439d-a76b-65d3ae7577b4,de52824e-eac8-4f48-8837-6b14d8715c72,9558becf-368c-4aae-afad-d615359d2298,415956c4-b8db-48ee-8d00-23848034aeb5,6d0cd07d-66e2-4e4c-9a0c-306fd0622872,b0b7b494-1018-4e62-91ee-4884e4a5f88b,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-55,4d34eac9-a3f5-4288-b1ae-fbea37af96d5]
+2026-12-14 23:00:25.704 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:02:20.499 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:02:20.499 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:02:20.499 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:02:20.499 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 8/7
+2026-12-14 23:02:20.499 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:02:20.499 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:02:20.499 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:02:20.499 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:02:20.499 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:02:20.499 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:02:20.499 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:02:20.499 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 8/7
+2026-12-14 23:02:20.499 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:02:20.499 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:02:20.499 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:02:20.499 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:02:20.499 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:02:20.499 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:02:20.499 +00:00 [DBG] forExclude count 14
+2026-12-14 23:02:20.499 +00:00 [DBG] ReduceAsync returns 10/24 messages : [2a340c20-b403-439d-a76b-65d3ae7577b4,de52824e-eac8-4f48-8837-6b14d8715c72,9558becf-368c-4aae-afad-d615359d2298,415956c4-b8db-48ee-8d00-23848034aeb5,6d0cd07d-66e2-4e4c-9a0c-306fd0622872,b0b7b494-1018-4e62-91ee-4884e4a5f88b,0f209788-c625-4f90-bd38-cb104215f022,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-430,4c00dfb0-baeb-4684-b792-daa5e56083ec]
+2026-12-14 23:02:20.500 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:02:58.562 +00:00 [INF] Successfully saved sessions to /sessions123.json
+2026-12-14 23:04:21.862 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:04:21.862 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:04:21.863 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:04:21.863 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 9/8
+2026-12-14 23:04:21.863 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:04:21.863 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:04:21.863 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:04:21.863 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:04:21.863 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:04:21.863 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:04:21.863 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:04:21.863 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 9/8
+2026-12-14 23:04:21.863 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:04:21.863 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:04:21.864 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:04:21.864 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:04:21.864 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:04:21.864 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:04:21.865 +00:00 [DBG] forExclude count 16
+2026-12-14 23:04:21.865 +00:00 [DBG] ReduceAsync returns 11/27 messages : [2a340c20-b403-439d-a76b-65d3ae7577b4,de52824e-eac8-4f48-8837-6b14d8715c72,9558becf-368c-4aae-afad-d615359d2298,415956c4-b8db-48ee-8d00-23848034aeb5,6d0cd07d-66e2-4e4c-9a0c-306fd0622872,b0b7b494-1018-4e62-91ee-4884e4a5f88b,0f209788-c625-4f90-bd38-cb104215f022,98a0c873-c114-4b83-9376-2aa907d1c3e7,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-390,611d08b6-a58a-4e31-b4eb-8f470a072b32]
+2026-12-14 23:04:21.865 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:05:07.607 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:05:07.607 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:05:07.607 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:05:07.607 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 10/9
+2026-12-14 23:05:07.608 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:05:07.608 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:05:07.608 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:05:07.608 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:05:07.608 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:05:07.608 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:05:07.608 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:05:07.608 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 10/9
+2026-12-14 23:05:07.608 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:05:07.608 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:05:07.608 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:05:07.608 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:05:07.608 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:05:07.608 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:05:07.609 +00:00 [DBG] forExclude count 18
+2026-12-14 23:05:07.609 +00:00 [DBG] ReduceAsync returns 11/30 messages : [de52824e-eac8-4f48-8837-6b14d8715c72,9558becf-368c-4aae-afad-d615359d2298,415956c4-b8db-48ee-8d00-23848034aeb5,6d0cd07d-66e2-4e4c-9a0c-306fd0622872,b0b7b494-1018-4e62-91ee-4884e4a5f88b,0f209788-c625-4f90-bd38-cb104215f022,98a0c873-c114-4b83-9376-2aa907d1c3e7,e586c46c-f9c0-4d77-b7f6-ada1536a4da0,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-99,fb7c5507-755d-45ad-b393-0155f00f5ac7]
+2026-12-14 23:05:07.609 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:07:33.226 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:07:33.226 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:07:33.226 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:07:33.227 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 11/10
+2026-12-14 23:07:33.227 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:07:33.227 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:07:33.227 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:07:33.227 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:07:33.227 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:07:33.227 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:07:33.227 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:07:33.227 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 11/10
+2026-12-14 23:07:33.227 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:07:33.227 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:07:33.227 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:07:33.227 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:07:33.227 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:07:33.227 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:07:33.229 +00:00 [DBG] forExclude count 20
+2026-12-14 23:07:33.230 +00:00 [DBG] ReduceAsync returns 11/33 messages : [9558becf-368c-4aae-afad-d615359d2298,415956c4-b8db-48ee-8d00-23848034aeb5,6d0cd07d-66e2-4e4c-9a0c-306fd0622872,b0b7b494-1018-4e62-91ee-4884e4a5f88b,0f209788-c625-4f90-bd38-cb104215f022,98a0c873-c114-4b83-9376-2aa907d1c3e7,e586c46c-f9c0-4d77-b7f6-ada1536a4da0,d31288d7-9462-44b7-9994-bd40a56ec1bf,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-156,329941fc-8d12-4ef6-8e61-d80b12525cd0]
+2026-12-14 23:07:33.230 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:09:11.018 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:09:11.018 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:09:11.018 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:09:11.018 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 12/11
+2026-12-14 23:09:11.018 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:09:11.018 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:09:11.018 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:09:11.018 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:09:11.018 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:09:11.018 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:09:11.018 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:09:11.018 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 12/11
+2026-12-14 23:09:11.018 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:09:11.018 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:09:11.018 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:09:11.018 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:09:11.018 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:09:11.018 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:09:11.019 +00:00 [DBG] forExclude count 22
+2026-12-14 23:09:11.019 +00:00 [DBG] ReduceAsync returns 11/36 messages : [415956c4-b8db-48ee-8d00-23848034aeb5,6d0cd07d-66e2-4e4c-9a0c-306fd0622872,b0b7b494-1018-4e62-91ee-4884e4a5f88b,0f209788-c625-4f90-bd38-cb104215f022,98a0c873-c114-4b83-9376-2aa907d1c3e7,e586c46c-f9c0-4d77-b7f6-ada1536a4da0,d31288d7-9462-44b7-9994-bd40a56ec1bf,2c4a42bc-54b6-47df-8c68-e9c145d0740c,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-794,e7c7eadf-cec4-4e88-936b-c00dc4e8d8bb]
+2026-12-14 23:09:11.019 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:09:45.802 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:09:45.802 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:09:45.802 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:09:45.802 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 13/12
+2026-12-14 23:09:45.802 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:09:45.802 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:09:45.802 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:09:45.802 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:09:45.802 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:09:45.802 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:09:45.802 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:09:45.803 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 13/12
+2026-12-14 23:09:45.803 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:09:45.803 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:09:45.803 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:09:45.803 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:09:45.803 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:09:45.803 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:09:45.803 +00:00 [DBG] forExclude count 24
+2026-12-14 23:09:45.803 +00:00 [DBG] ReduceAsync returns 11/39 messages : [6d0cd07d-66e2-4e4c-9a0c-306fd0622872,b0b7b494-1018-4e62-91ee-4884e4a5f88b,0f209788-c625-4f90-bd38-cb104215f022,98a0c873-c114-4b83-9376-2aa907d1c3e7,e586c46c-f9c0-4d77-b7f6-ada1536a4da0,d31288d7-9462-44b7-9994-bd40a56ec1bf,2c4a42bc-54b6-47df-8c68-e9c145d0740c,7935af93-7787-4765-8ee3-fcbcae0f0b1e,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-385,731d374d-e2bc-43eb-bd11-0e3e9a494f01]
+2026-12-14 23:09:45.803 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:11:36.377 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:11:36.377 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:11:36.377 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:11:36.377 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 14/13
+2026-12-14 23:11:36.377 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:11:36.377 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:11:36.377 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:11:36.377 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:11:36.377 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:11:36.377 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:11:36.377 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:11:36.377 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 14/13
+2026-12-14 23:11:36.377 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:11:36.378 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:11:36.378 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:11:36.378 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:11:36.378 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:11:36.378 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:11:36.378 +00:00 [DBG] forExclude count 26
+2026-12-14 23:11:36.378 +00:00 [DBG] ReduceAsync returns 11/42 messages : [b0b7b494-1018-4e62-91ee-4884e4a5f88b,0f209788-c625-4f90-bd38-cb104215f022,98a0c873-c114-4b83-9376-2aa907d1c3e7,e586c46c-f9c0-4d77-b7f6-ada1536a4da0,d31288d7-9462-44b7-9994-bd40a56ec1bf,2c4a42bc-54b6-47df-8c68-e9c145d0740c,7935af93-7787-4765-8ee3-fcbcae0f0b1e,a5999d09-fd42-4e59-ab58-6f199094420f,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-690,1f06eafa-7260-48ec-94f2-1d81d24b708e]
+2026-12-14 23:11:36.378 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:12:20.059 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:12:20.059 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:12:20.059 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:12:20.059 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 15/14
+2026-12-14 23:12:20.059 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:12:20.059 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:12:20.059 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:12:20.059 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:12:20.059 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:12:20.059 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:12:20.059 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:12:20.059 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 15/14
+2026-12-14 23:12:20.059 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:12:20.059 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:12:20.059 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:12:20.059 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:12:20.059 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:12:20.059 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:12:20.060 +00:00 [DBG] forExclude count 28
+2026-12-14 23:12:20.060 +00:00 [DBG] ReduceAsync returns 11/45 messages : [0f209788-c625-4f90-bd38-cb104215f022,98a0c873-c114-4b83-9376-2aa907d1c3e7,e586c46c-f9c0-4d77-b7f6-ada1536a4da0,d31288d7-9462-44b7-9994-bd40a56ec1bf,2c4a42bc-54b6-47df-8c68-e9c145d0740c,7935af93-7787-4765-8ee3-fcbcae0f0b1e,a5999d09-fd42-4e59-ab58-6f199094420f,e0759408-7933-4d02-b098-668432694cb3,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-983,3063ca46-a91d-49f4-b2be-8057e616fe9f]
+2026-12-14 23:12:20.060 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:12:44.321 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:12:44.321 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:12:44.321 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:12:44.321 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 16/15
+2026-12-14 23:12:44.321 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:12:44.321 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:12:44.321 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:12:44.321 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:12:44.321 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:12:44.321 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:12:44.321 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:12:44.321 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 16/15
+2026-12-14 23:12:44.321 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:12:44.321 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:12:44.321 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:12:44.321 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:12:44.321 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:12:44.321 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:12:44.323 +00:00 [DBG] forExclude count 30
+2026-12-14 23:12:44.323 +00:00 [DBG] ReduceAsync returns 11/48 messages : [98a0c873-c114-4b83-9376-2aa907d1c3e7,e586c46c-f9c0-4d77-b7f6-ada1536a4da0,d31288d7-9462-44b7-9994-bd40a56ec1bf,2c4a42bc-54b6-47df-8c68-e9c145d0740c,7935af93-7787-4765-8ee3-fcbcae0f0b1e,a5999d09-fd42-4e59-ab58-6f199094420f,e0759408-7933-4d02-b098-668432694cb3,2f7ddc2f-0564-4474-9426-e664130733ff,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-414,393330da-91ce-42b8-a1ca-40254f726940]
+2026-12-14 23:12:44.323 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:14:54.811 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:14:54.811 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:14:54.811 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:14:54.811 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 17/16
+2026-12-14 23:14:54.811 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:14:54.811 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:14:54.811 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:14:54.811 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:14:54.811 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:14:54.811 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:14:54.811 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:14:54.811 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 17/16
+2026-12-14 23:14:54.811 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:14:54.811 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:14:54.811 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:14:54.811 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:14:54.811 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:14:54.811 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:14:54.812 +00:00 [DBG] forExclude count 32
+2026-12-14 23:14:54.812 +00:00 [DBG] ReduceAsync returns 11/51 messages : [e586c46c-f9c0-4d77-b7f6-ada1536a4da0,d31288d7-9462-44b7-9994-bd40a56ec1bf,2c4a42bc-54b6-47df-8c68-e9c145d0740c,7935af93-7787-4765-8ee3-fcbcae0f0b1e,a5999d09-fd42-4e59-ab58-6f199094420f,e0759408-7933-4d02-b098-668432694cb3,2f7ddc2f-0564-4474-9426-e664130733ff,004d66c3-ae0e-4556-8872-9eb2b27b86af,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-517,cef8dca2-aed0-4f8d-b587-afab7dd63845]
+2026-12-14 23:14:54.812 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:16:32.188 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:16:32.188 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:16:32.188 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:16:32.188 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 18/17
+2026-12-14 23:16:32.188 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:16:32.188 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:16:32.188 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:16:32.188 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:16:32.188 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:16:32.188 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:16:32.188 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:16:32.188 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 18/17
+2026-12-14 23:16:32.188 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:16:32.188 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:16:32.188 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:16:32.188 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:16:32.188 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:16:32.188 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:16:32.190 +00:00 [DBG] forExclude count 34
+2026-12-14 23:16:32.190 +00:00 [DBG] ReduceAsync returns 11/54 messages : [d31288d7-9462-44b7-9994-bd40a56ec1bf,2c4a42bc-54b6-47df-8c68-e9c145d0740c,7935af93-7787-4765-8ee3-fcbcae0f0b1e,a5999d09-fd42-4e59-ab58-6f199094420f,e0759408-7933-4d02-b098-668432694cb3,2f7ddc2f-0564-4474-9426-e664130733ff,004d66c3-ae0e-4556-8872-9eb2b27b86af,7ec0a487-d9b7-4be5-9a82-6b56272c1863,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-892,727059ab-c2dc-46d1-bde9-d17bc5ab58e9]
+2026-12-14 23:16:32.190 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:16:48.487 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:16:48.487 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:16:48.487 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:16:48.487 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 19/18
+2026-12-14 23:16:48.487 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:16:48.487 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:16:48.487 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:16:48.487 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:16:48.487 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:16:48.487 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:16:48.487 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:16:48.487 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 19/18
+2026-12-14 23:16:48.487 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:16:48.487 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:16:48.487 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:16:48.487 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:16:48.487 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:16:48.487 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:16:48.489 +00:00 [DBG] forExclude count 36
+2026-12-14 23:16:48.489 +00:00 [DBG] ReduceAsync returns 11/57 messages : [2c4a42bc-54b6-47df-8c68-e9c145d0740c,7935af93-7787-4765-8ee3-fcbcae0f0b1e,a5999d09-fd42-4e59-ab58-6f199094420f,e0759408-7933-4d02-b098-668432694cb3,2f7ddc2f-0564-4474-9426-e664130733ff,004d66c3-ae0e-4556-8872-9eb2b27b86af,7ec0a487-d9b7-4be5-9a82-6b56272c1863,b05187a0-2817-4290-a698-23294dd36f86,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-751,421de508-317d-4502-b816-b17d257e57a9]
+2026-12-14 23:16:48.489 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:18:45.147 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:18:45.147 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:18:45.147 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:18:45.147 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 20/19
+2026-12-14 23:18:45.147 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:18:45.147 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:18:45.147 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:18:45.147 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:18:45.147 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:18:45.147 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:18:45.147 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:18:45.147 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 20/19
+2026-12-14 23:18:45.147 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:18:45.147 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:18:45.147 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:18:45.147 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:18:45.147 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:18:45.147 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:18:45.150 +00:00 [DBG] forExclude count 38
+2026-12-14 23:18:45.150 +00:00 [DBG] ReduceAsync returns 11/60 messages : [7935af93-7787-4765-8ee3-fcbcae0f0b1e,a5999d09-fd42-4e59-ab58-6f199094420f,e0759408-7933-4d02-b098-668432694cb3,2f7ddc2f-0564-4474-9426-e664130733ff,004d66c3-ae0e-4556-8872-9eb2b27b86af,7ec0a487-d9b7-4be5-9a82-6b56272c1863,b05187a0-2817-4290-a698-23294dd36f86,9602d588-9812-4477-a828-2cc23e6fef54,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-392,d47379f4-6188-4aaa-8b10-59a412ef9e1a]
+2026-12-14 23:18:45.150 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:20:48.639 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:20:48.639 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:20:48.639 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:20:48.639 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 21/20
+2026-12-14 23:20:48.639 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:20:48.639 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:20:48.639 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:20:48.639 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:20:48.639 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:20:48.639 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:20:48.639 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:20:48.639 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 21/20
+2026-12-14 23:20:48.639 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:20:48.639 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:20:48.639 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:20:48.639 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:20:48.639 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:20:48.639 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:20:48.643 +00:00 [DBG] forExclude count 40
+2026-12-14 23:20:48.643 +00:00 [DBG] ReduceAsync returns 11/63 messages : [a5999d09-fd42-4e59-ab58-6f199094420f,e0759408-7933-4d02-b098-668432694cb3,2f7ddc2f-0564-4474-9426-e664130733ff,004d66c3-ae0e-4556-8872-9eb2b27b86af,7ec0a487-d9b7-4be5-9a82-6b56272c1863,b05187a0-2817-4290-a698-23294dd36f86,9602d588-9812-4477-a828-2cc23e6fef54,a27d2605-5be5-435c-a67b-22f883a52b12,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-382,c9912b22-d804-4fd1-8bcc-9bff600d2838]
+2026-12-14 23:20:48.643 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:21:14.116 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:21:14.116 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:21:14.116 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:21:14.116 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 22/21
+2026-12-14 23:21:14.116 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:21:14.116 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:21:14.116 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:21:14.116 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:21:14.116 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:21:14.116 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:21:14.116 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:21:14.116 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 22/21
+2026-12-14 23:21:14.116 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:21:14.116 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:21:14.116 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:21:14.116 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:21:14.116 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:21:14.116 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:21:14.120 +00:00 [DBG] forExclude count 42
+2026-12-14 23:21:14.120 +00:00 [DBG] ReduceAsync returns 11/66 messages : [e0759408-7933-4d02-b098-668432694cb3,2f7ddc2f-0564-4474-9426-e664130733ff,004d66c3-ae0e-4556-8872-9eb2b27b86af,7ec0a487-d9b7-4be5-9a82-6b56272c1863,b05187a0-2817-4290-a698-23294dd36f86,9602d588-9812-4477-a828-2cc23e6fef54,a27d2605-5be5-435c-a67b-22f883a52b12,fbd1f028-f8c8-46ba-a83e-6859887c3c18,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-484,29d6174d-2f95-4277-840f-413d098c85cf]
+2026-12-14 23:21:14.120 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:23:05.402 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:23:05.402 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:23:05.402 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:23:05.402 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 23/22
+2026-12-14 23:23:05.402 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:23:05.402 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:23:05.402 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:23:05.402 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:23:05.402 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:23:05.402 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:23:05.402 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:23:05.402 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 23/22
+2026-12-14 23:23:05.402 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:23:05.402 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:23:05.402 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:23:05.402 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:23:05.402 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:23:05.402 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:23:05.407 +00:00 [DBG] forExclude count 44
+2026-12-14 23:23:05.407 +00:00 [DBG] ReduceAsync returns 11/69 messages : [2f7ddc2f-0564-4474-9426-e664130733ff,004d66c3-ae0e-4556-8872-9eb2b27b86af,7ec0a487-d9b7-4be5-9a82-6b56272c1863,b05187a0-2817-4290-a698-23294dd36f86,9602d588-9812-4477-a828-2cc23e6fef54,a27d2605-5be5-435c-a67b-22f883a52b12,fbd1f028-f8c8-46ba-a83e-6859887c3c18,2e1b47b2-f758-441e-8afd-409d7ed0d405,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-348,d9ab52b3-808e-4f2a-94b3-c32fbe820621]
+2026-12-14 23:23:05.407 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:27:01.896 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:27:01.896 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:27:01.896 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:27:01.896 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 24/23
+2026-12-14 23:27:01.896 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:27:01.896 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:27:01.896 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:27:01.896 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:27:01.897 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:27:01.897 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:27:01.897 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:27:01.897 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 24/23
+2026-12-14 23:27:01.897 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:27:01.897 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:27:01.897 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:27:01.897 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:27:01.897 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:27:01.897 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:27:01.950 +00:00 [DBG] forExclude count 46
+2026-12-14 23:27:01.951 +00:00 [DBG] ReduceAsync returns 11/72 messages : [004d66c3-ae0e-4556-8872-9eb2b27b86af,7ec0a487-d9b7-4be5-9a82-6b56272c1863,b05187a0-2817-4290-a698-23294dd36f86,9602d588-9812-4477-a828-2cc23e6fef54,a27d2605-5be5-435c-a67b-22f883a52b12,fbd1f028-f8c8-46ba-a83e-6859887c3c18,2e1b47b2-f758-441e-8afd-409d7ed0d405,2d6f8283-f61f-4c66-bdc8-5f3a3c177669,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-553,91e36205-c784-4173-8544-c0f399adbc28]
+2026-12-14 23:27:01.951 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:27:29.374 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:27:29.374 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:27:29.374 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:27:29.374 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 25/24
+2026-12-14 23:27:29.374 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:27:29.374 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:27:29.374 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:27:29.374 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:27:29.374 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:27:29.374 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:27:29.374 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:27:29.374 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 25/24
+2026-12-14 23:27:29.374 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:27:29.374 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:27:29.374 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:27:29.374 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:27:29.374 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:27:29.374 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:27:29.377 +00:00 [DBG] forExclude count 48
+2026-12-14 23:27:29.377 +00:00 [DBG] ReduceAsync returns 11/75 messages : [7ec0a487-d9b7-4be5-9a82-6b56272c1863,b05187a0-2817-4290-a698-23294dd36f86,9602d588-9812-4477-a828-2cc23e6fef54,a27d2605-5be5-435c-a67b-22f883a52b12,fbd1f028-f8c8-46ba-a83e-6859887c3c18,2e1b47b2-f758-441e-8afd-409d7ed0d405,2d6f8283-f61f-4c66-bdc8-5f3a3c177669,15859518-97cc-409a-b395-ebaca2dd5586,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-883,78f9fd33-c9ec-4e14-9aa2-fdd5d4f4d709]
+2026-12-14 23:27:29.377 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:30:02.096 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:30:02.096 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:30:02.096 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:30:02.096 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 26/25
+2026-12-14 23:30:02.096 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:30:02.096 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:30:02.096 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:30:02.096 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:30:02.096 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:30:02.096 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:30:02.096 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:30:02.096 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 26/25
+2026-12-14 23:30:02.096 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:30:02.096 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:30:02.096 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:30:02.096 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:30:02.096 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:30:02.096 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:30:02.100 +00:00 [DBG] forExclude count 50
+2026-12-14 23:30:02.100 +00:00 [DBG] ReduceAsync returns 11/78 messages : [b05187a0-2817-4290-a698-23294dd36f86,9602d588-9812-4477-a828-2cc23e6fef54,a27d2605-5be5-435c-a67b-22f883a52b12,fbd1f028-f8c8-46ba-a83e-6859887c3c18,2e1b47b2-f758-441e-8afd-409d7ed0d405,2d6f8283-f61f-4c66-bdc8-5f3a3c177669,15859518-97cc-409a-b395-ebaca2dd5586,efbe65c5-9749-4272-93a9-9106307226b6,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-984,49b211b2-a0bb-4423-b3a3-a5c329b05357]
+2026-12-14 23:30:02.100 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:33:23.438 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:33:23.438 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:33:23.438 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:33:23.438 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 27/26
+2026-12-14 23:33:23.438 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:33:23.438 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:33:23.438 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:33:23.438 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:33:23.438 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:33:23.438 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:33:23.438 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:33:23.438 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 27/26
+2026-12-14 23:33:23.438 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:33:23.438 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:33:23.438 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:33:23.438 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:33:23.438 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:33:23.438 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:33:23.442 +00:00 [DBG] forExclude count 52
+2026-12-14 23:33:23.442 +00:00 [DBG] ReduceAsync returns 11/81 messages : [9602d588-9812-4477-a828-2cc23e6fef54,a27d2605-5be5-435c-a67b-22f883a52b12,fbd1f028-f8c8-46ba-a83e-6859887c3c18,2e1b47b2-f758-441e-8afd-409d7ed0d405,2d6f8283-f61f-4c66-bdc8-5f3a3c177669,15859518-97cc-409a-b395-ebaca2dd5586,efbe65c5-9749-4272-93a9-9106307226b6,6620a6f4-9f6f-42fc-a9ff-f242d4b42c38,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-163,9bb71ee3-10c3-4e7e-ba14-e2bdc05981ac]
+2026-12-14 23:33:23.442 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:33:48.784 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:33:48.784 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:33:48.784 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:33:48.784 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 28/27
+2026-12-14 23:33:48.784 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:33:48.784 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:33:48.784 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:33:48.784 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:33:48.784 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:33:48.784 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:33:48.784 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:33:48.784 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 28/27
+2026-12-14 23:33:48.784 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:33:48.784 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:33:48.784 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:33:48.784 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:33:48.784 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:33:48.784 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:33:48.791 +00:00 [DBG] forExclude count 54
+2026-12-14 23:33:48.791 +00:00 [DBG] ReduceAsync returns 11/84 messages : [a27d2605-5be5-435c-a67b-22f883a52b12,fbd1f028-f8c8-46ba-a83e-6859887c3c18,2e1b47b2-f758-441e-8afd-409d7ed0d405,2d6f8283-f61f-4c66-bdc8-5f3a3c177669,15859518-97cc-409a-b395-ebaca2dd5586,efbe65c5-9749-4272-93a9-9106307226b6,6620a6f4-9f6f-42fc-a9ff-f242d4b42c38,9823f730-0c51-4d6a-b6e4-bbe1f6fac2ff,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-12,d0af94e1-21a6-4127-8cf9-25dbdf647abb]
+2026-12-14 23:33:48.791 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:35:41.126 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:35:41.126 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:35:41.126 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:35:41.126 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 29/28
+2026-12-14 23:35:41.126 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:35:41.126 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:35:41.126 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:35:41.126 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:35:41.127 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:35:41.127 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:35:41.127 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:35:41.127 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 29/28
+2026-12-14 23:35:41.127 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:35:41.127 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:35:41.127 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:35:41.127 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:35:41.127 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:35:41.127 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:35:41.153 +00:00 [DBG] forExclude count 56
+2026-12-14 23:35:41.153 +00:00 [DBG] ReduceAsync returns 11/87 messages : [fbd1f028-f8c8-46ba-a83e-6859887c3c18,2e1b47b2-f758-441e-8afd-409d7ed0d405,2d6f8283-f61f-4c66-bdc8-5f3a3c177669,15859518-97cc-409a-b395-ebaca2dd5586,efbe65c5-9749-4272-93a9-9106307226b6,6620a6f4-9f6f-42fc-a9ff-f242d4b42c38,9823f730-0c51-4d6a-b6e4-bbe1f6fac2ff,2e039940-5d41-4fe4-bc49-ea65bf121422,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-921,66cc3465-588c-4755-b079-884a4ee3c69b]
+2026-12-14 23:35:41.153 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:37:36.302 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:37:36.303 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:37:36.303 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:37:36.303 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 30/29
+2026-12-14 23:37:36.303 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:37:36.303 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:37:36.303 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:37:36.303 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:37:36.303 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:37:36.303 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:37:36.303 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:37:36.303 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 30/29
+2026-12-14 23:37:36.303 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:37:36.303 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:37:36.303 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:37:36.303 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:37:36.303 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:37:36.303 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:37:36.310 +00:00 [DBG] forExclude count 58
+2026-12-14 23:37:36.310 +00:00 [DBG] ReduceAsync returns 11/90 messages : [2e1b47b2-f758-441e-8afd-409d7ed0d405,2d6f8283-f61f-4c66-bdc8-5f3a3c177669,15859518-97cc-409a-b395-ebaca2dd5586,efbe65c5-9749-4272-93a9-9106307226b6,6620a6f4-9f6f-42fc-a9ff-f242d4b42c38,9823f730-0c51-4d6a-b6e4-bbe1f6fac2ff,2e039940-5d41-4fe4-bc49-ea65bf121422,ba33370c-01e5-4de1-9761-5ab3631647db,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-401,67732884-1908-4872-8011-1278384c9c1e]
+2026-12-14 23:37:36.310 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:38:19.261 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:38:19.261 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:38:19.262 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:38:19.262 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 31/30
+2026-12-14 23:38:19.262 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:38:19.262 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:38:19.262 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:38:19.262 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:38:19.262 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:38:19.262 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:38:19.262 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:38:19.262 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 31/30
+2026-12-14 23:38:19.262 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:38:19.262 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:38:19.262 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:38:19.263 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:38:19.263 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:38:19.263 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:38:19.298 +00:00 [DBG] forExclude count 60
+2026-12-14 23:38:19.298 +00:00 [DBG] ReduceAsync returns 11/93 messages : [2d6f8283-f61f-4c66-bdc8-5f3a3c177669,15859518-97cc-409a-b395-ebaca2dd5586,efbe65c5-9749-4272-93a9-9106307226b6,6620a6f4-9f6f-42fc-a9ff-f242d4b42c38,9823f730-0c51-4d6a-b6e4-bbe1f6fac2ff,2e039940-5d41-4fe4-bc49-ea65bf121422,ba33370c-01e5-4de1-9761-5ab3631647db,e1afed61-8aee-4d8c-af1b-64e5bbe3c689,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-994,a3b3623c-c53a-4806-84c3-39fa7254d42a]
+2026-12-14 23:38:19.298 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:40:03.101 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:40:03.101 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:40:03.101 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:40:03.101 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 32/31
+2026-12-14 23:40:03.101 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:40:03.101 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:40:03.101 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:40:03.101 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:40:03.101 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:40:03.101 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:40:03.101 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:40:03.101 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 32/31
+2026-12-14 23:40:03.101 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:40:03.101 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:40:03.101 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:40:03.101 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:40:03.101 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:40:03.101 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:40:03.113 +00:00 [DBG] forExclude count 62
+2026-12-14 23:40:03.113 +00:00 [DBG] ReduceAsync returns 11/96 messages : [15859518-97cc-409a-b395-ebaca2dd5586,efbe65c5-9749-4272-93a9-9106307226b6,6620a6f4-9f6f-42fc-a9ff-f242d4b42c38,9823f730-0c51-4d6a-b6e4-bbe1f6fac2ff,2e039940-5d41-4fe4-bc49-ea65bf121422,ba33370c-01e5-4de1-9761-5ab3631647db,e1afed61-8aee-4d8c-af1b-64e5bbe3c689,9946c781-8ee3-4da1-b71c-f6af451622bc,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-738,291e18ac-09fa-4032-ac64-8ffdfde7b06e]
+2026-12-14 23:40:03.113 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:41:41.652 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:41:41.652 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:41:41.652 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:41:41.652 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 33/32
+2026-12-14 23:41:41.652 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:41:41.652 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:41:41.652 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:41:41.652 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:41:41.652 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:41:41.652 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:41:41.652 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:41:41.652 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 33/32
+2026-12-14 23:41:41.652 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:41:41.652 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:41:41.652 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:41:41.652 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:41:41.652 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:41:41.652 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:41:41.661 +00:00 [DBG] forExclude count 64
+2026-12-14 23:41:41.661 +00:00 [DBG] ReduceAsync returns 11/99 messages : [efbe65c5-9749-4272-93a9-9106307226b6,6620a6f4-9f6f-42fc-a9ff-f242d4b42c38,9823f730-0c51-4d6a-b6e4-bbe1f6fac2ff,2e039940-5d41-4fe4-bc49-ea65bf121422,ba33370c-01e5-4de1-9761-5ab3631647db,e1afed61-8aee-4d8c-af1b-64e5bbe3c689,9946c781-8ee3-4da1-b71c-f6af451622bc,28c2f762-7f97-4665-8062-05ca5fc6b3cc,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-732,e575e920-4da8-4d9c-b0f1-eb7ce2d335a3]
+2026-12-14 23:41:41.661 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:42:05.722 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:42:05.722 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:42:05.722 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:42:05.722 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 34/33
+2026-12-14 23:42:05.722 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:42:05.722 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:42:05.722 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:42:05.722 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:42:05.722 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:42:05.722 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:42:05.722 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:42:05.722 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 34/33
+2026-12-14 23:42:05.722 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:42:05.722 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:42:05.722 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:42:05.722 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:42:05.722 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:42:05.722 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:42:05.733 +00:00 [DBG] forExclude count 66
+2026-12-14 23:42:05.733 +00:00 [DBG] ReduceAsync returns 11/102 messages : [6620a6f4-9f6f-42fc-a9ff-f242d4b42c38,9823f730-0c51-4d6a-b6e4-bbe1f6fac2ff,2e039940-5d41-4fe4-bc49-ea65bf121422,ba33370c-01e5-4de1-9761-5ab3631647db,e1afed61-8aee-4d8c-af1b-64e5bbe3c689,9946c781-8ee3-4da1-b71c-f6af451622bc,28c2f762-7f97-4665-8062-05ca5fc6b3cc,e2d78494-c5e7-4e74-be05-8ef808952b16,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-789,f38c12c4-5f2a-4cfc-bec4-60e8421cc73b]
+2026-12-14 23:42:05.733 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:43:35.608 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:43:35.608 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:43:35.608 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:43:35.608 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 35/34
+2026-12-14 23:43:35.608 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:43:35.608 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:43:35.608 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:43:35.608 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:43:35.608 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:43:35.608 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:43:35.608 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:43:35.608 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 35/34
+2026-12-14 23:43:35.608 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:43:35.608 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:43:35.608 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:43:35.608 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:43:35.608 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:43:35.608 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:43:35.621 +00:00 [DBG] forExclude count 68
+2026-12-14 23:43:35.621 +00:00 [DBG] ReduceAsync returns 11/105 messages : [9823f730-0c51-4d6a-b6e4-bbe1f6fac2ff,2e039940-5d41-4fe4-bc49-ea65bf121422,ba33370c-01e5-4de1-9761-5ab3631647db,e1afed61-8aee-4d8c-af1b-64e5bbe3c689,9946c781-8ee3-4da1-b71c-f6af451622bc,28c2f762-7f97-4665-8062-05ca5fc6b3cc,e2d78494-c5e7-4e74-be05-8ef808952b16,5f0d3acf-fb51-4edb-824b-a940904d003e,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-257,834e6637-03db-4726-9174-95c76d8a63a8]
+2026-12-14 23:43:35.621 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:44:20.797 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:44:20.797 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:44:20.797 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:44:20.797 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 36/35
+2026-12-14 23:44:20.797 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:44:20.797 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:44:20.797 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:44:20.797 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:44:20.797 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:44:20.797 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:44:20.797 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:44:20.797 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 36/35
+2026-12-14 23:44:20.797 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:44:20.797 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:44:20.798 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:44:20.798 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:44:20.798 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:44:20.798 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:44:20.812 +00:00 [DBG] forExclude count 70
+2026-12-14 23:44:20.812 +00:00 [DBG] ReduceAsync returns 11/108 messages : [2e039940-5d41-4fe4-bc49-ea65bf121422,ba33370c-01e5-4de1-9761-5ab3631647db,e1afed61-8aee-4d8c-af1b-64e5bbe3c689,9946c781-8ee3-4da1-b71c-f6af451622bc,28c2f762-7f97-4665-8062-05ca5fc6b3cc,e2d78494-c5e7-4e74-be05-8ef808952b16,5f0d3acf-fb51-4edb-824b-a940904d003e,e4f28fed-a17d-41b7-9a6d-59af9e1490a4,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-682,c61c1d6b-c793-42b9-bc13-62329ff2cec6]
+2026-12-14 23:44:20.812 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:45:07.278 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:45:07.278 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:45:07.278 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:45:07.278 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 37/36
+2026-12-14 23:45:07.278 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:45:07.278 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:45:07.278 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:45:07.278 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:45:07.278 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:45:07.278 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:45:07.278 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:45:07.278 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 37/36
+2026-12-14 23:45:07.278 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:45:07.278 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:45:07.278 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:45:07.278 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:45:07.278 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:45:07.278 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:45:07.295 +00:00 [DBG] forExclude count 72
+2026-12-14 23:45:07.295 +00:00 [DBG] ReduceAsync returns 11/111 messages : [ba33370c-01e5-4de1-9761-5ab3631647db,e1afed61-8aee-4d8c-af1b-64e5bbe3c689,9946c781-8ee3-4da1-b71c-f6af451622bc,28c2f762-7f97-4665-8062-05ca5fc6b3cc,e2d78494-c5e7-4e74-be05-8ef808952b16,5f0d3acf-fb51-4edb-824b-a940904d003e,e4f28fed-a17d-41b7-9a6d-59af9e1490a4,40a58342-b12c-464f-90d9-3ff4de5e7921,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-345,437ef386-5103-40de-bf9a-cb9eb96fee7b]
+2026-12-14 23:45:07.295 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:47:17.886 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:47:17.886 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:47:17.886 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:47:17.886 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 38/37
+2026-12-14 23:47:17.886 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:47:17.886 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:47:17.886 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:47:17.886 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:47:17.886 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:47:17.886 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:47:17.886 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:47:17.886 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 38/37
+2026-12-14 23:47:17.886 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:47:17.886 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:47:17.886 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:47:17.886 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:47:17.886 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:47:17.886 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:47:17.920 +00:00 [DBG] forExclude count 74
+2026-12-14 23:47:17.921 +00:00 [DBG] ReduceAsync returns 11/114 messages : [e1afed61-8aee-4d8c-af1b-64e5bbe3c689,9946c781-8ee3-4da1-b71c-f6af451622bc,28c2f762-7f97-4665-8062-05ca5fc6b3cc,e2d78494-c5e7-4e74-be05-8ef808952b16,5f0d3acf-fb51-4edb-824b-a940904d003e,e4f28fed-a17d-41b7-9a6d-59af9e1490a4,40a58342-b12c-464f-90d9-3ff4de5e7921,9a06b298-8ca9-40bd-a507-a0e047db03d9,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-483,bb9cd8a8-2852-4250-82ee-dcc9893d56f8]
+2026-12-14 23:47:17.921 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:49:00.229 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:49:00.229 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:49:00.229 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:49:00.229 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 39/38
+2026-12-14 23:49:00.229 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:49:00.229 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:49:00.229 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:49:00.229 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:49:00.229 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:49:00.229 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:49:00.229 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:49:00.231 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 39/38
+2026-12-14 23:49:00.231 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:49:00.231 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:49:00.231 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:49:00.231 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:49:00.231 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:49:00.231 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:49:00.248 +00:00 [DBG] forExclude count 76
+2026-12-14 23:49:00.248 +00:00 [DBG] ReduceAsync returns 11/117 messages : [9946c781-8ee3-4da1-b71c-f6af451622bc,28c2f762-7f97-4665-8062-05ca5fc6b3cc,e2d78494-c5e7-4e74-be05-8ef808952b16,5f0d3acf-fb51-4edb-824b-a940904d003e,e4f28fed-a17d-41b7-9a6d-59af9e1490a4,40a58342-b12c-464f-90d9-3ff4de5e7921,9a06b298-8ca9-40bd-a507-a0e047db03d9,55a78b78-fe89-4f55-8ee9-574e55d1e058,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-294,07c54b53-0c66-48c1-8c3e-4c9a8c1d0d5b]
+2026-12-14 23:49:00.248 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:49:23.628 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:49:23.628 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:49:23.628 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:49:23.628 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 40/39
+2026-12-14 23:49:23.628 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:49:23.628 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:49:23.628 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:49:23.628 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:49:23.628 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:49:23.628 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:49:23.628 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:49:23.628 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 40/39
+2026-12-14 23:49:23.628 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:49:23.628 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:49:23.628 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:49:23.628 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:49:23.628 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:49:23.628 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:49:23.649 +00:00 [DBG] forExclude count 78
+2026-12-14 23:49:23.650 +00:00 [DBG] ReduceAsync returns 11/120 messages : [28c2f762-7f97-4665-8062-05ca5fc6b3cc,e2d78494-c5e7-4e74-be05-8ef808952b16,5f0d3acf-fb51-4edb-824b-a940904d003e,e4f28fed-a17d-41b7-9a6d-59af9e1490a4,40a58342-b12c-464f-90d9-3ff4de5e7921,9a06b298-8ca9-40bd-a507-a0e047db03d9,55a78b78-fe89-4f55-8ee9-574e55d1e058,e18f5251-44d3-4d85-b520-3ba34a8f767f,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-945,cae58a3f-70a7-41f8-8eaa-b0fa23792ef8]
+2026-12-14 23:49:23.650 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:50:54.633 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:50:54.633 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:50:54.633 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:50:54.633 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 41/40
+2026-12-14 23:50:54.633 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:50:54.633 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:50:54.634 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:50:54.634 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:50:54.634 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:50:54.634 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:50:54.634 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:50:54.634 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 41/40
+2026-12-14 23:50:54.634 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:50:54.634 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:50:54.634 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:50:54.634 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:50:54.634 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:50:54.634 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:50:54.718 +00:00 [DBG] forExclude count 80
+2026-12-14 23:50:54.718 +00:00 [DBG] ReduceAsync returns 11/123 messages : [e2d78494-c5e7-4e74-be05-8ef808952b16,5f0d3acf-fb51-4edb-824b-a940904d003e,e4f28fed-a17d-41b7-9a6d-59af9e1490a4,40a58342-b12c-464f-90d9-3ff4de5e7921,9a06b298-8ca9-40bd-a507-a0e047db03d9,55a78b78-fe89-4f55-8ee9-574e55d1e058,e18f5251-44d3-4d85-b520-3ba34a8f767f,af82255f-2215-4fff-9c5d-861fac6a94f9,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-724,38adac54-52b0-47d5-adf1-af2808eeec08]
+2026-12-14 23:50:54.718 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:52:29.251 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:52:29.251 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:52:29.251 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:52:29.251 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 42/41
+2026-12-14 23:52:29.251 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:52:29.251 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:52:29.251 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:52:29.251 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:52:29.251 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:52:29.251 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:52:29.251 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:52:29.251 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 42/41
+2026-12-14 23:52:29.251 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:52:29.251 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:52:29.251 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:52:29.251 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:52:29.251 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:52:29.251 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:52:29.274 +00:00 [DBG] forExclude count 82
+2026-12-14 23:52:29.274 +00:00 [DBG] ReduceAsync returns 11/126 messages : [5f0d3acf-fb51-4edb-824b-a940904d003e,e4f28fed-a17d-41b7-9a6d-59af9e1490a4,40a58342-b12c-464f-90d9-3ff4de5e7921,9a06b298-8ca9-40bd-a507-a0e047db03d9,55a78b78-fe89-4f55-8ee9-574e55d1e058,e18f5251-44d3-4d85-b520-3ba34a8f767f,af82255f-2215-4fff-9c5d-861fac6a94f9,9c6c70f7-3876-42dd-be8c-e728e5ab6d48,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-537,53ce433b-a36d-4b70-a59c-cdbe62bf055e]
+2026-12-14 23:52:29.274 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:52:45.801 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:52:45.801 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:52:45.801 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:52:45.801 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 43/42
+2026-12-14 23:52:45.801 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:52:45.801 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:52:45.801 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:52:45.801 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:52:45.801 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:52:45.801 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:52:45.801 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:52:45.801 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 43/42
+2026-12-14 23:52:45.801 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:52:45.801 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:52:45.801 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:52:45.801 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:52:45.801 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:52:45.801 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:52:45.847 +00:00 [DBG] forExclude count 84
+2026-12-14 23:52:45.848 +00:00 [DBG] ReduceAsync returns 11/129 messages : [e4f28fed-a17d-41b7-9a6d-59af9e1490a4,40a58342-b12c-464f-90d9-3ff4de5e7921,9a06b298-8ca9-40bd-a507-a0e047db03d9,55a78b78-fe89-4f55-8ee9-574e55d1e058,e18f5251-44d3-4d85-b520-3ba34a8f767f,af82255f-2215-4fff-9c5d-861fac6a94f9,9c6c70f7-3876-42dd-be8c-e728e5ab6d48,019463e8-adf3-401a-aaf8-a575a3424e42,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-660,153baa1d-e86d-4a86-9b6d-3e94929c0aed]
+2026-12-14 23:52:45.848 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:54:35.025 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:54:35.025 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:54:35.025 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:54:35.025 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 44/43
+2026-12-14 23:54:35.025 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:54:35.025 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:54:35.025 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:54:35.025 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:54:35.025 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:54:35.025 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:54:35.025 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:54:35.025 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 44/43
+2026-12-14 23:54:35.025 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:54:35.025 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:54:35.025 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:54:35.025 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:54:35.025 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:54:35.025 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:54:35.051 +00:00 [DBG] forExclude count 86
+2026-12-14 23:54:35.051 +00:00 [DBG] ReduceAsync returns 11/132 messages : [40a58342-b12c-464f-90d9-3ff4de5e7921,9a06b298-8ca9-40bd-a507-a0e047db03d9,55a78b78-fe89-4f55-8ee9-574e55d1e058,e18f5251-44d3-4d85-b520-3ba34a8f767f,af82255f-2215-4fff-9c5d-861fac6a94f9,9c6c70f7-3876-42dd-be8c-e728e5ab6d48,019463e8-adf3-401a-aaf8-a575a3424e42,b9f56e5d-eb4f-4c92-80db-236d43408679,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-692,5b31fa4c-6d72-4f96-8e5b-b9b4e955a93c]
+2026-12-14 23:54:35.051 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:56:06.450 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:56:06.450 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:56:06.450 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:56:06.450 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 45/44
+2026-12-14 23:56:06.450 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:56:06.450 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:56:06.450 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:56:06.450 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:56:06.450 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:56:06.450 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:56:06.450 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:56:06.450 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 45/44
+2026-12-14 23:56:06.450 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:56:06.450 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:56:06.450 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:56:06.450 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:56:06.450 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:56:06.450 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:56:06.477 +00:00 [DBG] forExclude count 88
+2026-12-14 23:56:06.477 +00:00 [DBG] ReduceAsync returns 11/135 messages : [9a06b298-8ca9-40bd-a507-a0e047db03d9,55a78b78-fe89-4f55-8ee9-574e55d1e058,e18f5251-44d3-4d85-b520-3ba34a8f767f,af82255f-2215-4fff-9c5d-861fac6a94f9,9c6c70f7-3876-42dd-be8c-e728e5ab6d48,019463e8-adf3-401a-aaf8-a575a3424e42,b9f56e5d-eb4f-4c92-80db-236d43408679,348d0220-3a7d-4cd8-93f2-4da38bb6b59d,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-114,78c578ef-5218-42f3-bd98-964219f7743f]
+2026-12-14 23:56:06.477 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:56:48.226 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:56:48.226 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:56:48.226 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:56:48.226 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 46/45
+2026-12-14 23:56:48.226 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:56:48.226 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:56:48.226 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:56:48.226 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:56:48.226 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:56:48.226 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:56:48.226 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:56:48.226 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 46/45
+2026-12-14 23:56:48.226 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:56:48.226 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:56:48.226 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:56:48.226 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:56:48.226 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:56:48.226 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:56:48.255 +00:00 [DBG] forExclude count 90
+2026-12-14 23:56:48.255 +00:00 [DBG] ReduceAsync returns 11/138 messages : [55a78b78-fe89-4f55-8ee9-574e55d1e058,e18f5251-44d3-4d85-b520-3ba34a8f767f,af82255f-2215-4fff-9c5d-861fac6a94f9,9c6c70f7-3876-42dd-be8c-e728e5ab6d48,019463e8-adf3-401a-aaf8-a575a3424e42,b9f56e5d-eb4f-4c92-80db-236d43408679,348d0220-3a7d-4cd8-93f2-4da38bb6b59d,b94314ad-08e9-4723-8e54-4a05d949aa2b,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-822,7a143a49-edab-4a2b-9a23-7fd44cd45bea]
+2026-12-14 23:56:48.255 +00:00 [DBG] ReduceAsync end
+2026-12-14 23:58:58.468 +00:00 [DBG] Append response messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" 3 : []
+2026-12-14 23:58:58.468 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:58:58.468 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:58:58.468 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 47/46
+2026-12-14 23:58:58.468 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:58:58.468 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:58:58.468 +00:00 [DBG] pendingApprovals available in assistant response - call OnToolApprovalRequest
+2026-12-14 23:58:58.468 +00:00 [DBG] Tool approval request handled
+2026-12-14 23:58:58.468 +00:00 [DBG] OnToolApprovalRequest called - continue.
+2026-12-14 23:58:58.468 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:58:58.468 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:58:58.468 +00:00 [DBG] FindUnansweredApprovals: requests/responses: 47/46
+2026-12-14 23:58:58.468 +00:00 [DBG] FindUnansweredApprovals: unapprovedRequestsCount 1
+2026-12-14 23:58:58.468 +00:00 [DBG] FindUnansweredApprovals: ret 1
+2026-12-14 23:58:58.468 +00:00 [DBG] Append chat messages for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" : []
+2026-12-14 23:58:58.468 +00:00 [DBG] Going to call cancellationToken.ThrowIfCancellationRequested()
+2026-12-14 23:58:58.468 +00:00 [DBG] cancellationToken.ThrowIfCancellationRequested() didn't cancel process.
+2026-12-14 23:58:58.468 +00:00 [DBG] ReduceAsync begin
+2026-12-14 23:58:58.499 +00:00 [DBG] forExclude count 92
+2026-12-14 23:58:58.499 +00:00 [DBG] ReduceAsync returns 11/141 messages : [e18f5251-44d3-4d85-b520-3ba34a8f767f,af82255f-2215-4fff-9c5d-861fac6a94f9,9c6c70f7-3876-42dd-be8c-e728e5ab6d48,019463e8-adf3-401a-aaf8-a575a3424e42,b9f56e5d-eb4f-4c92-80db-236d43408679,348d0220-3a7d-4cd8-93f2-4da38bb6b59d,b94314ad-08e9-4723-8e54-4a05d949aa2b,1ad76068-f734-4b57-abf6-ed1d45aeeffe,6b162395-0166-4f05-bf2f-0f62699e44d2,chatcmpl-606,d0ef033e-9828-4213-a065-2113752829ea]
+2026-12-14 23:58:58.499 +00:00 [DBG] ReduceAsync end

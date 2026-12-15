@@ -1,0 +1,16 @@
+[22:46:51 INF] [OllamaOpenApi.Service.Startup] Application is configuring middleware.
+[22:46:51 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] OllamaAgentService.StartAsync begin
+[22:46:51 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] OllamaAgentService.LoadSessionsFromDiskAsync begin
+[22:46:51 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] Successfully loaded sessions from /sessions123.json
+[22:46:51 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] OllamaAgentService.LoadSessionsFromDiskAsync end
+[22:46:51 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] OllamaAgentService.StartAsync end
+[22:46:51 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] OllamaAgentService.ExecuteAsync begin
+[22:46:51 WRN] [Microsoft.AspNetCore.Hosting.Diagnostics] Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://*:11435'.
+[22:48:06 WRN] [Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware] Failed to determine the https port for redirect.
+[22:49:11 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] Starting process for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a"
+[22:49:12 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] Processing session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a" with 1 queries.
+[22:49:12 WRN] [OllamaOpenApi.Service.Services.OllamaAgentService] Error fetching tools from MCP server ExampleMcpServerame
+[22:49:12 WRN] [OllamaOpenApi.Service.Services.OllamaAgentService] Error fetching tools from MCP server sweethome3d
+[22:49:12 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] Processing query "6b162395-0166-4f05-bf2f-0f62699e44d2" for session "1a8a8510-fd98-4713-99b9-c68c7cd74a8a": OllamaOpenApi.WebClient on page sessionedit should show session.userprompts.ChatResponses.Messages contents instead of session.userprompts.messages
+[22:57:33 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] Successfully saved sessions to /sessions123.json
+[23:02:58 INF] [OllamaOpenApi.Service.Services.OllamaAgentService] Successfully saved sessions to /sessions123.json
