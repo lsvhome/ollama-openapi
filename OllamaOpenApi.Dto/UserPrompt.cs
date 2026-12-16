@@ -11,8 +11,8 @@ namespace OllamaOpenApi.Dto
         public Guid Id { get; set; } = Guid.NewGuid();
         public string UserPromptText { get; set; } = string.Empty;
         public ChatFinishReason? FinishReason { get; set; }
-        public List<Message> Messages { get; set; } = new List<Message>();
-        public List<ChatMessage> ChatMessages { get; set; } = new List<ChatMessage>();
+        //public List<Message> Messages { get; set; } = new List<Message>();
+        //public List<ChatMessage> ChatMessages { get; set; } = new List<ChatMessage>();
         public List<Message> Thoughts { get; set; } = new List<Message>();
         public List<UserPromptAttachment> Attachments { get; set; } = new List<UserPromptAttachment>();
         public string Response { get; set; } = string.Empty;

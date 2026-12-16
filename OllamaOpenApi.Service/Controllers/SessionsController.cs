@@ -35,7 +35,8 @@ namespace OllamaOpenApi.Service.Controllers
             var sessions = await _agent.ListSessionsAsync();
             var session = sessions.Find(s => s.Id == id);
             if (session == null) return NotFound();
-            return Ok(SessionDto.FromSession(session));
+            var ret = SessionDto.FromSession(session);
+            return Ok(ret);
         }
 
         [HttpPost("create")]

@@ -189,7 +189,7 @@ namespace OllamaOpenApi.Service.Services
                 .AsBuilder()
                 // .UseLogging(loggerFactory) // Logs incoming requests and final responses
                 // .UseChatReducer(new MessageCountingChatReducer(targetCount: 20))
-                .UseChatReducer(new CustomChatReducer(loggerFactory.CreateLogger<CustomChatReducer>()))
+                //.UseChatReducer(new CustomChatReducer(loggerFactory.CreateLogger<CustomChatReducer>()))
                 .UseFunctionInvocation() // Automatically executes requested tools and feeds results back
                 /*
                 // .UseLogging(loggerFactory) // Optional: logs each inner LLM round-trip during tool calls
@@ -288,6 +288,7 @@ namespace OllamaOpenApi.Service.Services
             };
             */
 
+            /*
             chat.OnChatMessage += (sender, msgArgs) =>
             {
                 try
@@ -309,6 +310,7 @@ namespace OllamaOpenApi.Service.Services
                 stoppingToken.ThrowIfCancellationRequested();
                 _logger.LogDebug("cancellationToken.ThrowIfCancellationRequested() didn't cancel process.");
             };
+            */
 
             chat.OnChatResponse += (sender, msgArgs) =>
             {
@@ -320,7 +322,6 @@ namespace OllamaOpenApi.Service.Services
                     if (msgArgs.State is UserPrompt up)
                     {
                         up.ChatResponses.Add(msgArgs.ChatResponse);
-                        up.ChatMessages.AddRangeUnique(msgArgs.ChatResponse.Messages);
                     }
 
                     _logger.LogDebug("Going to call cancellationToken.ThrowIfCancellationRequested()");
@@ -460,7 +461,6 @@ namespace OllamaOpenApi.Service.Services
 
                     q.Response = response.Text;
                     q.FinishReason = response.FinishReason;
-                    q.ChatMessages.AddRangeUnique(response.Messages);
 
                     _logger.LogInformation("Completed query {QueryId} for session {SessionId}", q.Id, session.Id);
 

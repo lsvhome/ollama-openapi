@@ -56,7 +56,7 @@ public class MicrosoftAiChat
         {
             foreach (var inprogressPrompt in inprogressUserPrompts)
             {
-                _logger.LogDebug("For inprogress userprompt id {inprogressId} chat messages added: [{messageids}] ", inprogressPrompt.Id, string.Join(",", inprogressPrompt.ChatMessages.Select(p => p.MessageId)));
+                _logger.LogDebug("For inprogress userprompt id {inprogressId} chat messages added: [{messageids}] ", inprogressPrompt.Id, string.Join(",", inprogressPrompt.ChatResponses.SelectMany(r=>r.Messages).Select(p => p.MessageId)));
                 ChatMessages.AddRange(inprogressPrompt.ChatResponses.SelectMany(r => r.Messages));
             }
         }
@@ -66,13 +66,6 @@ public class MicrosoftAiChat
         }
     }
 
-    public event EventHandler<MessageEventArgs>? OnBeforeSend;
-    public event EventHandler<ChatEventArgs>? OnThink;
-    public event EventHandler<ChatEventArgs>? OnThought;
-    public event EventHandler<ToolCallEventArgs>? OnToolCall;
-    public event EventHandler<ToolResultEventArgs>? OnToolResult;
-    public event EventHandler<MessageEventArgs>? OnMessage;
-    public event EventHandler<ChatMessageEventArgs>? OnChatMessage;
     public event EventHandler<ChatResponseEventArgs>? OnChatResponse;
     public event EventHandler<ToolApprovalRequestContentEventArgs> OnToolApprovalRequest;
 
@@ -147,8 +140,6 @@ public class MicrosoftAiChat
             var userInitialMessage = state.GetUserInitialChatMessage();
             if (this.ChatMessages.AddUnique(userInitialMessage))
             {
-                OnChatMessage?.Invoke(this,
-                    new ChatMessageEventArgs { ChatMessage = userInitialMessage, State = state });
             }
         }
 
@@ -277,7 +268,6 @@ public class MicrosoftAiChat
         {
             var approvalMessage = new ChatMessage(Microsoft.Extensions.AI.ChatRole.User, approvals) { CreatedAt = DateTime.Now };
             history.Add(approvalMessage);
-            OnChatMessage?.Invoke(this, new ChatMessageEventArgs { ChatMessage = approvalMessage, State = state });
         }
     }
 }

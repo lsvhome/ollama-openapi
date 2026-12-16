@@ -28,10 +28,10 @@ namespace OllamaOpenApi.Dto
         public static MessageDto FromChatMessage(ChatMessage msg) => new()
         {
             Role = msg.Role.ToString(),
-            Content = msg.Text,
+            Content = string.Join("", msg.Contents.OfType<TextContent>().Select(c => c.Text)),
             Created = msg.CreatedAt?.UtcDateTime ?? DateTime.UtcNow,
-            Thinking = null,
-            ToolCalls = null,
+            Thinking = string.Join("", msg.Contents.OfType<TextReasoningContent>().Select(c => c.Text)),
+            ToolCalls = msg.Contents.OfType<FunctionCallContent>().Select(c => c.Name),
             ToolName = null
         };
     }
