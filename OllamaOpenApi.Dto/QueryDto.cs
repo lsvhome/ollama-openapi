@@ -24,6 +24,16 @@ namespace OllamaOpenApi.Dto
             ToolCalls = msg.ToolCalls?.Select(tc => tc.Function?.Name ?? string.Empty).ToList(),
             ToolName = msg.ToolName
         };
+
+        public static MessageDto FromChatMessage(ChatMessage msg) => new()
+        {
+            Role = msg.Role.ToString(),
+            Content = msg.Text,
+            Created = msg.CreatedAt?.UtcDateTime ?? DateTime.UtcNow,
+            Thinking = null,
+            ToolCalls = null,
+            ToolName = null
+        };
     }
 
     public class UserPromptDto
@@ -44,7 +54,7 @@ namespace OllamaOpenApi.Dto
             Id = query.Id,
             UserPromptText = query.UserPromptText,
             Response = query.Response,
-            Messages = query.Messages.Select(MessageDto.FromMessage).ToList(),
+            Messages = query.ChatResponses.SelectMany(cr => cr.Messages).Select(MessageDto.FromChatMessage).ToList(),
             ChatResponses = query.ChatResponses,
             Attachments = query.Attachments.Select(UserPromptAttachmentDto.FromAttachment).ToList(),
             CreatedTimestamp = query.CreatedTimestamp,
