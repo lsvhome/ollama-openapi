@@ -29,8 +29,10 @@ namespace OllamaOpenApi.Service.Services
                 return;
             }
 
+            var loggerFactory = _serviceProvider.GetRequiredService<ILoggerFactory>();
+
             _ollamaClient = new OllamaSharp.OllamaApiClient(
-                new HttpClient() { BaseAddress = new Uri(host), Timeout = Timeout.InfiniteTimeSpan });
+                new HttpClient(new OllamaReasoningFixHandler(loggerFactory.CreateLogger<OllamaReasoningFixHandler>())) { BaseAddress = new Uri(host), Timeout = Timeout.InfiniteTimeSpan });
 
             // Default Model
             string defaultModelName = _configuration["OLLAMA_MODEL"] ?? throw new ApplicationException("Environment variable OLLAMA_MODEL not configured");

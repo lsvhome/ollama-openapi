@@ -28,6 +28,7 @@ namespace OllamaOpenApi.Service.Services
 
         private readonly IConfiguration _configuration;
         private readonly ILogger<OllamaAgentService> _logger;
+        private readonly IServiceProvider _serviceProvider;
         private readonly IHttpClientFactory _httpClientFactory;
         private OllamaSharp.IOllamaApiClient? _ollamaClient;
 
@@ -36,11 +37,12 @@ namespace OllamaOpenApi.Service.Services
         private ExecutionList _executionList = new()!;
         private CancellationTokenSource _activeSessionCts = new();
 
-        public OllamaAgentService(IConfiguration configuration, IExternalSource externalSource, ILogger<OllamaAgentService> logger, IHttpClientFactory httpClientFactory)
+        public OllamaAgentService(IConfiguration configuration, IExternalSource externalSource, ILogger<OllamaAgentService> logger, IServiceProvider serviceProvider, IHttpClientFactory httpClientFactory)
         {
             _configuration = configuration;
             _externalSource = externalSource;
             _logger = logger;
+            _serviceProvider = serviceProvider;
             _httpClientFactory = httpClientFactory;
         }
 
