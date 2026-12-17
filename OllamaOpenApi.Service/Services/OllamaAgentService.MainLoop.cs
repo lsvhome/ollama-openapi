@@ -415,7 +415,7 @@ namespace OllamaOpenApi.Service.Services
             allTools.AddRange(localTools);
             allTools.AddRange(mcpTools);
 
-            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", allTools.Select(t => t.Function.Name)));
+            _logger.LogDebug("GetAvailableToolsAsync: [ {list} ]", string.Join(", ", allTools.Select(t => t.Function?.Name ?? "unknown")));
             return allTools;
         }
 
