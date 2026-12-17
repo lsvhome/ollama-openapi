@@ -317,8 +317,9 @@ OllamaOpenApi/
 ```
 
 ## 11. Issues
-- **Analyzer Version Mismatch**: Warning `CS9057` occurs because the `OllamaSharp.SourceGenerators.dll` references a newer version of the compiler (5.6.0.0) than the one currently running (5.0.0.0). This is an environment/tooling issue and cannot be fixed through source code changes.
-- **Test Nullability Warnings**: Several warnings (`CS8620`, `CS8602`, `CS8604`) exist in the test project related to nullability. These are currently accepted as the tests are functioning correctly, but should be addressed in a future cleanup phase.
+- **OllamaSharp Submodule Compiler Warnings**: Warnings `CS8618` (`IChat.cs`: `ToolApprovalRequestContents`) and `CS1591` (missing XML comments in `IChat.cs`, `ChatRequest.cs`, and `ChatRole.cs`) originate from the external `ollamasharp` git submodule (`OllamaSharp.csproj`) and cannot be fixed in the host repository without modifying the upstream submodule.
+- **OllamaApiConsole Submodule NuGet Vulnerability Warnings**: Warnings `NU1902` and `NU1903` for `SixLabors.ImageSharp` `3.1.12` originate from `ollamasharp/demo/OllamaApiConsole.csproj` inside the external `ollamasharp` git submodule and cannot be resolved without modifying the submodule.
+- **Test Project Suppressed Nullability Warnings**: `OllamaOpenApi.Service.Tests.csproj` suppresses legacy nullability and XML comment warnings (`CS8600`, `CS8601`, `CS8602`, `CS8603`, `CS8604`, `CS8618`, `CS1591`) via `<NoWarn>` until the test suite is refactored for strict nullable annotations.
 
 ## 12. Web Client Behavior
 - **Ollama Status Notification**: When the `Ollama Status` page refreshes the list of running models (either on initialization or via the "Refresh" button), a notification sound is played in the browser upon completion of the request, regardless of whether the request was successful or resulted in an error.
