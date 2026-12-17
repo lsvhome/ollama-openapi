@@ -4,7 +4,6 @@ using System.Text.Json;
 using Microsoft.Extensions.AI;
 using Xunit;
 using OllamaOpenApi.Dto;
-using OllamaSharp.Models.Chat;
 using ChatRole = Microsoft.Extensions.AI.ChatRole;
 
 namespace OllamaOpenApi.Service.Tests
@@ -19,6 +18,7 @@ namespace OllamaOpenApi.Service.Tests
             {
                 Id = Guid.NewGuid(),
                 UserPromptText = "What is the capital of France?",
+                FinishReason = ChatFinishReason.Stop,
                 Response = "The capital of France is Paris.",
                 CreatedTimestamp = DateTime.UtcNow,
                 SentTimestamp = DateTime.UtcNow.AddMinutes(1),
@@ -30,20 +30,18 @@ namespace OllamaOpenApi.Service.Tests
                     {
                         MessageId = Guid.NewGuid().ToString(),
                         Role = ChatRole.Assistant,
-                        CreatedAt = DateTime.Now,
+                        CreatedAt = DateTimeOffset.UtcNow,
                         Contents = new List<AIContent>
                         {
+                            new TextReasoningContent("thinking001"),
+                            new FunctionCallContent("toolcall001", "func001"),
                             new TextContent("test001")
                         }
                     })
                     {
                         ResponseId = Guid.NewGuid().ToString(),
+                        FinishReason = ChatFinishReason.Stop,
                     }
-                },
-                Messages = new List<Message>
-                {
-                    new Message(ChatRole.User, "What is the capital of France?"),
-                    new Message(ChatRole.Assistant, "The capital of France is Paris."){Thinking = "thinking001", ToolName = "tool001", ToolCalls = new[] { new Message.ToolCall{ Id = "toolcall001", Function = new Message.Function{ Name = "func001"} } }}
                 }
             };
 
@@ -55,6 +53,7 @@ namespace OllamaOpenApi.Service.Tests
             Assert.NotNull(deserializedPrompt);
             Assert.Equal(originalPrompt.Id, deserializedPrompt.Id);
             Assert.Equal(originalPrompt.UserPromptText, deserializedPrompt.UserPromptText);
+            Assert.Equal(originalPrompt.FinishReason, deserializedPrompt.FinishReason);
             Assert.Equal(originalPrompt.Response, deserializedPrompt.Response);
             Assert.Equal(originalPrompt.Status, deserializedPrompt.Status);
 
@@ -66,30 +65,33 @@ namespace OllamaOpenApi.Service.Tests
             Assert.Equal(originalPrompt.ChatResponses.Count, deserializedPrompt.ChatResponses.Count);
             for (int i = 0; i < originalPrompt.ChatResponses.Count; i++)
             {
-                Assert.Equal(originalPrompt.ChatResponses[i].Messages.Count, deserializedPrompt.ChatResponses[i].Messages.Count);
-                for (int j = 0; j < originalPrompt.ChatResponses[i].Messages.Count; j++)
+                var origResp = originalPrompt.ChatResponses[i];
+                var deserResp = deserializedPrompt.ChatResponses[i];
+                Assert.Equal(origResp.ResponseId, deserResp.ResponseId);
+                Assert.Equal(origResp.FinishReason, deserResp.FinishReason);
+                Assert.Equal(origResp.Messages.Count, deserResp.Messages.Count);
+                for (int j = 0; j < origResp.Messages.Count; j++)
                 {
-                    Assert.Equal(originalPrompt.ChatResponses[i].Messages[j].Text, deserializedPrompt.ChatResponses[i].Messages[j].Text);
-                }
-            }
+                    var origMsg = origResp.Messages[j];
+                    var deserMsg = deserResp.Messages[j];
+                    Assert.Equal(origMsg.MessageId, deserMsg.MessageId);
+                    Assert.Equal(origMsg.Role, deserMsg.Role);
+                    Assert.Equal(origMsg.CreatedAt, deserMsg.CreatedAt);
+                    Assert.Equal(origMsg.Text, deserMsg.Text);
+                    Assert.Equal(origMsg.Contents.Count, deserMsg.Contents.Count);
 
-            Assert.Equal(originalPrompt.Messages.Count, deserializedPrompt.Messages.Count);
-            for (int i = 0; i < originalPrompt.Messages.Count; i++)
-            {
-                Assert.Equal(originalPrompt.Messages[i].Role, deserializedPrompt.Messages[i].Role);
-                Assert.Equal(originalPrompt.Messages[i].Content, deserializedPrompt.Messages[i].Content);
-                Assert.Equal(originalPrompt.Messages[i].Thinking, deserializedPrompt.Messages[i].Thinking);
-                Assert.Equal(originalPrompt.Messages[i].Created, deserializedPrompt.Messages[i].Created);
-                Assert.Equal(originalPrompt.Messages[i].Id, deserializedPrompt.Messages[i].Id);
-                Assert.Equal(originalPrompt.Messages[i].ToolName, deserializedPrompt.Messages[i].ToolName);
-                Assert.Equal(originalPrompt.Messages[i].ToolCalls != null, deserializedPrompt.Messages[i].ToolCalls != null);
-                if (originalPrompt.Messages[i]?.ToolCalls?.Any() == true)
-                {
-                    for (int j = 0; j < originalPrompt.Messages[i].ToolCalls!.Count(); j++)
-                    {
-                        Assert.Equal(originalPrompt!.Messages[i]!.ToolCalls!.Skip(j).FirstOrDefault()!.Id, deserializedPrompt.Messages[i].ToolCalls!.Skip(j).FirstOrDefault()!.Id);
-                        Assert.Equal(originalPrompt!.Messages[i]!.ToolCalls!.Skip(j).FirstOrDefault()!.Function!.Name, deserializedPrompt.Messages[i].ToolCalls!.Skip(j).FirstOrDefault()!.Function!.Name);
-                    }
+                    var origReasoning = Assert.IsType<TextReasoningContent>(origMsg.Contents[0]);
+                    var deserReasoning = Assert.IsType<TextReasoningContent>(deserMsg.Contents[0]);
+                    Assert.Equal(origReasoning.Text, deserReasoning.Text);
+
+                    var origCall = Assert.IsType<FunctionCallContent>(origMsg.Contents[1]);
+                    var deserCall = Assert.IsType<FunctionCallContent>(deserMsg.Contents[1]);
+                    Assert.Equal(origCall.CallId, deserCall.CallId);
+                    Assert.Equal(origCall.Name, deserCall.Name);
+
+                    var origText = Assert.IsType<TextContent>(origMsg.Contents[2]);
+                    var deserText = Assert.IsType<TextContent>(deserMsg.Contents[2]);
+                    Assert.Equal(origText.Text, deserText.Text);
                 }
             }
         }
