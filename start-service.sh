@@ -3,8 +3,6 @@ echo "------------ AAAAAAAAAAA START -------------"
 
 /usr/sbin/sshd -D &
 
-apt-get update
-apt-get install -y rsync
 
 rm -rf /ollama-openapi 
 mkdir /ollama-openapi 

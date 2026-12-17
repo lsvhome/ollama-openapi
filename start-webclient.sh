@@ -3,8 +3,6 @@ echo "------------ AAAAAAAAAAA START -------------"
 
 
 
-apt-get update
-apt-get install -y rsync git
 
 rm -rf /ollama-openapi 
 mkdir /ollama-openapi 
