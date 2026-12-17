@@ -317,8 +317,8 @@ OllamaOpenApi/
 ```
 
 ## 11. Issues
-- **Analyzer Version Mismatch**: Warning `CS9057` occurs because the `OllamaSharp.SourceGenerators.dll` references a newer version of the compiler (5.6.0.0) than the one currently running (5.0.0.0). This is an environment/tooling issue and cannot be fixed through source code changes.
-- **Test Nullability Warnings**: Several warnings (`CS8620`, `CS8602`, `CS8604`) exist in the test project related to nullability. These are currently accepted as the tests are functioning correctly, but should be addressed in a future cleanup phase.
+- **Test Nullability Warnings**: Several nullability and XML comment warnings (`CS8600`, `CS8601`, `CS8602`, `CS8603`, `CS8604`, `CS8618`, `CS1591`) are suppressed in `OllamaOpenApi.Service.Tests.csproj` and `OllamaOpenApi.ServiceClient.Tests.csproj` via `<NoWarn>` until test fixtures are refactored for strict nullable annotations.
+- **Demo Project `SixLabors.ImageSharp` Vulnerabilities (`NU1902`/`NU1903`)**: `ollamasharp/demo/OllamaApiConsole.csproj` uses `SixLabors.ImageSharp` `3.1.12` because `Spectre.Console.ImageSharp` `0.57.2` depends on it and `SixLabors.ImageSharp` 4.x requires a commercial license key. Accordingly, `NU1902` and `NU1903` are suppressed in `OllamaApiConsole.csproj`.
 
 ## 12. Web Client Behavior
 - **Ollama Status Notification**: When the `Ollama Status` page refreshes the list of running models (either on initialization or via the "Refresh" button), a notification sound is played in the browser upon completion of the request, regardless of whether the request was successful or resulted in an error.
