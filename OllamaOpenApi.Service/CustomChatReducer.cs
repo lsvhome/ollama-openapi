@@ -30,7 +30,6 @@ public class CustomChatReducer : IChatReducer
         CancellationToken cancellationToken)
     {
         _logger.LogDebug("ReduceAsync begin");
-        int targetCount = 50;
 
         try
         {

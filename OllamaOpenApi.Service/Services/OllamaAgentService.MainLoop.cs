@@ -21,7 +21,6 @@ using ChatRole = OllamaSharp.Models.Chat.ChatRole;
 
 
 using System.ComponentModel;
-using Microsoft.Extensions.AI;
 using OllamaOpenApi.Service.Helpers;
 using OpenAI;
 
@@ -568,7 +567,7 @@ namespace OllamaOpenApi.Service.Services
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogWarning("Error fetching tools from MCP server {McpServerName}", server?.Name);
+                    _logger.LogWarning(ex, "Error fetching tools from MCP server {McpServerName}", server?.Name);
                 }
             }
 

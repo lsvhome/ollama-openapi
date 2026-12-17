@@ -43,11 +43,11 @@ public class MicrosoftAiChat
 
             var assistantResponseMessage = completedPrompt
                 .ChatResponses
-                .Single(r => r.FinishReason == ChatFinishReason.Stop)?
+                .Single(r => r.FinishReason == ChatFinishReason.Stop)
                 .Messages
                 .Single(m => m.Role == ChatRole.Assistant && !string.IsNullOrWhiteSpace(m.Text));
 
-            ChatMessages.Add(assistantResponseMessage!);
+            ChatMessages.Add(assistantResponseMessage);
             _logger.LogDebug("Userprompt id {promptId} has been reduced: usermessageId:{usermessageId}, assistantrsponsemessageid:{assistantrsponsemessageid}", completedPrompt.Id, userInitialMessage.MessageId, assistantResponseMessage.MessageId);
         }
 
@@ -56,7 +56,7 @@ public class MicrosoftAiChat
         {
             foreach (var inprogressPrompt in inprogressUserPrompts)
             {
-                _logger.LogDebug("For inprogress userprompt id {inprogressId} chat messages added: [{messageids}] ", inprogressPrompt.Id, string.Join(",", inprogressPrompt.ChatResponses.SelectMany(r=>r.Messages).Select(p => p.MessageId)));
+                _logger.LogDebug("For inprogress userprompt id {inprogressId} chat messages added: [{messageids}] ", inprogressPrompt.Id, string.Join(",", inprogressPrompt.ChatResponses.SelectMany(r => r.Messages).Select(p => p.MessageId)));
                 ChatMessages.AddRange(inprogressPrompt.ChatResponses.SelectMany(r => r.Messages));
             }
         }
@@ -67,7 +67,7 @@ public class MicrosoftAiChat
     }
 
     public event EventHandler<ChatResponseEventArgs>? OnChatResponse;
-    public event EventHandler<ToolApprovalRequestContentEventArgs> OnToolApprovalRequest;
+    public event EventHandler<ToolApprovalRequestContentEventArgs>? OnToolApprovalRequest;
 
     private List<Message> Messages { get; set; } = new List<Message>();
     private List<ChatMessage> ChatMessages { get; set; } = new List<ChatMessage>();
@@ -119,9 +119,10 @@ public class MicrosoftAiChat
     };
 
     public async Task<ChatResponse> SendAsAsync(ChatRole role, string message, IEnumerable<object>? tools,
-        IEnumerable<string>? imagesAsBase64 = null, object? format = null, UserPrompt state = null,
-        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        IEnumerable<string>? imagesAsBase64 = null, object? format = null, UserPrompt? state = null,
+        CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(state);
 #if DEBUG
         if (message != state.UserPromptText && System.Diagnostics.Debugger.IsAttached)
         {
