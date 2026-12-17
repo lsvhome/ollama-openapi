@@ -38,10 +38,10 @@ public class OllamaApiServiceTests
             .ReturnsAsync(new HttpResponseMessage
             {
                 StatusCode = statusCode,
-                Content = responseContent is string s 
-                    ? new StringContent(s) 
-                    : responseContent != null 
-                        ? JsonContent.Create(responseContent) 
+                Content = responseContent is string s
+                    ? new StringContent(s)
+                    : responseContent != null
+                        ? JsonContent.Create(responseContent)
                         : new StringContent(string.Empty)
             });
     }
